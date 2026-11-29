@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>motorcycleproblems.com: what breaks, and at what mileage</title>
+<meta name="description" content="A motorcycle reliability database of 21M+ records from official recall, complaint and inspection databases worldwide, plus an owner-submitted repair log.">
+<meta name="theme-color" content="#183f34">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Charis+SIL:ital,wght@0,400;0,700;1,400&family=Red+Hat+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="print.css" media="print">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="masthead-in">
+    <a class="wordmark" href="index.html" aria-label="motorcycleproblems.com, home">motorcycleproblems<span>.com</span></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#brands">Brands</a></li>
+        <li><a href="#types">Bike types</a></li>
+        <li><a href="/about/methodology/">Methodology</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="cover" aria-labelledby="cover-title">
+    <div class="cover-in">
+      <div class="cover-frame">
+        <h1 id="cover-title">Know what breaks before you buy.</h1>
+        <p class="lede">Repair, recall and inspection records for 1,737 motorcycles, by model, year and mileage.</p>
+        <p class="fixed">motorcycleproblems.com is a motorcycle reliability database of 21M+ records from official recall, complaint and inspection databases worldwide (including NHTSA and UK MOT), plus an owner-submitted repair log that records what was fixed or replaced and the mileage at the time.</p>
+
+        <div class="model-line" id="search">
+          <form role="search" action="#" autocomplete="off">
+            <label class="label" for="model-input">Model</label>
+            <div class="model-row">
+              <input id="model-input" type="text" name="model" placeholder="Make and model, e.g. Yamaha MT-07"
+                     role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="model-results"
+                     aria-describedby="model-hint" spellcheck="false" autocapitalize="off">
+              <button type="submit">Look up</button>
+            </div>
+            <ul class="results" id="model-results" role="listbox" aria-label="Matching models" hidden></ul>
+          </form>
+          <p class="model-hint" id="model-hint">Each result shows the records on file for that model. Try <a href="mt-07.html">Yamaha MT-07</a>, the sample page.</p>
+          <p class="sr-only search-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="pages">
+    <section class="home-sec" aria-labelledby="ledger-title">
+      <header>
+        <h2 id="ledger-title">What is on file</h2>
+        <p>Record counts as of 26 November 2026. Each figure is labelled with its type and source.</p>
+      </header>
+      <div class="ledger-wrap">
+        <table class="ledger counts">
+          <caption class="sr-only">Records on file by type and source</caption>
+          <thead>
+            <tr><th scope="col">Type</th><th scope="col">Source</th><th scope="col">Country</th><th scope="col" class="n">Records</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="type-tag inspection">Inspection</span></td><th scope="row">UK MOT tests, DVSA, 2005 to 2025<br><small>on 3,240,208 individual motorcycles</small></th><td>UK</td><td class="n">21,412,730</td></tr>
+            <tr><td><span class="type-tag complaint">Complaint</span></td><th scope="row">NHTSA owner complaints</th><td>US</td><td class="n">15,995</td></tr>
+            <tr><td><span class="type-tag recall">Recall</span></td><th scope="row">NHTSA recall campaigns, with the makers' recall documents</th><td>US</td><td class="n">1,273</td></tr>
+            <tr><td><span class="type-tag recall">Recall</span></td><th scope="row">Transport Canada recalls</th><td>Canada</td><td class="n">1,060</td></tr>
+            <tr><td><span class="type-tag recall">Recall</span></td><th scope="row">EU Safety Gate alerts</th><td>EU</td><td class="n">898</td></tr>
+            <tr><td><span class="type-tag recall">Recall</span></td><th scope="row">UK DVSA recalls</th><td>UK</td><td class="n">895</td></tr>
+            <tr><td><span class="type-tag recall">Recall</span></td><th scope="row">Japan MLIT recalls</th><td>Japan</td><td class="n">443</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><th scope="row" colspan="3">Models in the catalogue (from 316 brands)</th><td class="n">1,737</td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <section class="home-sec" aria-labelledby="browse-title">
+      <header>
+        <h2 id="browse-title">Browse the shelf</h2>
+        <p>By brand or by the kind of bike. Models are kept apart, never merged to make numbers bigger.</p>
+      </header>
+      <div class="browse">
+        <div id="brands">
+          <h3>Brands</h3>
+          <ul>
+            <li><a href="/honda/">Honda <span>230 models</span></a></li>
+            <li><a href="/harley-davidson/">Harley-Davidson <span>196 models</span></a></li>
+            <li><a href="/yamaha/">Yamaha <span>185 models</span></a></li>
+            <li><a href="/kawasaki/">Kawasaki <span>140 models</span></a></li>
+            <li><a href="/suzuki/">Suzuki <span>109 models</span></a></li>
+            <li><a href="/bmw/">BMW <span>101 models</span></a></li>
+            <li><a href="/triumph/">Triumph <span>96 models</span></a></li>
+          </ul>
+        </div>
+        <div id="types">
+          <h3>Bike types</h3>
+          <ul>
+            <li><a href="/types/naked/">Naked</a></li>
+            <li><a href="/types/adventure/">Adventure</a></li>
+            <li><a href="/types/sport/">Sport</a></li>
+            <li><a href="/types/sport-touring/">Sport touring</a></li>
+            <li><a href="/types/cruiser/">Cruiser</a></li>
+            <li><a href="/types/scrambler/">Scrambler</a></li>
+            <li><a href="/types/commuter-125/">Commuter 125</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-sec" aria-labelledby="types-title">
+      <header>
+        <h2 id="types-title">Four kinds of record</h2>
+        <p class="motto">A recall is a recall. A complaint is a complaint.</p>
+      </header>
+      <dl class="rtypes">
+        <div>
+          <dt><span class="type-tag recall">Recall</span></dt>
+          <dd>Manufacturer-confirmed safety defects.<small>NHTSA (US), Transport Canada, UK DVSA, EU Safety Gate, Japan MLIT.</small></dd>
+        </div>
+        <div>
+          <dt><span class="type-tag inspection">Inspection</span></dt>
+          <dd>UK MOT roadworthiness tests.<small>DVSA, 2005 to 2025.</small></dd>
+        </div>
+        <div>
+          <dt><span class="type-tag complaint">Complaint</span></dt>
+          <dd>Owner-reported, unverified.<small>US NHTSA.</small></dd>
+        </div>
+        <div>
+          <dt><span class="type-tag owner">Owner repair log</span></dt>
+          <dd>What was fixed or replaced, and the mileage at the time.<small>Submitted by riders. About 195 bikes logged so far, mostly from Reddit threads.</small></dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="logline" aria-label="Owner repair log">
+      <p>Own a bike that has had something fixed or replaced? <a href="/">Log a repair on your bike</a>.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="site-foot-in">
+    <div>
+      <p class="label">motorcycleproblems.com</p>
+      <p>What breaks, and at what mileage. Repairs, not opinions. Every figure tells you where it came from. Model by model, updated as new records arrive.</p>
+    </div>
+    <ul aria-label="Site">
+      <li><a href="/about/methodology/">Methodology</a></li>
+      <li><a href="mt-07.html">Sample page: Yamaha MT-07</a></li>
+      <li><a href="/">Log a repair on your bike</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="models.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

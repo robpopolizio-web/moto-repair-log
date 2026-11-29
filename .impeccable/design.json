@@ -1,0 +1,430 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T08:46:12+00:00",
+  "title": "Design System: motorcycleproblems.com",
+  "extensions": {
+    "colorMeta": {
+      "blueprint-blue": {
+        "role": "primary",
+        "displayName": "Blueprint Blue",
+        "canonical": "oklch(42.8% 0.166 264)",
+        "tonalRamp": [
+          "oklch(15% 0.166 264)",
+          "oklch(26% 0.166 264)",
+          "oklch(37% 0.166 264)",
+          "oklch(48% 0.166 264)",
+          "oklch(60% 0.166 264)",
+          "oklch(72% 0.166 264)",
+          "oklch(84% 0.166 264)",
+          "oklch(95% 0.100 264)"
+        ]
+      },
+      "blueprint-light": {
+        "role": "primary",
+        "displayName": "Blueprint Light",
+        "canonical": "oklch(80.1% 0.076 268)",
+        "tonalRamp": [
+          "oklch(15% 0.076 268)",
+          "oklch(26% 0.076 268)",
+          "oklch(37% 0.076 268)",
+          "oklch(48% 0.076 268)",
+          "oklch(60% 0.076 268)",
+          "oklch(72% 0.076 268)",
+          "oklch(84% 0.076 268)",
+          "oklch(95% 0.046 268)"
+        ]
+      },
+      "blueprint-hairline": {
+        "role": "primary",
+        "displayName": "Blueprint Hairline",
+        "canonical": "rgba(255,255,255,.22)",
+        "tonalRamp": [
+          "rgba(255,255,255,.06)",
+          "rgba(255,255,255,.1)",
+          "rgba(255,255,255,.14)",
+          "rgba(255,255,255,.18)",
+          "rgba(255,255,255,.22)",
+          "rgba(255,255,255,.35)",
+          "rgba(255,255,255,.62)",
+          "rgba(255,255,255,.8)"
+        ]
+      },
+      "on-blue-text": {
+        "role": "primary",
+        "displayName": "On-Blue Text",
+        "canonical": "oklch(93.8% 0.024 270)",
+        "tonalRamp": [
+          "oklch(15% 0.024 270)",
+          "oklch(26% 0.024 270)",
+          "oklch(37% 0.024 270)",
+          "oklch(48% 0.024 270)",
+          "oklch(60% 0.024 270)",
+          "oklch(72% 0.024 270)",
+          "oklch(84% 0.024 270)",
+          "oklch(95% 0.014 270)"
+        ]
+      },
+      "on-blue-muted": {
+        "role": "primary",
+        "displayName": "On-Blue Muted",
+        "canonical": "oklch(88.3% 0.043 270)",
+        "tonalRamp": [
+          "oklch(15% 0.043 270)",
+          "oklch(26% 0.043 270)",
+          "oklch(37% 0.043 270)",
+          "oklch(48% 0.043 270)",
+          "oklch(60% 0.043 270)",
+          "oklch(72% 0.043 270)",
+          "oklch(84% 0.043 270)",
+          "oklch(95% 0.026 270)"
+        ]
+      },
+      "white-line": {
+        "role": "primary",
+        "displayName": "White Line",
+        "canonical": "oklch(100% 0 0)",
+        "tonalRamp": [
+          "oklch(15% 0.000 0)",
+          "oklch(26% 0.000 0)",
+          "oklch(37% 0.000 0)",
+          "oklch(48% 0.000 0)",
+          "oklch(60% 0.000 0)",
+          "oklch(72% 0.000 0)",
+          "oklch(84% 0.000 0)",
+          "oklch(95% 0.000 0)"
+        ]
+      },
+      "warning-amber": {
+        "role": "secondary",
+        "displayName": "Warning Amber",
+        "canonical": "oklch(79.7% 0.158 81)",
+        "tonalRamp": [
+          "oklch(15% 0.158 81)",
+          "oklch(26% 0.158 81)",
+          "oklch(37% 0.158 81)",
+          "oklch(48% 0.158 81)",
+          "oklch(60% 0.158 81)",
+          "oklch(72% 0.158 81)",
+          "oklch(84% 0.158 81)",
+          "oklch(95% 0.095 81)"
+        ]
+      },
+      "cool-paper": {
+        "role": "neutral",
+        "displayName": "Cool Paper",
+        "canonical": "oklch(95.2% 0.006 129)",
+        "tonalRamp": [
+          "oklch(15% 0.006 129)",
+          "oklch(26% 0.006 129)",
+          "oklch(37% 0.006 129)",
+          "oklch(48% 0.006 129)",
+          "oklch(60% 0.006 129)",
+          "oklch(72% 0.006 129)",
+          "oklch(84% 0.006 129)",
+          "oklch(95% 0.004 129)"
+        ]
+      },
+      "paper-alt": {
+        "role": "neutral",
+        "displayName": "Paper Alt",
+        "canonical": "oklch(92.1% 0.009 129)",
+        "tonalRamp": [
+          "oklch(15% 0.009 129)",
+          "oklch(26% 0.009 129)",
+          "oklch(37% 0.009 129)",
+          "oklch(48% 0.009 129)",
+          "oklch(60% 0.009 129)",
+          "oklch(72% 0.009 129)",
+          "oklch(84% 0.009 129)",
+          "oklch(95% 0.005 129)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(19.1% 0.009 264)",
+        "tonalRamp": [
+          "oklch(15% 0.009 264)",
+          "oklch(26% 0.009 264)",
+          "oklch(37% 0.009 264)",
+          "oklch(48% 0.009 264)",
+          "oklch(60% 0.009 264)",
+          "oklch(72% 0.009 264)",
+          "oklch(84% 0.009 264)",
+          "oklch(95% 0.005 264)"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Ink Soft",
+        "canonical": "oklch(40.8% 0.015 260)",
+        "tonalRamp": [
+          "oklch(15% 0.015 260)",
+          "oklch(26% 0.015 260)",
+          "oklch(37% 0.015 260)",
+          "oklch(48% 0.015 260)",
+          "oklch(60% 0.015 260)",
+          "oklch(72% 0.015 260)",
+          "oklch(84% 0.015 260)",
+          "oklch(95% 0.009 260)"
+        ]
+      },
+      "rule-grey": {
+        "role": "neutral",
+        "displayName": "Rule Grey",
+        "canonical": "oklch(84.3% 0.011 131)",
+        "tonalRamp": [
+          "oklch(15% 0.011 131)",
+          "oklch(26% 0.011 131)",
+          "oklch(37% 0.011 131)",
+          "oklch(48% 0.011 131)",
+          "oklch(60% 0.011 131)",
+          "oklch(72% 0.011 131)",
+          "oklch(84% 0.011 131)",
+          "oklch(95% 0.007 131)"
+        ]
+      },
+      "comparison-grey": {
+        "role": "neutral",
+        "displayName": "Comparison Grey",
+        "canonical": "oklch(65.2% 0.015 262)",
+        "tonalRamp": [
+          "oklch(15% 0.015 262)",
+          "oklch(26% 0.015 262)",
+          "oklch(37% 0.015 262)",
+          "oklch(48% 0.015 262)",
+          "oklch(60% 0.015 262)",
+          "oklch(72% 0.015 262)",
+          "oklch(84% 0.015 262)",
+          "oklch(95% 0.009 262)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Cover H1 only, uppercase, two-tone."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles, uppercase, led by a numbered blue square."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Headline numbers in spec tables and the Fig. 1 key."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Chart and block headings, sentence case, written as the finding."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Prose and table cells."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Table heads, field labels, captions, nav, tags, tabs; uppercase at stretched width."
+      },
+      "reference": {
+        "displayName": "Reference",
+        "purpose": "Recall notice identifiers only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "field-lift",
+        "value": "0 18px 40px -18px rgba(0,0,0,.32)",
+        "purpose": "White lookup field on the blue cover."
+      },
+      {
+        "name": "dropdown",
+        "value": "0 24px 40px -16px rgba(0,0,0,.3)",
+        "purpose": "Lookup results list."
+      },
+      {
+        "name": "bottom-bar",
+        "value": "0 -6px 16px -8px rgba(0,0,0,.3)",
+        "purpose": "Fixed mobile thumb index."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-manual",
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "All state transitions and the figure entrance."
+      },
+      {
+        "name": "state-fast",
+        "value": "0.2s",
+        "purpose": "Row and key colour changes."
+      },
+      {
+        "name": "state-part",
+        "value": "0.35s",
+        "purpose": "Part stroke lighting in the figure; tab and arrow moves at 0.3s."
+      },
+      {
+        "name": "entrance-plot",
+        "value": "500ms plus up to 500ms by stroke length, staggered 6ms per stroke up to 400ms",
+        "purpose": "One pen-plot of the cover figure over a ghost; skipped under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stack",
+        "value": "1100px"
+      },
+      {
+        "name": "mobile",
+        "value": "760px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Bike Lookup",
+      "kind": "input",
+      "refersTo": "lookup-field",
+      "description": "The primary action: square white search field on the blue cover, amber focus outline.",
+      "html": "<div class=\"ds-cover\"><label class=\"ds-lookup-label\" for=\"ds-q\">Look up a bike</label><div class=\"ds-lookup-field\"><svg class=\"ds-lookup-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\"/><path d=\"M15.5 15.5 21 21\"/></svg><input id=\"ds-q\" class=\"ds-lookup-input\" type=\"search\" placeholder=\"Make, model or engine size\"></div></div>",
+      "css": ":host{--blue:#1d45a8;--blue-lo:#a9bdf0;--blue-line:rgba(255,255,255,.22);--paper:#eef0ec;--paper-2:#e3e6e0;--ink:#121418;--ink-2:#454a52;--rule:#c9cdc6;--amber:#f0b020;--grey-dot:#8b9099;--wide:\"Archivo\",system-ui,sans-serif;--mono:\"Red Hat Mono\",ui-monospace,monospace;--ease:cubic-bezier(.16,1,.3,1)} .ds-cover{background:var(--blue);padding:32px;max-width:560px}.ds-lookup-label{display:block;font:700 12px var(--wide);letter-spacing:.12em;text-transform:uppercase;font-variation-settings:\"wdth\" 115;margin-bottom:10px;color:#fff}.ds-lookup-field{position:relative;background:#fff;box-shadow:0 18px 40px -18px rgba(0,0,0,.32)}.ds-lookup-field:focus-within{outline:2px solid var(--amber);outline-offset:3px}.ds-lookup-icon{position:absolute;left:18px;top:50%;width:22px;height:22px;transform:translateY(-50%);fill:none;stroke:var(--blue);stroke-width:2.2}.ds-lookup-input{width:100%;border:0;background:transparent;font:500 19px/1 var(--wide);padding:20px 18px 20px 54px;color:var(--ink);caret-color:var(--blue)}.ds-lookup-input:focus{outline:none}.ds-lookup-input::placeholder{color:#6b7078}"
+    },
+    {
+      "name": "Record Tags",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Stamped labels naming the record type behind a figure: Recall, Inspection, Reported, Owner repair.",
+      "html": "<div class=\"ds-paper\"><span class=\"ds-tag ds-tag-recall\">Recall</span> <span class=\"ds-tag\">Inspection</span> <span class=\"ds-tag ds-tag-open\">Reported</span> <span class=\"ds-tag ds-tag-own\">Owner repair</span></div>",
+      "css": ":host{--blue:#1d45a8;--blue-lo:#a9bdf0;--blue-line:rgba(255,255,255,.22);--paper:#eef0ec;--paper-2:#e3e6e0;--ink:#121418;--ink-2:#454a52;--rule:#c9cdc6;--amber:#f0b020;--grey-dot:#8b9099;--wide:\"Archivo\",system-ui,sans-serif;--mono:\"Red Hat Mono\",ui-monospace,monospace;--ease:cubic-bezier(.16,1,.3,1)} .ds-paper{background:var(--paper);padding:24px;display:flex;gap:10px;flex-wrap:wrap}.ds-tag{display:inline-block;font:800 12px var(--wide);letter-spacing:.12em;text-transform:uppercase;font-variation-settings:\"wdth\" 118;padding:5px 9px 4px;border:1.5px solid var(--ink);color:var(--ink);white-space:nowrap}.ds-tag-recall{background:var(--amber);border-color:var(--amber)}.ds-tag-open{border-style:dashed}.ds-tag-own{background:var(--blue);border-color:var(--blue);color:#fff}"
+    },
+    {
+      "name": "Recall Reference",
+      "kind": "custom",
+      "refersTo": "reference",
+      "description": "Mono notice id with an amber diamond, linking to the official record.",
+      "html": "<div class=\"ds-paper\"><a class=\"ds-ref\" href=\"#\">18V-483</a></div>",
+      "css": ":host{--blue:#1d45a8;--blue-lo:#a9bdf0;--blue-line:rgba(255,255,255,.22);--paper:#eef0ec;--paper-2:#e3e6e0;--ink:#121418;--ink-2:#454a52;--rule:#c9cdc6;--amber:#f0b020;--grey-dot:#8b9099;--wide:\"Archivo\",system-ui,sans-serif;--mono:\"Red Hat Mono\",ui-monospace,monospace;--ease:cubic-bezier(.16,1,.3,1)} .ds-paper{background:var(--paper);padding:24px;color:var(--ink)}.ds-ref{font:500 14px var(--mono);display:inline-flex;align-items:center;gap:7px;color:inherit;text-decoration:none;border-bottom:1px solid currentColor;transition:color .2s var(--ease)}.ds-ref::before{content:\"\";width:9px;height:9px;background:var(--amber);flex:none;transform:rotate(45deg)}.ds-ref:hover{color:var(--blue)}.ds-ref:focus-visible{outline:2px solid var(--amber);outline-offset:3px}"
+    },
+    {
+      "name": "Masthead",
+      "kind": "nav",
+      "refersTo": "",
+      "description": "Blue band with the two-tone wordmark and uppercase wide nav.",
+      "html": "<header class=\"ds-mast\"><a class=\"ds-word\" href=\"#\">motorcycle<b>problems</b>.com</a><nav class=\"ds-nav\"><a href=\"#\">Makes</a><a href=\"#\">Recalls</a><a href=\"#\">Sources</a></nav></header>",
+      "css": ":host{--blue:#1d45a8;--blue-lo:#a9bdf0;--blue-line:rgba(255,255,255,.22);--paper:#eef0ec;--paper-2:#e3e6e0;--ink:#121418;--ink-2:#454a52;--rule:#c9cdc6;--amber:#f0b020;--grey-dot:#8b9099;--wide:\"Archivo\",system-ui,sans-serif;--mono:\"Red Hat Mono\",ui-monospace,monospace;--ease:cubic-bezier(.16,1,.3,1)} .ds-mast{background:var(--blue);display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px 32px;border-bottom:1px solid var(--blue-line);font-family:var(--wide)}.ds-word{font-weight:600;font-variation-settings:\"wdth\" 118;text-transform:uppercase;letter-spacing:.04em;font-size:15px;text-decoration:none;color:var(--blue-lo)}.ds-word b{color:#fff;font-weight:800}.ds-nav{display:flex;gap:28px}.ds-nav a{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;font-variation-settings:\"wdth\" 110;color:#dfe6fb;text-underline-offset:.22em}.ds-nav a:hover{color:#fff;text-decoration:underline}.ds-nav a:focus-visible,.ds-word:focus-visible{outline:2px solid var(--amber);outline-offset:3px}"
+    },
+    {
+      "name": "Thumb Index",
+      "kind": "nav",
+      "refersTo": "thumb-tab",
+      "description": "Edge tabs on the right of the book; the section in view turns amber.",
+      "html": "<nav class=\"ds-thumbs\"><a href=\"#\"><b>1</b><span>Find</span></a><a href=\"#\" class=\"ds-on\"><b>2</b><span>Specimen</span></a><a href=\"#\"><b>3</b><span>Sources</span></a></nav>",
+      "css": ":host{--blue:#1d45a8;--blue-lo:#a9bdf0;--blue-line:rgba(255,255,255,.22);--paper:#eef0ec;--paper-2:#e3e6e0;--ink:#121418;--ink-2:#454a52;--rule:#c9cdc6;--amber:#f0b020;--grey-dot:#8b9099;--wide:\"Archivo\",system-ui,sans-serif;--mono:\"Red Hat Mono\",ui-monospace,monospace;--ease:cubic-bezier(.16,1,.3,1)} .ds-thumbs{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-family:var(--wide)}.ds-thumbs a{display:flex;flex-direction:column;align-items:center;gap:8px;width:34px;padding:8px 0 12px;background:var(--ink);color:#fff;text-decoration:none;transition:background .3s var(--ease),width .3s var(--ease)}.ds-thumbs b{font-size:11px;width:16px;height:16px;display:grid;place-items:center;background:#fff;color:var(--ink)}.ds-thumbs span{writing-mode:vertical-rl;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-variation-settings:\"wdth\" 115}.ds-thumbs a:hover{width:40px}.ds-thumbs a:focus-visible{outline:2px solid var(--amber);outline-offset:3px}.ds-thumbs a.ds-on{background:var(--amber);color:var(--ink)}.ds-thumbs a.ds-on b{background:var(--ink);color:var(--amber)}"
+    },
+    {
+      "name": "Section Head",
+      "kind": "custom",
+      "refersTo": "section-number",
+      "description": "4px ink rule, numbered blue square, uppercase wide title, intro opposite.",
+      "html": "<div class=\"ds-paper\"><div class=\"ds-sec\"><h2><span class=\"ds-no\">3</span>Four kinds of record, never mixed</h2><p>A recall is a recall. A complaint is a complaint.</p></div></div>",
+      "css": ":host{--blue:#1d45a8;--blue-lo:#a9bdf0;--blue-line:rgba(255,255,255,.22);--paper:#eef0ec;--paper-2:#e3e6e0;--ink:#121418;--ink-2:#454a52;--rule:#c9cdc6;--amber:#f0b020;--grey-dot:#8b9099;--wide:\"Archivo\",system-ui,sans-serif;--mono:\"Red Hat Mono\",ui-monospace,monospace;--ease:cubic-bezier(.16,1,.3,1)} .ds-paper{background:var(--paper);padding:32px;color:var(--ink);font-family:var(--wide)}.ds-sec{border-top:4px solid var(--ink);padding-top:18px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 48px;align-items:end}.ds-sec h2{margin:0;display:flex;align-items:center;gap:18px;font-weight:850;font-variation-settings:\"wdth\" 118;text-transform:uppercase;font-size:clamp(1.9rem,3.6vw,3.4rem);line-height:.98;letter-spacing:-.015em}.ds-no{flex:none;display:inline-grid;place-items:center;width:1.3em;height:1.3em;background:var(--blue);color:#fff;font-size:.9em}.ds-sec p{margin:0;max-width:52ch;color:var(--ink-2);font-size:17px;line-height:1.55}"
+    },
+    {
+      "name": "Data Plate",
+      "kind": "card",
+      "refersTo": "data-plate",
+      "description": "A bike's identity plate in cover blue, with hairline rows and an arrow link.",
+      "html": "<aside class=\"ds-plate\"><h3><span>Yamaha</span> MT&#8209;07</h3><dl><div><dt>Engine</dt><dd>690 cc twin</dd></div><div><dt>UK MOT tests</dt><dd>34,959</dd></div></dl><a class=\"ds-plate-link\" href=\"#\">Open the MT-07 page <svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M3 8h10M9 4l4 4-4 4\"/></svg></a></aside>",
+      "css": ":host{--blue:#1d45a8;--blue-lo:#a9bdf0;--blue-line:rgba(255,255,255,.22);--paper:#eef0ec;--paper-2:#e3e6e0;--ink:#121418;--ink-2:#454a52;--rule:#c9cdc6;--amber:#f0b020;--grey-dot:#8b9099;--wide:\"Archivo\",system-ui,sans-serif;--mono:\"Red Hat Mono\",ui-monospace,monospace;--ease:cubic-bezier(.16,1,.3,1)} .ds-plate{background:var(--blue);color:#fff;padding:24px 24px 20px;max-width:320px;font-family:var(--wide);font-variant-numeric:tabular-nums}.ds-plate h3{margin:0 0 18px;font-size:2.4rem;font-weight:900;font-variation-settings:\"wdth\" 120;line-height:.95;letter-spacing:-.02em;text-transform:uppercase}.ds-plate h3 span{font-weight:500;color:var(--blue-lo)}.ds-plate dl{margin:0;border-top:1px solid var(--blue-line)}.ds-plate dl div{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--blue-line);font-size:14px}.ds-plate dt{color:#cdd8f6}.ds-plate dd{margin:0;font-weight:700;text-align:right}.ds-plate-link{display:inline-flex;align-items:center;gap:10px;margin-top:20px;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:#fff;border-bottom:1px solid var(--blue-lo);padding-bottom:3px}.ds-plate-link svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;transition:transform .3s var(--ease)}.ds-plate-link:hover{border-color:#fff}.ds-plate-link:hover svg{transform:translateX(4px)}.ds-plate-link:focus-visible{outline:2px solid var(--amber);outline-offset:3px}"
+    },
+    {
+      "name": "Register Table",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Ruled table: label-type head over a 2px ink rule, 1px rows, faint blue hover.",
+      "html": "<div class=\"ds-paper\"><table class=\"ds-reg\"><thead><tr><th>Filed</th><th>Bike</th><th>Part</th></tr></thead><tbody><tr><td>11 Nov 2026</td><td>Indian Chief</td><td>ABS warning light</td></tr><tr><td>3 Nov 2026</td><td>BMW R 18</td><td>Gearbox seals</td></tr></tbody></table></div>",
+      "css": ":host{--blue:#1d45a8;--blue-lo:#a9bdf0;--blue-line:rgba(255,255,255,.22);--paper:#eef0ec;--paper-2:#e3e6e0;--ink:#121418;--ink-2:#454a52;--rule:#c9cdc6;--amber:#f0b020;--grey-dot:#8b9099;--wide:\"Archivo\",system-ui,sans-serif;--mono:\"Red Hat Mono\",ui-monospace,monospace;--ease:cubic-bezier(.16,1,.3,1)} .ds-paper{background:var(--paper);padding:24px;color:var(--ink);font-family:var(--wide)}.ds-reg{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}.ds-reg th{text-align:left;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-variation-settings:\"wdth\" 112;color:var(--ink-2);padding:8px 16px 8px 0;border-bottom:2px solid var(--ink)}.ds-reg td{padding:13px 16px 13px 0;border-bottom:1px solid var(--rule)}.ds-reg tbody tr{transition:background .2s var(--ease)}.ds-reg tbody tr:hover{background:rgba(29,69,168,.06)}"
+    },
+    {
+      "name": "Callout Key Row",
+      "kind": "custom",
+      "refersTo": "callout-disc",
+      "description": "Numbered key row under Fig. 1; lit amber when its part is pointed at.",
+      "html": "<ol class=\"ds-key\"><li tabindex=\"0\"><span class=\"ds-n\">1</span><span class=\"ds-k\">Lights and electrics</span><span class=\"ds-v\">9.0</span></li><li tabindex=\"0\" class=\"ds-on\"><span class=\"ds-n\">2</span><span class=\"ds-k\">Brakes</span><span class=\"ds-v\">6.2</span></li></ol>",
+      "css": ":host{--blue:#1d45a8;--blue-lo:#a9bdf0;--blue-line:rgba(255,255,255,.22);--paper:#eef0ec;--paper-2:#e3e6e0;--ink:#121418;--ink-2:#454a52;--rule:#c9cdc6;--amber:#f0b020;--grey-dot:#8b9099;--wide:\"Archivo\",system-ui,sans-serif;--mono:\"Red Hat Mono\",ui-monospace,monospace;--ease:cubic-bezier(.16,1,.3,1)} .ds-key{list-style:none;margin:0;padding:16px 24px;background:var(--blue);color:#fff;font-family:var(--wide);max-width:360px;font-variant-numeric:tabular-nums}.ds-key li{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px solid var(--blue-line);transition:color .2s var(--ease)}.ds-n{font-weight:800;font-size:13px;width:20px;height:20px;display:inline-grid;place-items:center;border:1px solid #fff;border-radius:50%;line-height:1}.ds-k{font-size:14px;color:#e4eafb}.ds-v{font-weight:800;font-size:20px;font-variation-settings:\"wdth\" 112}.ds-key li:hover .ds-n,.ds-key li:focus-visible .ds-n,.ds-key li.ds-on .ds-n{background:var(--amber);border-color:var(--amber);color:var(--ink)}.ds-key li:hover .ds-k,.ds-key li:hover .ds-v,.ds-key li:focus-visible .ds-k,.ds-key li:focus-visible .ds-v,.ds-key li.ds-on .ds-k,.ds-key li.ds-on .ds-v{color:var(--amber)}.ds-key li:focus-visible{outline:2px solid var(--amber);outline-offset:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Workshop Manual",
+    "overview": "Every page is a sheet from a factory service manual written for one motorcycle: a figure with numbered callouts, a parts key, a spec table, a register of notices, a contents page with dotted leaders. The cover is blueprint blue with white line art; the sheets behind it are cool paper printed in black ink. Nothing is sold, nothing glows. Authority comes from the apparatus of a technical document (figure numbers, hairline rules, sample sizes, source labels), not from decoration.\n\nDensity is that of a reference book: tables carry the information, type is wide and heavy at the top of the hierarchy and plain in the body, and every number is tabular. The single bright colour, amber, behaves like a warning sticker in a manual: it marks a recall, the part you are pointing at, keyboard focus, and where you are in the book. The system refuses the SaaS data-site look: no stat tiles, no gradients, no rounded cards, no \"get started\" buttons.\n\nMotion is mechanical and sparing. The cover figure plots itself once, like a pen drawing over a faint ghost of the finished line art, and is skipped entirely under reduced motion. After that, the only motion is state: parts lighting amber, a tab widening, an arrow nudging forward.",
+    "keyCharacteristics": [
+      "Two grounds: blueprint blue (cover, data plate) with white line; cool paper sheets with black ink.",
+      "Black ink bands frame the book: make strip, thumb index, colophon.",
+      "Archivo at wide widths and heavy weights, uppercase, for display, headings, labels and tabs; Archivo at normal width for reading.",
+      "Red Hat Mono only for record references (recall notice ids).",
+      "Square corners everywhere; circles only for numbered discs and legend dots.",
+      "Structure drawn with rules, never with cards or shadows.",
+      "Amber is a warning and a pointer, never a fill for large areas."
+    ],
+    "rules": [
+      {
+        "name": "The Warning Sticker Rule",
+        "body": "Amber marks a recall, the current pointer (lit part, active tab, focus) or a selection. It never fills a section, a button or a background larger than a tag or a tab.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Grounds Rule",
+        "body": "A surface is either blue with white line or paper with black ink. Blue is for the cover and for a bike's data plate; everything you read at length sits on paper.",
+        "section": "colors"
+      },
+      {
+        "name": "The Wide Caps Rule",
+        "body": "Uppercase appears only with width stretched (110 or more) and weight 600 or more, and only for display, headings, labels and tabs. Sentences are never set in capitals; body text stays at width 100.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "All numerals are tabular, site-wide. Figures align in columns like a spec table.",
+        "section": "typography"
+      },
+      {
+        "name": "The Mono Means Record Rule",
+        "body": "Red Hat Mono is reserved for identifiers of official records. Measurements and counts are set in Archivo.",
+        "section": "typography"
+      },
+      {
+        "name": "The Thumb Gutter Rule",
+        "body": "No content runs under the thumb index. Desktop sheets keep the 44px right gutter; mobile reserves 48px at the bottom.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Paper Rule",
+        "body": "Printed things (sheets, tables, plates, tags, charts) never cast a shadow. Only interactive surfaces that sit over the page (the search field, its dropdown, the fixed mobile bar) get a soft, downward shadow.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Square Corner Rule",
+        "body": "If it is not a numbered disc or a legend dot, its corners are square.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do set every surface as either blue with white line (cover, data plate) or paper with black ink.",
+      "Do label every figure with its record type using the four tags, and print the sample and period beside any rate.",
+      "Do number things the way a manual does: figure numbers, numbered callouts tied to a key, numbered sections matching the thumb index.",
+      "Do draw structure with rules: 4px ink above a section, 2px ink under table heads, 1px rule grey between rows.",
+      "Do chart one model in blueprint blue against its size group in comparison grey, with direct value labels.",
+      "Do use the ease cubic-bezier(.16,1,.3,1) at 0.2 to 0.35s for state changes, and keep the one entrance on the figure.",
+      "Do draw icons and diagrams as inline SVG line art with round caps, matching the drawing stroke."
+    ],
+    "donts": [
+      "Don't use stat tiles, gradients or a marketing hero; the cover is a figure and a lookup.",
+      "Don't fill large areas with amber or use it for anything that is not a recall, a pointer, focus or selection.",
+      "Don't round corners on fields, tags, plates, tabs or panels.",
+      "Don't put shadows on printed elements (sheets, tables, plates, tags, charts).",
+      "Don't set Red Hat Mono for prose, numbers or measurements; it is only for record identifiers.",
+      "Don't set sentences in uppercase or use uppercase at normal width.",
+      "Don't use em dashes in any copy."
+    ]
+  }
+}

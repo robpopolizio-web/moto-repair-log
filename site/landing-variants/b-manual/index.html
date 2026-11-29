@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motorcycle Problems: what actually breaks on this bike, and at what mileage</title>
+<meta name="description" content="A reliability manual for every motorcycle: what fails, at what mileage, and which years were recalled, from 21.4 million UK inspections, US owner complaints and recalls from five countries.">
+<style>
+@font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(../fonts/archivo-normal-100_900.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(../fonts/archivo-italic-100_900.woff2) format('woff2')}
+
+:root{
+  --paper:#f2f3f0; --sheet:#fbfbf9; --ink:#121212; --ink-2:#3e403c; --ink-3:#62655f;
+  --tone-1:#dfe1dc; --tone-2:#c9ccc5; --tone-3:#b1b5ad; --spot:#f2551b; --spot-ink:#b83a0c; --spot-btn:#c63f0b;
+  --f:'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --pad:clamp(16px,3.2vw,48px); --tabw:56px;
+}
+*{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink);scroll-behavior:smooth;-webkit-text-size-adjust:100%;scrollbar-color:var(--ink-3) var(--tone-1)}
+body{margin:0;font:400 17px/1.55 var(--f);font-stretch:100%;font-variant-numeric:tabular-nums}
+::selection{background:var(--spot);color:#fff}
+input{caret-color:var(--spot)}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:2px solid var(--spot);outline-offset:3px}
+
+/* thumb index: the manual's own navigation */
+.tabs{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:3px}
+.tabs a{display:flex;align-items:center;gap:10px;width:var(--tabw);height:74px;padding:0 0 0 12px;background:var(--tone-2);color:var(--ink);
+  text-decoration:none;font:800 20px var(--f);font-stretch:70%;border-radius:6px 0 0 6px;transition:width .25s cubic-bezier(.2,.8,.2,1), background .2s;overflow:hidden;white-space:nowrap}
+.tabs a span{font:600 14px var(--f);font-stretch:85%;letter-spacing:.02em;opacity:0;transition:opacity .2s}
+.tabs a:hover,.tabs a:focus-visible{width:210px;background:var(--ink);color:#fff}
+.tabs a:hover span,.tabs a:focus-visible span{opacity:1}
+.tabs a.on{background:var(--spot-btn);color:#fff}
+
+.sheet{max-width:1480px;margin:0 auto;padding:0 calc(var(--pad) + var(--tabw)) 0 var(--pad)}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 0 14px;border-bottom:2px solid var(--ink)}
+.brand{font:800 21px/1 var(--f);font-stretch:112%;letter-spacing:-.01em;text-decoration:none}
+.brand b{color:var(--spot-btn)}
+.edition{font:500 14px var(--f);font-stretch:85%;color:var(--ink-2);text-align:right}
+.edition b{font-weight:700;color:var(--ink)}
+
+/* chapter opening */
+.opening{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);padding:clamp(28px,4vw,52px) 0 40px;align-items:start}
+h1{font:800 clamp(40px,4.4vw,70px)/.95 var(--f);font-stretch:118%;letter-spacing:-.035em;margin:0 0 20px;text-wrap:balance}
+h1 .q{color:var(--spot)}
+.sub{font-size:clamp(17px,1.35vw,20px);line-height:1.5;color:var(--ink-2);margin:0 0 26px;max-width:40ch}
+.sub b{color:var(--ink);font-weight:650}
+
+/* spec plate search */
+.plate{background:var(--ink);color:#fff;padding:18px 18px 18px;position:relative;border-radius:3px;
+  box-shadow:0 1px 1px rgba(0,0,0,.25), 0 12px 28px -12px rgba(0,0,0,.45)}
+.plate .rivet{position:absolute;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 35%, #8a8d87, #2b2c2a)}
+.plate .r1{left:8px;top:8px}.plate .r2{right:8px;top:8px}.plate .r3{left:8px;bottom:8px}.plate .r4{right:8px;bottom:8px}
+.plate label{display:block;font:700 13px var(--f);font-stretch:80%;letter-spacing:.14em;text-transform:uppercase;color:#b9bdb5;margin:0 0 6px 6px}
+.row{display:flex;gap:10px;align-items:stretch}
+.inp{position:relative;flex:1;min-width:0}
+.inp input{width:100%;height:56px;border:0;border-radius:2px;background:var(--sheet);color:var(--ink);font:600 20px var(--f);font-stretch:100%;padding:0 14px}
+.inp input::placeholder{color:#62655f;font-weight:400}
+.inp input:focus{outline:2px solid var(--spot);outline-offset:0}
+.go{height:56px;border:0;border-radius:2px;background:var(--spot-btn);color:#fff;font:800 18px var(--f);font-stretch:90%;padding:0 20px;cursor:pointer;white-space:nowrap;transition:background .15s}
+.go:hover{background:#a3340a}
+.go:active{transform:translateY(1px)}
+.plate .foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:10px 6px 0;font:500 14px var(--f);color:#c9ccc5}
+.plate .foot button{background:none;border:0;color:#fff;font:600 14px var(--f);padding:0;margin-left:10px;cursor:pointer;text-decoration:underline;text-decoration-color:var(--spot);text-underline-offset:.25em}
+[role=listbox]{list-style:none;margin:4px 0 0;padding:4px 0;position:absolute;left:0;right:0;top:100%;z-index:10;background:var(--sheet);color:var(--ink);border-radius:2px;box-shadow:0 18px 36px -10px rgba(0,0,0,.35)}
+[role=option]{display:flex;justify-content:space-between;gap:12px;padding:9px 14px;cursor:pointer;font-weight:600}
+[role=option] small{font-weight:400;color:var(--ink-3)}
+[role=option][aria-selected=true],[role=option]:hover{background:var(--tone-1);box-shadow:inset 3px 0 var(--spot)}
+.is-empty{padding:9px 14px;color:var(--ink-2)}
+output.result{display:block;margin:14px 6px 2px;padding-top:12px;border-top:1px solid #45473f;font-size:15px;line-height:1.5;color:#e7e9e4}
+output.result strong{color:#fff}
+output.result ol{margin:6px 0 0;padding-left:20px}
+output.result li{margin:2px 0}
+output.result li::marker{color:var(--spot);font-weight:700}
+.is-printing{animation:print .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes print{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+
+.checks-h{font:800 15px var(--f);font-stretch:85%;letter-spacing:.08em;text-transform:uppercase;margin:30px 0 8px;color:var(--ink-2)}
+.checks{margin:0;padding:0;list-style:none;counter-reset:c;border-top:2px solid var(--ink)}
+.checks li{counter-increment:c;display:grid;grid-template-columns:44px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--tone-3);font-size:16px}
+.checks li::before{content:counter(c);font:800 30px/1 var(--f);font-stretch:70%;color:var(--spot-btn)}
+.checks h2{font:800 15px var(--f);font-stretch:85%;letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px;color:var(--ink-2);grid-column:1/-1}
+.checks b{font-weight:700}
+
+/* Figure */
+figure.fig{margin:0;position:relative}
+.figtabs{display:flex;gap:0;border-bottom:2px solid var(--ink);margin-bottom:8px;flex-wrap:wrap}
+.figtabs button{border:0;background:none;font:700 15px var(--f);font-stretch:85%;padding:10px 14px 9px;cursor:pointer;color:var(--ink-2);border-bottom:4px solid transparent;margin-bottom:-2px}
+.figtabs button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--spot)}
+.figtabs button:hover{color:var(--ink)}
+svg.bike{display:block;width:100%;height:auto;overflow:visible}
+.bike .ln{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.bike .thin{fill:none;stroke:var(--ink);stroke-width:1.2}
+.bike .t1{fill:var(--tone-1)} .bike .t2{fill:var(--tone-2)} .bike .t3{fill:var(--tone-3)} .bike .ink{fill:var(--ink)} .bike .sheet{fill:var(--sheet)}
+.bike .lead{fill:none;stroke:var(--ink);stroke-width:1.3;stroke-dasharray:var(--len,600);stroke-dashoffset:0;transition:stroke-dashoffset .6s cubic-bezier(.3,.7,.3,1)}
+.bike.redraw .lead{stroke-dashoffset:var(--len,600);transition:none}
+.bike .dot{fill:var(--spot)}
+.bike .num{font:800 15px var(--f);font-stretch:75%;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.bike .lab{font:800 15px var(--f);font-stretch:78%;letter-spacing:.1em;text-transform:uppercase;fill:var(--ink-2)}
+.bike .val{font:800 34px var(--f);font-stretch:75%;fill:var(--ink);font-variant-numeric:tabular-nums}
+.bike .val2{font:500 15px var(--f);fill:var(--ink-3)}
+.bike .dim{font:500 13px var(--f);font-stretch:85%;fill:var(--ink-3)}
+figcaption{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--ink);margin-top:6px;padding-top:8px;font-size:14px;color:var(--ink-2)}
+figcaption b{color:var(--ink)}
+
+/* sections */
+section.ch{padding:56px 0 64px;border-top:2px solid var(--ink);scroll-margin-top:10px}
+.chhead{display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,4vw,64px);align-items:end;margin-bottom:30px}
+.chhead h2{font:800 clamp(36px,4vw,62px)/.98 var(--f);font-stretch:118%;letter-spacing:-.03em;margin:0;text-wrap:balance}
+.chhead p{margin:0;color:var(--ink-2);font-size:18px;max-width:58ch}
+.ops{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--ink)}
+.ops > div{padding:18px 20px 6px 0;border-right:1px solid var(--tone-3)}
+.ops > div + div{padding-left:20px}
+.ops > div:last-child{border-right:0}
+.ops h3{font:800 21px/1.15 var(--f);font-stretch:100%;margin:0 0 8px;letter-spacing:-.01em}
+.ops p{margin:0 0 10px;font-size:16px;color:var(--ink-2)}
+.ops .eg{font-size:14.5px;color:var(--ink);border-left:0;background:var(--tone-1);padding:8px 10px;border-radius:2px}
+
+table.spec{width:100%;border-collapse:collapse;font-size:16px}
+table.spec caption{text-align:left;font:800 15px var(--f);font-stretch:85%;letter-spacing:.1em;text-transform:uppercase;padding:0 0 10px;color:var(--ink-2)}
+table.spec th,table.spec td{padding:10px 12px 10px 0;border-bottom:1px solid var(--tone-3);text-align:left;vertical-align:baseline}
+table.spec thead th{font:700 13.5px var(--f);font-stretch:85%;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);border-bottom:2px solid var(--ink)}
+table.spec td.r,table.spec th.r{text-align:right}
+table.spec tbody th{font-weight:600}
+table.spec .best{font-weight:800}
+table.spec .best::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--spot);margin-left:8px;vertical-align:2px}
+.meter{display:inline-block;height:9px;background:var(--ink);border-radius:1px;vertical-align:middle;margin-right:10px}
+.meter.s{background:var(--spot)}
+.grid2{display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,4vw,64px)}
+.note{font-size:14px;color:var(--ink-3);margin:12px 0 0}
+.lst{margin:0;padding:0;list-style:none}
+.lst li{padding:12px 0;border-bottom:1px solid var(--tone-3)}
+.lst h3{font:800 19px var(--f);margin:0 0 4px}
+.lst p{margin:0;color:var(--ink-2);font-size:16px}
+
+.never{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:22px;font:700 17px var(--f);font-stretch:90%}
+.never s{color:var(--ink-3);text-decoration-color:var(--spot);text-decoration-thickness:2px}
+
+.faults th{width:38%}
+.faults td{color:var(--ink-2)}
+
+.close{display:grid;grid-template-columns:6fr 6fr;gap:clamp(24px,4vw,64px);align-items:center}
+.close h2{font:800 clamp(40px,4.8vw,74px)/.95 var(--f);font-stretch:118%;letter-spacing:-.035em;margin:0 0 14px}
+.close p{color:var(--ink-2);font-size:18px;max-width:46ch;margin:0}
+
+.foreword{max-width:66ch;font-size:18px;line-height:1.65}
+.foreword p{margin:0 0 14px}
+.foreword .by{font:700 15px var(--f);font-stretch:85%;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin-top:20px}
+footer{border-top:2px solid var(--ink);padding:18px 0 44px;font-size:14px;color:var(--ink-3);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+@media (max-width:1100px){
+  .opening,.chhead,.grid2,.close{grid-template-columns:1fr}
+  .ops{grid-template-columns:1fr 1fr}
+  .ops > div:nth-child(2){border-right:0}
+  .ops > div:nth-child(3){padding-left:0}
+}
+@media (max-width:760px){
+  :root{--tabw:0px}
+  .tabs{top:auto;bottom:0;left:0;right:0;transform:none;flex-direction:row;gap:2px;background:var(--paper);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+  .tabs a{flex:1;width:auto;height:44px;border-radius:5px 5px 0 0;justify-content:center;padding:0;font-size:17px}
+  .tabs a:hover,.tabs a:focus-visible{width:auto}
+  .tabs a span{display:none}
+  body{padding-bottom:56px}
+  .edition{display:none}
+  .row{flex-direction:column}
+  .go{width:100%}
+  .ops{grid-template-columns:1fr}
+  .ops > div{border-right:0;padding-left:0 !important;border-bottom:1px solid var(--tone-3);padding-bottom:16px}
+  table.spec{font-size:15px}
+  .faults th{width:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  .bike .lead{transition:none}
+  .is-printing{animation:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<nav class="tabs" aria-label="Chapters">
+  <a href="#buy" class="on">1<span>Before you buy</span></a>
+  <a href="#own">2<span>Owners</span></a>
+  <a href="#compare">3<span>Compare two bikes</span></a>
+  <a href="#data">4<span>The data</span></a>
+  <a href="#faults">5<span>Questions</span></a>
+</nav>
+
+<div class="sheet">
+  <header class="top">
+    <a class="brand" href="#">motorcycle<b>problems</b>.com</a>
+    <div class="edition"><b>The reliability manual for 5,003 motorcycles.</b><br>21.4 million UK inspections · 15,995 US owner complaints · recalls from 5 countries</div>
+  </header>
+
+  <main>
+    <div class="opening" id="buy">
+      <div>
+        <h1>What actually breaks on this bike, <span class="q">and at what mileage?</span></h1>
+        <p class="sub">We match <b>21.4 million official inspections</b>, owner complaints and recalls from five countries to the exact model. No ratings, no opinions: <b>what fails, how often, and when</b>, so you know what to check before you buy.</p>
+
+        <div class="plate" id="search">
+          <i class="rivet r1"></i><i class="rivet r2"></i><i class="rivet r3"></i><i class="rivet r4"></i>
+          <form role="search" aria-label="Look up a motorcycle">
+            <label for="q1">Model</label>
+            <div class="row">
+              <div class="inp"><input id="q1" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. Yamaha MT-07"><ul id="q1-list" role="listbox" hidden></ul></div>
+              <button class="go" type="submit">Show what breaks</button>
+            </div>
+            <div class="foot"><span>Free. No sign-up.</span><span>Try<button type="button" data-try="Yamaha MT-07">MT-07</button><button type="button" data-try="Suzuki SV650">SV650</button><button type="button" data-try="Kawasaki Z900">Z900</button></span></div>
+            <output class="result" hidden aria-live="polite"></output>
+          </form>
+        </div>
+
+        <h2 class="checks-h">Before you hand over cash</h2>
+        <ol class="checks">
+          <li><span><b>Ask which recalls were done.</b> Quote the maker's reference for that model year.</span></li>
+          <li><span><b>Check the parts that fail most</b> on that model, not a generic list.</span></li>
+          <li><span><b>Judge the mileage</b> against the same model's failure curve.</span></li>
+        </ol>
+      </div>
+
+      <figure class="fig" aria-labelledby="fig-cap">
+        <div class="figtabs" role="group" aria-label="Show figure for">
+          <button type="button" aria-pressed="true" data-m="mt07">Yamaha MT-07</button>
+          <button type="button" aria-pressed="false" data-m="sv">Suzuki SV650</button>
+          <button type="button" aria-pressed="false" data-m="z9">Kawasaki Z900</button>
+          <button type="button" aria-pressed="false" data-m="st">Triumph Street Triple</button>
+        </div>
+        <svg class="bike" viewBox="-170 0 1080 500" role="img" aria-labelledby="fig-title fig-desc">
+          <title id="fig-title">Where the selected model fails its MOT</title>
+          <desc id="fig-desc">Side view of a motorcycle with six numbered parts: headlight, reflectors, tyres, brake pads, drive chain and exhaust, each with its share of UK MOT inspections that failed or were advised on that part.</desc>
+          <!-- ground and dimension line -->
+          <line class="thin" x1="20" y1="436" x2="790" y2="436"/>
+          <g class="dim"><line class="thin" x1="165" y1="456" x2="625" y2="456"/><line class="thin" x1="165" y1="448" x2="165" y2="464"/><line class="thin" x1="625" y1="448" x2="625" y2="464"/><text x="395" y="482" text-anchor="middle">Fig. 1, not to scale</text></g>
+          <!-- rear wheel -->
+          <g>
+            <circle class="ink" cx="625" cy="334" r="100"/><circle class="t1" cx="625" cy="334" r="80"/><circle class="ln" cx="625" cy="334" r="72"/>
+            <path class="t2" d="M625 334 L625 264 L636 266 Z M625 334 L686 369 L680 378 Z M625 334 L564 369 L560 359 Z"/>
+            <path class="ln" d="M625 334 L625 264 M625 334 L686 369 M625 334 L564 369"/>
+            <circle class="t3" cx="625" cy="334" r="38"/><circle class="ln" cx="625" cy="334" r="38" style="stroke-dasharray:4 5"/><circle class="ink" cx="625" cy="334" r="10"/>
+          </g>
+          <!-- front wheel -->
+          <g>
+            <circle class="ink" cx="165" cy="334" r="100"/><circle class="t1" cx="165" cy="334" r="80"/><circle class="ln" cx="165" cy="334" r="72"/>
+            <path class="ln" d="M165 334 L165 264 M165 334 L226 369 M165 334 L104 369"/>
+            <circle class="sheet" cx="165" cy="334" r="50"/><circle class="ln" cx="165" cy="334" r="50"/><circle class="thin" cx="165" cy="334" r="40" style="stroke-dasharray:3 6"/>
+            <circle class="ink" cx="165" cy="334" r="10"/>
+            <path class="t2" d="M188 290 l26 6 l-6 28 l-24 -8z"/><path class="ln" d="M188 290 l26 6 l-6 28 l-24 -8z"/>
+          </g>
+          <!-- swingarm + chain -->
+          <path class="t2" d="M452 262 L632 322 L620 346 L446 292 Z"/><path class="ln" d="M452 262 L632 322 L620 346 L446 292 Z"/>
+          <path class="ln" d="M458 286 L625 297 M458 312 L625 372" style="stroke-dasharray:6 3"/>
+          <circle class="t1" cx="458" cy="299" r="13"/><circle class="ln" cx="458" cy="299" r="13"/>
+          <!-- rear shock -->
+          <path class="ln" d="M478 190 L502 262"/><path class="ln" d="M482 202 l14 -4 m-11 12 l14 -4 m-11 12 l14 -4 m-11 12 l14 -4 m-11 12 l14 -4"/>
+          <!-- fork -->
+          <path class="t2" d="M158 332 L226 150 L242 156 L174 336 Z"/><path class="ln" d="M158 332 L226 150 L242 156 L174 336 Z"/>
+          <path class="ln" d="M218 140 L254 152 M240 108 L248 150 M236 104 L292 88"/><circle class="ink" cx="294" cy="88" r="6"/>
+          <!-- frame -->
+          <path class="ln" d="M250 140 L458 270 M262 134 L440 170 L470 196" />
+          <!-- radiator -->
+          <rect class="t1" x="262" y="180" width="30" height="96" rx="3"/><rect class="ln" x="262" y="180" width="30" height="96" rx="3"/>
+          <path class="thin" d="M270 186v84M277 186v84M284 186v84"/>
+          <!-- engine -->
+          <path class="t3" d="M300 184 L440 184 L452 298 L334 314 L298 266 Z"/><path class="ln" d="M300 184 L440 184 L452 298 L334 314 L298 266 Z"/>
+          <path class="thin" d="M312 200h112M314 214h110M316 228h108"/>
+          <circle class="t2" cx="402" cy="268" r="26"/><circle class="ln" cx="402" cy="268" r="26"/>
+          <!-- exhaust -->
+          <path class="ln" d="M306 270 C300 352 352 380 470 374" style="stroke-width:7;stroke:var(--ink)"/>
+          <path class="ln" d="M306 270 C300 352 352 380 470 374" style="stroke-width:3;stroke:var(--tone-2)"/>
+          <path class="t2" d="M462 352 L566 344 Q580 360 566 378 L462 386 Z"/><path class="ln" d="M462 352 L566 344 Q580 360 566 378 L462 386 Z"/>
+          <!-- tank, seat, tail -->
+          <path class="t2" d="M262 128 C280 100 330 92 420 106 L446 168 L292 182 Z"/><path class="ln" d="M262 128 C280 100 330 92 420 106 L446 168 L292 182 Z"/>
+          <path class="ink" d="M420 108 L566 150 L586 168 L446 170 Z"/>
+          <path class="t1" d="M566 150 L652 142 L660 160 L586 172 Z"/><path class="ln" d="M566 150 L652 142 L660 160 L586 172 Z"/>
+          <!-- plate hanger + reflector -->
+          <path class="ln" d="M612 170 L664 226"/><rect class="sheet" x="648" y="214" width="44" height="30" rx="2"/><rect class="ln" x="648" y="214" width="44" height="30" rx="2"/>
+          <circle cx="670" cy="252" r="7" fill="var(--spot)"/><circle class="ln" cx="670" cy="252" r="7"/>
+          <!-- headlight -->
+          <path class="sheet" d="M232 122 C196 112 178 140 186 166 C192 182 214 184 236 172 Z"/><path class="ln" d="M232 122 C196 112 178 140 186 166 C192 182 214 184 236 172 Z"/>
+          <path class="thin" d="M200 132 C190 146 194 162 206 170"/>
+          <!-- footpeg, stand -->
+          <path class="ln" d="M452 300 L478 304"/><path class="ln" d="M430 312 L396 420"/>
+
+          <!-- callouts -->
+          <g id="callouts">
+            <g data-k="head"><path class="lead" d="M190 146 L60 96 L-40 96" style="--len:250"/><circle class="dot" cx="190" cy="146" r="12"/><text class="num" x="190" y="146">1</text>
+              <text class="lab" x="-160" y="76">Headlight</text><text class="val" x="-160" y="112"><tspan data-v>3.1%</tspan></text><text class="val2" x="-160" y="134">of MOTs fail here</text></g>
+            <g data-k="pads"><path class="lead" d="M200 306 L80 236 L-40 236" style="--len:260"/><circle class="dot" cx="200" cy="306" r="12"/><text class="num" x="200" y="306">4</text>
+              <text class="lab" x="-160" y="216">Brake pads</text><text class="val" x="-160" y="252"><tspan data-v>0.8%</tspan></text><text class="val2" x="-160" y="274"><tspan data-a>advised 2.4%</tspan></text></g>
+            <g data-k="tyre"><path class="lead" d="M94 404 L40 386 L-40 386" style="--len:160"/><circle class="dot" cx="94" cy="404" r="12"/><text class="num" x="94" y="404">3</text>
+              <text class="lab" x="-160" y="366">Tyres</text><text class="val" x="-160" y="402"><tspan data-v>1.7%</tspan></text><text class="val2" x="-160" y="424"><tspan data-a>advised 7.8%</tspan></text></g>
+            <g data-k="refl"><path class="lead" d="M670 252 L760 110 L790 110" style="--len:230"/><circle class="dot" cx="670" cy="252" r="12"/><text class="num" x="670" y="252">2</text>
+              <text class="lab" x="800" y="90">Reflectors</text><text class="val" x="800" y="126"><tspan data-v>3.8%</tspan></text><text class="val2" x="800" y="148">of MOTs fail here</text></g>
+            <g data-k="chain"><path class="lead" d="M560 330 L740 260 L790 260" style="--len:260"/><circle class="dot" cx="560" cy="330" r="12"/><text class="num" x="560" y="330">5</text>
+              <text class="lab" x="800" y="240">Drive chain</text><text class="val" x="800" y="276"><tspan data-v>0.8%</tspan></text><text class="val2" x="800" y="298"><tspan data-a>advised 4.2%</tspan></text></g>
+            <g data-k="exh"><path class="lead" d="M520 380 L740 400 L790 400" style="--len:280"/><circle class="dot" cx="520" cy="380" r="12"/><text class="num" x="520" y="380">6</text>
+              <text class="lab" x="800" y="380">Exhaust</text><text class="val" x="800" y="416"><tspan data-v>11.4%</tspan></text><text class="val2" x="800" y="438">advised, not failed</text></g>
+          </g>
+        </svg>
+        <figcaption id="fig-cap"><span><b>Fig. 1</b> <span id="cap-m">Yamaha MT-07</span>: share of UK MOT inspections that failed on each part, or were advised.</span><span id="cap-n">34,959 inspections</span></figcaption>
+      </figure>
+    </div>
+
+    <section class="ch" id="buy-more" aria-labelledby="h-buy">
+      <div class="chhead"><h2 id="h-buy">Chapter 1. Before you buy</h2><p>The biggest reason riders use us: you are deciding which model and which year, and you want to know what you are taking on.</p></div>
+      <div class="ops">
+        <div><h3>What breaks</h3><p>The parts that fail on that model in real inspections, ranked by how often.</p><p class="eg">SV650: headlight 3.5%, tyres 3.4%, reflectors 2.4% of MOTs.</p></div>
+        <div><h3>At what mileage</h3><p>Failure rates by miles on the clock and by age, against bikes of the same size.</p><p class="eg">MT-07: 7.6% fail under 5,000 mi, 24.0% over 40,000 mi.</p></div>
+        <div><h3>Which years</h3><p>Recalls and safety alerts from the US, UK, Canada, Japan and the EU, by model year.</p><p class="eg">Z900: 2017-18 rear shock mount, 2019 ABS unit.</p></div>
+        <div><h3>What to check</h3><p>A short list for the viewing, built from that model's own record.</p><p class="eg">Street Triple 2006-09: test the charging, ask about the regulator recall.</p></div>
+      </div>
+    </section>
+
+    <section class="ch" id="own" aria-labelledby="h-own">
+      <div class="chhead"><h2 id="h-own">Chapter 2. Diagnosis for owners</h2><p>Something is wrong, or you want to know what is coming. See whether it is a known pattern on your model, what tends to fail next at your mileage, and whether a recall covers it.</p></div>
+      <div class="grid2">
+        <ul class="lst">
+          <li><h3>Known pattern or one-off</h3><p>How many owners of the same model reported the same fault. US complaints are labelled as US, owner-filed and safety-related.</p></li>
+          <li><h3>What fails next</h3><p>At your mileage, the parts that start appearing in failures on your model.</p></li>
+          <li><h3>Open recalls</h3><p>Every campaign naming your model, with the fix and the maker's reference to quote at a dealer.</p></li>
+        </ul>
+        <table class="spec">
+          <caption>Suzuki SV650: US owner complaints by system</caption>
+          <thead><tr><th scope="col">System</th><th scope="col" class="r">Complaints</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><span class="meter s" style="width:140px"></span>Engine and engine cooling</th><td class="r">7</td></tr>
+            <tr><th scope="row"><span class="meter" style="width:80px"></span>Electrical system</th><td class="r">4</td></tr>
+            <tr><th scope="row"><span class="meter" style="width:40px"></span>Power train</th><td class="r">2</td></tr>
+            <tr><th scope="row"><span class="meter" style="width:20px"></span>Suspension</th><td class="r">1</td></tr>
+            <tr><th scope="row"><span class="meter" style="width:20px"></span>Structure</th><td class="r">1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">NHTSA complaint records, US owners only, all model years. One complaint can name more than one system.</p>
+    </section>
+
+    <section class="ch" id="compare" aria-labelledby="h-cmp">
+      <div class="chhead"><h2 id="h-cmp">Chapter 3. Two bikes, one table</h2><p>Choosing between an MT-07 and an SV650? Here is each one's record at the same age and mileage, instead of forum opinions.</p></div>
+      <table class="spec">
+        <caption>Failed the MOT first time, UK, 2005 to 2025</caption>
+        <thead><tr><th scope="col">Compared at</th><th scope="col" class="r">Yamaha MT-07</th><th scope="col" class="r">Suzuki SV650</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">0 to 3 years old</th><td class="r best">11.8%</td><td class="r">14.1%</td></tr>
+          <tr><th scope="row">4 to 6 years old</th><td class="r best">13.3%</td><td class="r">15.4%</td></tr>
+          <tr><th scope="row">7 to 10 years old</th><td class="r best">14.9%</td><td class="r">19.0%</td></tr>
+          <tr><th scope="row">10,000 to 20,000 mi</th><td class="r best">15.8%</td><td class="r">17.9%</td></tr>
+          <tr><th scope="row">20,000 to 40,000 mi</th><td class="r best">21.3%</td><td class="r">23.5%</td></tr>
+          <tr><th scope="row">Inspections on file</th><td class="r">34,959</td><td class="r">185,201</td></tr>
+          <tr><th scope="row">US recalls</th><td class="r">2</td><td class="r">2</td></tr>
+        </tbody>
+      </table>
+      <p class="note">The dot marks the lower failure rate. Compared at the same age and mileage, so the SV650's older fleet does not count against it. Other 501 to 900 cc bikes fail 16.4% of the time.</p>
+    </section>
+
+    <section class="ch" id="data" aria-labelledby="h-data">
+      <div class="chhead"><h2 id="h-data">Chapter 4. Data sources</h2><p>Every figure on every page says what it measures and where it comes from. Sources are never blended into one score.</p></div>
+      <table class="spec">
+        <thead><tr><th scope="col">Source</th><th scope="col">Measures</th><th scope="col">Covers</th><th scope="col" class="r">Records</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">UK MOT (DVSA)</th><td>What failed or was advised at the annual inspection, and the mileage</td><td>2005 to 2025, 3.2 million motorcycles</td><td class="r">21,412,730</td></tr>
+          <tr><th scope="row">NHTSA complaints</th><td>Faults reported by owners, safety-related</td><td>United States</td><td class="r">15,995</td></tr>
+          <tr><th scope="row">Recalls</th><td>Defects the maker had to fix, with the remedy</td><td>US, UK, Canada, Japan, EU</td><td class="r">5 sources</td></tr>
+          <tr><th scope="row">Owner repair log</th><td>What riders fixed or replaced, and at what mileage</td><td>Submitted by riders</td><td class="r">Live</td></tr>
+        </tbody>
+      </table>
+      <p class="never"><s>Star ratings</s><s>Opinion scores</s><s>Merged models</s><span>5,003 models, each kept apart.</span></p>
+    </section>
+
+    <section class="ch" id="faults" aria-labelledby="h-faq">
+      <div class="chhead"><h2 id="h-faq">Chapter 5. Questions</h2><p>Set out like a fault-finding chart.</p></div>
+      <table class="spec faults">
+        <thead><tr><th scope="col">Question</th><th scope="col">Answer</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Isn't an MOT mostly bulbs and tyres?</th><td>Much of it is, and we say so. Each fail is listed by part, next to the number of tests it comes from.</td></tr>
+          <tr><th scope="row">My bike was sold in the US.</th><td>Most models are sold in both. You get US complaints, recalls from five countries and the UK inspections for the same model.</td></tr>
+          <tr><th scope="row">Does a high rate mean a bad bike?</th><td>Not on its own. We compare at the same age and mileage, and against bikes of the same engine size.</td></tr>
+          <tr><th scope="row">How do I check an open recall?</th><td>Quote the maker's reference and the frame number to a dealer. They can tell you whether the work was done.</td></tr>
+          <tr><th scope="row">What does it cost?</th><td>Nothing. No account, no email. Pages carry a few ads.</td></tr>
+          <tr><th scope="row">Can I add my bike?</th><td>Yes. Log what you replaced and the mileage in the repair log. It is anonymous.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="ch" aria-labelledby="h-close">
+      <div class="close">
+        <div><h2 id="h-close">Viewing a bike this week?</h2><p>Type the model. You will know what usually goes on it, at what mileage, and which recalls to ask about, before you hand over cash.</p></div>
+        <div class="plate" id="search2">
+          <i class="rivet r1"></i><i class="rivet r2"></i><i class="rivet r3"></i><i class="rivet r4"></i>
+          <form role="search" aria-label="Look up a motorcycle">
+            <label for="q2">Model</label>
+            <div class="row">
+              <div class="inp"><input id="q2" type="text" autocomplete="off" spellcheck="false" placeholder="Make and model"><ul id="q2-list" role="listbox" hidden></ul></div>
+              <button class="go" type="submit">Show what breaks</button>
+            </div>
+            <div class="foot"><span>Free. No sign-up.</span></div>
+            <output class="result" hidden aria-live="polite"></output>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="ch" aria-labelledby="h-fw">
+      <div class="foreword">
+        <h2 id="h-fw" style="font:800 30px/1.05 var(--f);font-stretch:112%;letter-spacing:-.02em;margin:0 0 16px">Foreword</h2>
+        <p>Buying a used motorcycle means trusting a stranger's word, a few photos and whatever a forum thread says about the model. Yet the real record exists: millions of official inspections, owner complaints and recalls. It sits in government files that nobody joins up, under factory codes few riders can read.</p>
+        <p>This manual joins them up. Every inspection, complaint and recall is matched to the exact model, every figure is labelled by what it measures, and riders add what broke and when.</p>
+        <p>Look the bike up before you go and see it. If it saves you one bad purchase, it has done its job.</p>
+        <p class="by">The founder, motorcycleproblems.com</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>motorcycleproblems.com · DVSA MOT data, NHTSA, DVSA recalls, Transport Canada, MLIT, EU Safety Gate</span>
+    <span>Fig. 1 is a drawing, not a specific model's outline.</span>
+  </footer>
+</div>
+
+<script src="../models.js"></script>
+<script src="../search.js"></script>
+<script>
+(function(){
+  var D={
+    mt07:{name:'Yamaha MT-07',n:'34,959',head:'3.1%',refl:'3.8%',tyre:['1.7%','7.8%'],pads:['0.8%','2.4%'],chain:['0.8%','4.2%'],exh:'11.4%'},
+    sv:{name:'Suzuki SV650',n:'185,201',head:'3.5%',refl:'2.4%',tyre:['3.4%','10.3%'],pads:['1.9%','4.5%'],chain:['1.7%','5.8%'],exh:'6.8%'},
+    z9:{name:'Kawasaki Z900',n:'7,902',head:'2.4%',refl:'3.7%',tyre:['1.2%','7.3%'],pads:['0.3%','1.8%'],chain:['0.5%','2.7%'],exh:'7.5%'},
+    st:{name:'Triumph Street Triple',n:'92,665',head:'2.4%',refl:'2.0%',tyre:['1.5%','8.0%'],pads:['0.9%','4.3%'],chain:['0.6%','3.1%'],exh:'6.0%'}
+  };
+  var svg=document.querySelector('svg.bike');
+  function set(k,v,a){var g=svg.querySelector('[data-k="'+k+'"]');g.querySelector('[data-v]').textContent=v;var t=g.querySelector('[data-a]');if(t&&a)t.textContent='advised '+a;}
+  function show(id){
+    var d=D[id]; if(!d) return;
+    document.querySelectorAll('.figtabs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.m===id?'true':'false')});
+    svg.classList.add('redraw'); void svg.getBoundingClientRect();
+    set('head',d.head); set('refl',d.refl); set('tyre',d.tyre[0],d.tyre[1]); set('pads',d.pads[0],d.pads[1]); set('chain',d.chain[0],d.chain[1]); set('exh',d.exh);
+    document.getElementById('cap-m').textContent=d.name; document.getElementById('cap-n').textContent=d.n+' inspections';
+    requestAnimationFrame(function(){svg.classList.remove('redraw')});
+  }
+  document.querySelectorAll('.figtabs button').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.m)})});
+  var byName={}; Object.keys(D).forEach(function(k){byName[D[k].name]=k});
+  function render(lines){
+    return '<p>'+lines[0]+'</p>'+(lines.length>2?'<ol>'+lines.slice(1,-1).map(function(l){return '<li>'+l+'</li>'}).join('')+'</ol>':'')+'<p><em>'+lines[lines.length-1]+'</em></p>';
+  }
+  var opts={render:render,onChoose:function(m){ if(byName[m[0]]) show(byName[m[0]]); }};
+  MotoSearch(document.getElementById('search'),opts);
+  MotoSearch(document.getElementById('search2'),{render:render});
+  // thumb index follows the reader
+  var tabs=[].slice.call(document.querySelectorAll('.tabs a'));
+  var map={buy:0,'buy-more':0,own:1,compare:2,data:3,faults:4};
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting&&map[e.target.id]!=null){tabs.forEach(function(t,i){t.classList.toggle('on',i===map[e.target.id])})}})},{rootMargin:'-45% 0px -50% 0px'});
+  Object.keys(map).forEach(function(id){var el=document.getElementById(id); if(el) io.observe(el)});
+})();
+</script>
+</body>
+</html>

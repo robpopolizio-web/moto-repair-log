@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motorcycle Problems: what breaks, mile by mile</title>
+<meta name="description" content="See what fails on any motorcycle at every mileage, from 21.4 million UK inspections, US owner complaints and recalls from five countries.">
+<style>
+@font-face{font-family:'Anybody';font-style:normal;font-weight:100 900;font-stretch:50% 150%;font-display:swap;src:url(../fonts/anybody-normal-100_900.woff2) format('woff2')}
+@font-face{font-family:'Martian Mono';font-style:normal;font-weight:100 800;font-stretch:75% 112.5%;font-display:swap;src:url(../fonts/martian-normal-100_800.woff2) format('woff2')}
+
+:root{
+  --p:0;                                  /* 0 = 0 miles, 1 = journey's end; set by scroll */
+  --dawn:#dde2e1; --dusk:#3f4360; --night:#131419;
+  --amber:#ffb12a; --amber-ink:#8a5400;
+  --disp:'Anybody', 'Arial Black', sans-serif; --mono:'Martian Mono', ui-monospace, monospace;
+  --pad:clamp(18px,4vw,64px); --rule-w:clamp(0px,7vw,110px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 18px/1.55 var(--disp);font-stretch:96%;
+  --ground:color-mix(in oklab, color-mix(in oklab, var(--dawn), var(--dusk) calc(min(var(--p),.5) * 200%)), var(--night) calc(max(var(--p) - .5, 0) * 200%));
+  background:var(--ground);color:#111317;transition:color .6s ease}
+body.lit{color:#eceef2}
+::selection{background:var(--amber);color:#111}
+input{caret-color:var(--amber)}
+a{color:inherit;text-underline-offset:.22em}
+:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
+html{scrollbar-color:var(--amber) transparent}
+
+/* mileage ruler down the left edge: ticks only, no rule boxes */
+.ruler{position:absolute;left:0;top:0;width:var(--rule-w);bottom:0;pointer-events:none;
+  background:
+   repeating-linear-gradient(to bottom, currentColor 0 1px, transparent 1px 24px) right 0 top 0/14px 100% no-repeat,
+   repeating-linear-gradient(to bottom, currentColor 0 2px, transparent 2px 240px) right 0 top 0/34px 100% no-repeat;
+  opacity:.35}
+main{position:relative;padding-left:var(--rule-w)}
+
+/* odometer */
+.odo{display:inline-flex;gap:4px;padding:6px;border-radius:8px;background:#0c0d10;box-shadow:inset 0 2px 6px rgba(0,0,0,.8), 0 1px 0 rgba(255,255,255,.15), 0 20px 40px -18px rgba(0,0,0,.6)}
+.drum{position:relative;width:1em;height:1.32em;overflow:hidden;border-radius:3px;background:linear-gradient(#050506,#1d1f24 45%,#1d1f24 55%,#050506)}
+.drum .strip{position:absolute;left:0;right:0;top:0;transform:translateY(calc(var(--v,0) * -1.32em));transition:transform .18s cubic-bezier(.2,.8,.2,1)}
+.drum .strip span{display:block;height:1.32em;line-height:1.32em;text-align:center;font:600 .82em/1.32em var(--mono);font-size:1em;color:#f2f3f5}
+.drum.last{background:linear-gradient(#a86e00,var(--amber) 45%,var(--amber) 55%,#a86e00)}
+.drum.last .strip span{color:#14110a}
+.drum::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.55),transparent 30%,transparent 70%,rgba(0,0,0,.55))}
+.odo-unit{font:600 .3em var(--mono);align-self:flex-end;color:#c7c9cf;padding:0 4px 4px 6px;letter-spacing:.08em}
+
+.mini{position:fixed;top:14px;right:16px;z-index:30;font-size:22px;opacity:0;transform:translateY(-8px);transition:opacity .4s, transform .4s cubic-bezier(.2,.8,.2,1)}
+.mini.on{opacity:1;transform:none}
+.mini .drum{border-radius:2px}
+
+/* opening */
+.top{display:flex;justify-content:space-between;align-items:baseline;padding:22px var(--pad) 0}
+.brand{font:800 20px var(--disp);font-stretch:125%;letter-spacing:-.01em;text-decoration:none}
+.brand i{font-style:normal;color:var(--amber-ink)}
+body.lit .brand i{color:var(--amber)}
+.toplinks{display:flex;gap:22px;font:500 15px var(--disp)}
+.toplinks a{text-decoration:none;opacity:.8}
+.toplinks a:hover{opacity:1;text-decoration:underline}
+
+.opening{min-height:calc(100svh - 60px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,72px);padding:24px var(--pad) 60px}
+.hero-odo{font-size:clamp(34px,5.4vw,88px)}
+.hero-odo-wrap p{margin:18px 0 0;font:500 15px var(--mono);font-stretch:90%;letter-spacing:.02em;opacity:.8}
+h1{font:800 clamp(46px,6.2vw,104px)/.9 var(--disp);font-stretch:134%;letter-spacing:-.045em;margin:0 0 22px;text-wrap:balance}
+.sub{font-size:clamp(18px,1.4vw,21px);max-width:38ch;margin:0 0 30px}
+.sub b{font-weight:700}
+
+/* search on a baseline, no box */
+.find{position:relative;max-width:560px}
+.find label{display:block;font:500 14px var(--mono);letter-spacing:.04em;margin:0 0 4px;opacity:.75}
+.line{display:flex;align-items:flex-end;gap:14px;border-bottom:3px solid currentColor;padding-bottom:6px}
+.line input{flex:1;min-width:0;border:0;background:transparent;color:inherit;font:700 clamp(24px,2.2vw,32px)/1.1 var(--disp);font-stretch:110%;padding:6px 0}
+.line input::placeholder{color:inherit;opacity:.45;font-weight:500}
+.line input:focus{outline:none}
+.line:focus-within{border-bottom-color:var(--amber)}
+.go{border:0;background:var(--amber);color:#14110a;font:800 17px var(--disp);font-stretch:110%;padding:13px 18px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:transform .15s, box-shadow .2s;box-shadow:0 6px 16px -8px rgba(0,0,0,.35)}
+.go:hover{transform:translateY(-1px);box-shadow:0 10px 20px -8px rgba(0,0,0,.4)}
+.go:active{transform:none}
+.find .hint{margin:12px 0 0;font-size:15px;opacity:.8}
+.find .hint button{background:none;border:0;color:inherit;font:600 15px var(--disp);padding:0;margin:0 0 0 10px;cursor:pointer;text-decoration:underline;text-decoration-color:var(--amber);text-decoration-thickness:2px;text-underline-offset:.25em}
+[role=listbox]{list-style:none;margin:0;padding:6px 0;position:absolute;left:0;right:0;z-index:10;background:var(--ground);box-shadow:0 22px 40px -16px rgba(0,0,0,.45)}
+[role=option]{display:flex;justify-content:space-between;gap:12px;padding:8px 2px;cursor:pointer;font-weight:600}
+[role=option] small{font:400 13px var(--mono);opacity:.7}
+[role=option][aria-selected=true],[role=option]:hover{color:var(--amber-ink)}
+body.lit [role=option][aria-selected=true],body.lit [role=option]:hover{color:var(--amber)}
+.is-empty{padding:8px 2px;opacity:.8}
+output.result{display:block;margin-top:18px;font:400 15px/1.6 var(--mono);font-stretch:92%;max-width:60ch}
+output.result p{margin:0 0 4px}
+output.result p::before{content:"> ";color:var(--amber-ink)}
+body.lit output.result p::before{color:var(--amber)}
+.is-printing p{animation:type .5s steps(18,end) both}
+.is-printing p:nth-child(2){animation-delay:.1s}.is-printing p:nth-child(3){animation-delay:.2s}.is-printing p:nth-child(4){animation-delay:.3s}.is-printing p:nth-child(5){animation-delay:.4s}.is-printing p:nth-child(6){animation-delay:.5s}
+@keyframes type{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+
+.proof{display:flex;flex-wrap:wrap;gap:6px 26px;margin:34px 0 0;font:500 14px var(--mono);font-stretch:92%;opacity:.85}
+.proof b{font-weight:700}
+
+/* the descent: each stop sits at a mileage */
+.stop{position:relative;padding:11vh var(--pad);min-height:64vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,90px);align-items:center}
+.mile{position:absolute;left:calc(var(--rule-w) * -1);top:14vh;width:var(--rule-w);text-align:right;padding-right:42px;font:600 13px var(--mono);font-stretch:85%;opacity:.8}
+.big{font:700 clamp(84px,13vw,220px)/.8 var(--mono);font-stretch:80%;letter-spacing:-.06em;margin:0;white-space:nowrap}
+.big small{font-size:.38em;letter-spacing:-.02em;margin-left:.06em}
+.stop h2{font:800 clamp(32px,3.6vw,58px)/.98 var(--disp);font-stretch:128%;letter-spacing:-.035em;margin:0 0 16px;text-wrap:balance}
+.stop p{max-width:46ch;margin:0 0 12px}
+.stop .src{font:500 13px var(--mono);font-stretch:90%;opacity:.7;margin-top:16px}
+.parts{list-style:none;margin:18px 0 0;padding:0;max-width:44ch}
+.parts li{display:flex;justify-content:space-between;gap:16px;padding:7px 0;font-weight:600}
+.parts li + li{box-shadow:0 -1px 0 color-mix(in oklab, currentColor 18%, transparent)}
+.parts li span:last-child{font:600 16px var(--mono);font-stretch:90%}
+.hot{color:var(--amber-ink)} body.lit .hot{color:var(--amber)}
+.reveal{opacity:.0001;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+.years{display:flex;gap:clamp(12px,2vw,28px);margin:22px 0 0;flex-wrap:wrap}
+.yr{font:700 clamp(28px,3vw,44px)/1 var(--mono);font-stretch:85%;opacity:.35}
+.yr.r{opacity:1}
+.yr small{display:block;font:500 13px/1.3 var(--disp);margin-top:6px;max-width:16ch;color:#111317}
+body.lit .yr small{color:#eceef2}
+.yr.r{color:var(--amber-ink)} body.lit .yr.r{color:var(--amber)}
+
+.trio{padding:12vh var(--pad);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,64px)}
+.trio h3{font:800 clamp(24px,2.2vw,34px)/1 var(--disp);font-stretch:125%;letter-spacing:-.03em;margin:0 0 12px}
+.trio p{margin:0 0 10px;opacity:.9}
+
+.vs{padding:10vh var(--pad);}
+.vs h2,.facts h2,.qs h2,.end h2{font:800 clamp(36px,4.6vw,76px)/.95 var(--disp);font-stretch:130%;letter-spacing:-.04em;margin:0 0 34px;max-width:18ch;text-wrap:balance}
+.vsrow{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:12px clamp(16px,3vw,48px);align-items:baseline;padding:10px 0}
+.vsrow + .vsrow{box-shadow:0 -1px 0 color-mix(in oklab, currentColor 16%, transparent)}
+.vsrow.h{font:700 clamp(20px,2vw,30px) var(--disp);font-stretch:120%}
+.vsrow span.n{font:600 clamp(22px,2.4vw,36px) var(--mono);font-stretch:85%}
+.vsrow span.n.w{color:var(--amber)}
+.vs .src{font:500 13px var(--mono);opacity:.7;margin-top:18px;max-width:80ch}
+
+.facts{padding:10vh var(--pad)}
+.factline{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(16px,3vw,48px);align-items:baseline;padding:16px 0}
+.factline + .factline{box-shadow:0 -1px 0 color-mix(in oklab, currentColor 16%, transparent)}
+.factline b{font:700 clamp(34px,4vw,64px)/1 var(--mono);font-stretch:82%;letter-spacing:-.04em}
+.factline span{max-width:52ch;opacity:.9}
+.never{margin-top:26px;font:600 18px var(--disp);display:flex;gap:10px 28px;flex-wrap:wrap}
+.never s{opacity:.6;text-decoration-color:var(--amber);text-decoration-thickness:2px}
+
+.qs{padding:10vh var(--pad)}
+.qs dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px clamp(24px,5vw,80px);margin:0}
+.qs dt{font:700 20px/1.3 var(--disp);font-stretch:110%;margin-bottom:6px}
+.qs dd{margin:0;opacity:.85;max-width:52ch}
+
+.end{padding:14vh var(--pad) 10vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,90px);align-items:start}
+.end p{max-width:44ch;margin:0}
+.foreword{padding:6vh var(--pad) 12vh;max-width:calc(68ch + var(--pad)*2)}
+.foreword h2{font:800 30px var(--disp);font-stretch:125%;letter-spacing:-.03em;margin:0 0 16px}
+.foreword p{opacity:.9;margin:0 0 14px}
+.foreword .by{font:500 14px var(--mono);opacity:.75}
+footer{padding:24px var(--pad) 40px calc(var(--pad) + var(--rule-w));font:500 13px var(--mono);opacity:.7;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+@media (max-width:980px){
+  .opening,.stop,.end{grid-template-columns:minmax(0,1fr)}
+  .opening{min-height:auto;padding-top:34px}
+  .trio{grid-template-columns:1fr}
+  .qs dl{grid-template-columns:1fr}
+  .factline{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  :root{--rule-w:0px}
+  .ruler,.mile{display:none}
+  .toplinks{display:none}
+  .line{flex-wrap:wrap;border-bottom:0;padding:0}
+  .line input{border-bottom:3px solid currentColor;width:100%;flex-basis:100%}
+  .line:focus-within input{border-bottom-color:var(--amber)}
+  .go{width:100%;margin-top:12px}
+  .vsrow{grid-template-columns:1.2fr 1fr 1fr;font-size:15px}
+  .mini{font-size:16px;top:10px;right:10px}
+  .stop{min-height:auto;padding:10vh var(--pad)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .is-printing p{animation:none}
+  .mini{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="mini" aria-hidden="true"><div class="odo" data-odo></div></div>
+
+<header class="top">
+  <a class="brand" href="#">motorcycle<i>problems</i>.com</a>
+  <nav class="toplinks" aria-label="Sections"><a href="#descent">Mile by mile</a><a href="#compare">Compare</a><a href="#sources">Sources</a><a href="#questions">Questions</a></nav>
+</header>
+
+<main>
+  <div class="ruler" aria-hidden="true"></div>
+
+  <section class="opening" aria-labelledby="h1">
+    <div class="hero-odo-wrap">
+      <div class="hero-odo"><div class="odo" data-odo role="img" aria-label="Odometer, counts up as you scroll"></div></div>
+      <p>Scroll to ride a Yamaha MT-07 from new. Every number below is real.</p>
+    </div>
+    <div>
+      <h1 id="h1">What breaks, mile by mile.</h1>
+      <p class="sub">We match <b>21.4 million UK inspections</b>, US owner complaints and recalls from five countries to the exact model. You see what fails at each mileage, and what to check <b>before you buy the bike</b>.</p>
+      <form class="find" id="search" role="search" aria-label="Look up a motorcycle">
+        <label for="q1">Your bike, or the one you are about to buy</label>
+        <div class="line">
+          <input id="q1" type="text" autocomplete="off" spellcheck="false" placeholder="Make and model">
+          <button class="go" type="submit">Show me what breaks</button>
+        </div>
+        <ul id="q1-list" role="listbox" hidden></ul>
+        <p class="hint">Free, no sign-up. Try<button type="button" data-try="Yamaha MT-07">MT-07</button><button type="button" data-try="Suzuki SV650">SV650</button><button type="button" data-try="Kawasaki Z900">Z900</button></p>
+        <output class="result" hidden aria-live="polite"></output>
+      </form>
+      <p class="proof"><span><b>21,412,730</b> inspections</span><span><b>3.2M</b> motorcycles</span><span><b>15,995</b> US complaints</span><span><b>5</b> countries' recalls</span></p>
+    </div>
+  </section>
+
+  <div id="descent">
+    <section class="stop" data-mi="2500" aria-labelledby="s1">
+      <span class="mile" aria-hidden="true">2,500 mi</span>
+      <p class="big reveal">7.6<small>%</small></p>
+      <div class="reveal">
+        <h2 id="s1">Under 5,000 miles, the cheap things go first.</h2>
+        <p>7.6% of MT-07s fail their MOT first time with under 5,000 miles on the clock. Almost all of it is lights.</p>
+        <ul class="parts"><li><span>Reflectors</span><span>3.8%</span></li><li><span>Headlight</span><span>3.1%</span></li><li><span>Brake light</span><span>0.9%</span></li></ul>
+        <p class="src">Share of all 34,959 MT-07 inspections. UK MOT, 2005 to 2025.</p>
+      </div>
+    </section>
+
+    <section class="stop" data-mi="7500" aria-labelledby="s2">
+      <span class="mile" aria-hidden="true">7,500 mi</span>
+      <p class="big reveal">11.3<small>%</small></p>
+      <div class="reveal">
+        <h2 id="s2">By 10,000, tyres and chain join in.</h2>
+        <p>Between 5,000 and 10,000 miles the failure rate climbs to 11.3%. Testers start flagging wear before it fails.</p>
+        <ul class="parts"><li><span>Tyres advised</span><span>7.8%</span></li><li><span>Chain advised</span><span>4.2%</span></li><li><span>Brake pads advised</span><span>2.4%</span></li></ul>
+      </div>
+    </section>
+
+    <section class="stop" data-mi="15000" aria-labelledby="s3">
+      <span class="mile" aria-hidden="true">15,000 mi</span>
+      <p class="big reveal">15.8<small>%</small></p>
+      <div class="reveal">
+        <h2 id="s3">10,000 to 20,000: the exhaust gets noticed.</h2>
+        <p>One in six fail first time. The exhaust is the MT-07's most common advisory, on <span class="hot">11.4%</span> of all its inspections.</p>
+        <p class="src">10,261 MT-07 inspections in this mileage band.</p>
+      </div>
+    </section>
+
+    <section class="stop" data-mi="30000" aria-labelledby="s4">
+      <span class="mile" aria-hidden="true">30,000 mi</span>
+      <p class="big reveal">21.3<small>%</small></p>
+      <div class="reveal">
+        <h2 id="s4">20,000 to 40,000: one in five.</h2>
+        <p>Past 20,000 miles, 21.3% fail first time. This is the mileage most used bikes are sold at, and where a viewing checklist pays for itself.</p>
+        <p class="src">5,365 MT-07 inspections in this band. Other 501 to 900 cc bikes, all mileages: 16.4%.</p>
+      </div>
+    </section>
+
+    <section class="stop" data-mi="45000" aria-labelledby="s5">
+      <span class="mile" aria-hidden="true">45,000 mi</span>
+      <p class="big reveal hot">24.0<small>%</small></p>
+      <div class="reveal">
+        <h2 id="s5">Over 40,000, nearly one in four.</h2>
+        <p>Every model has a curve like this. Knowing where a bike sits on its own curve tells you what a fair price looks like, and what to check before you pay it.</p>
+        <p class="src">825 MT-07 inspections over 40,000 miles.</p>
+      </div>
+    </section>
+
+    <section class="stop" data-mi="48000" aria-labelledby="s6">
+      <span class="mile" aria-hidden="true">Any mileage</span>
+      <div class="reveal" style="grid-column:1 / -1">
+        <h2 id="s6" style="max-width:20ch">Recalls follow the year, not the miles.</h2>
+        <p>Two US recalls name the MT-07, and 11 recalls and safety alerts in all across five countries. Ask the seller which were done.</p>
+        <div class="years num" role="list">
+          <span class="yr" role="listitem">2014</span>
+          <span class="yr r" role="listitem">2015<small>Battery cable can be pinched under the seat. 14V657000</small></span>
+          <span class="yr" role="listitem">2016</span>
+          <span class="yr" role="listitem">2017</span>
+          <span class="yr r" role="listitem">2018<small>Chain guard bolts can loosen. 18V483000</small></span>
+          <span class="yr" role="listitem">2019</span>
+          <span class="yr" role="listitem">2020</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="trio" data-mi="50000" aria-label="Who it is for">
+    <div class="reveal"><h3>Buying used</h3><p>Pick the model and the year with the record in front of you. See what breaks, at roughly what mileage, which years had recalls, and what to check before you hand over cash.</p></div>
+    <div class="reveal"><h3>Already own one</h3><p>Find out whether your fault is a known pattern or a one-off, what usually fails next at your mileage, and whether an open recall covers it.</p></div>
+    <div class="reveal"><h3>Choosing between two</h3><p>Put two models side by side: their inspections, complaints and recalls, compared at the same age and mileage. No forum opinions.</p></div>
+  </section>
+
+  <section class="vs" id="compare" data-mi="52000" aria-labelledby="h-vs">
+    <h2 id="h-vs">MT-07 or SV650? Same age, same miles.</h2>
+    <div class="vsrow h"><span>Failed the MOT first time</span><span>MT-07</span><span>SV650</span></div>
+    <div class="vsrow"><span>0 to 3 years old</span><span class="n w">11.8%</span><span class="n">14.1%</span></div>
+    <div class="vsrow"><span>4 to 6 years old</span><span class="n w">13.3%</span><span class="n">15.4%</span></div>
+    <div class="vsrow"><span>7 to 10 years old</span><span class="n w">14.9%</span><span class="n">19.0%</span></div>
+    <div class="vsrow"><span>10,000 to 20,000 mi</span><span class="n w">15.8%</span><span class="n">17.9%</span></div>
+    <div class="vsrow"><span>Inspections on file</span><span class="n">34,959</span><span class="n">185,201</span></div>
+    <p class="src">Amber marks the lower failure rate. UK MOT 2005 to 2025, compared at the same age and mileage so the SV650's older fleet does not count against it.</p>
+  </section>
+
+  <section class="facts" id="sources" data-mi="55000" aria-labelledby="h-src">
+    <h2 id="h-src">Official records, each labelled by what it measures.</h2>
+    <div class="factline"><b>21,412,730</b><span>UK MOT inspections, 2005 to 2025, on 3.2 million motorcycles. What failed or was advised, and the mileage at the test.</span></div>
+    <div class="factline"><b>15,995</b><span>Complaints filed by US owners with NHTSA. Safety-related and US-only, so they are always shown on their own.</span></div>
+    <div class="factline"><b>5</b><span>Recall sources: NHTSA with the makers' own reports, UK DVSA, Transport Canada, Japan's MLIT and the EU Safety Gate.</span></div>
+    <div class="factline"><b>5,003</b><span>Models, each kept apart. Different bikes never share a page to make numbers look bigger.</span></div>
+    <p class="never"><s>Star ratings</s><s>Opinion scores</s><s>One number for everything</s><span>Counts, rates and their sources.</span></p>
+  </section>
+
+  <section class="qs" id="questions" data-mi="57000" aria-labelledby="h-q">
+    <h2 id="h-q">Questions riders ask first</h2>
+    <dl>
+      <div><dt>Isn't an MOT mostly bulbs and tyres?</dt><dd>Much of it is, as the descent above shows. Each fail is listed by part, next to how many tests it comes from.</dd></div>
+      <div><dt>My bike was sold in the US.</dt><dd>Most models are sold in both. You get US complaints, recalls from five countries and the UK inspections for the same model.</dd></div>
+      <div><dt>Does a high rate mean a bad bike?</dt><dd>Not on its own. Older, higher-mileage bikes fail more, so we compare at the same age and mileage and against bikes of the same size.</dd></div>
+      <div><dt>How do I check an open recall?</dt><dd>Quote the maker's reference and the frame number to a dealer. They can tell you whether the work was done.</dd></div>
+      <div><dt>What does it cost?</dt><dd>Nothing. No account, no email. Pages carry a few ads.</dd></div>
+      <div><dt>Can I add my own bike?</dt><dd>Yes. Log what you replaced and the mileage in the repair log. It is anonymous and it improves the next rider's page.</dd></div>
+    </dl>
+  </section>
+
+  <section class="end" data-mi="59000" aria-labelledby="h-end">
+    <div><h2 id="h-end">Where is your bike on its curve?</h2><p>Type the model you ride or the one you are about to buy. You will see what usually goes on it, at what mileage, and which recalls to ask about.</p></div>
+    <form class="find" id="search2" role="search" aria-label="Look up a motorcycle">
+      <label for="q2">Make and model</label>
+      <div class="line"><input id="q2" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. Kawasaki Z900"><button class="go" type="submit">Show me what breaks</button></div>
+      <ul id="q2-list" role="listbox" hidden></ul>
+      <p class="hint">Free, no sign-up.</p>
+      <output class="result" hidden aria-live="polite"></output>
+    </form>
+  </section>
+
+  <section class="foreword" data-mi="60000" aria-labelledby="h-fw">
+    <h2 id="h-fw">Why this exists</h2>
+    <p>Buying a used motorcycle means trusting a stranger's word, a few photos and whatever a forum thread says about the model. Yet the real record exists: millions of official inspections, owner complaints and recalls. It sits in government files nobody joins up, under factory codes few riders can read.</p>
+    <p>So we joined them up. Every inspection, complaint and recall matched to the exact model, every figure labelled by what it measures, and a repair log where riders add what broke and when.</p>
+    <p>Look the bike up before you go and see it. If it saves you one bad purchase, it has done its job.</p>
+    <p class="by">The founder, motorcycleproblems.com</p>
+  </section>
+</main>
+
+<footer><span>motorcycleproblems.com · DVSA MOT data, NHTSA, DVSA recalls, Transport Canada, MLIT, EU Safety Gate</span><span>The ride above uses real Yamaha MT-07 records.</span></footer>
+
+<script src="../models.js"></script>
+<script src="../search.js"></script>
+<script>
+(function(){
+  // build the drums: 6 digits, the last in amber like a real odometer's tenths wheel
+  document.querySelectorAll('[data-odo]').forEach(function(o){
+    var h='';
+    for(var i=0;i<6;i++){
+      var s='';for(var d=0;d<=10;d++)s+='<span>'+(d%10)+'</span>';
+      h+='<span class="drum'+(i===5?' last':'')+'"><span class="strip">'+s+'</span></span>';
+    }
+    o.innerHTML=h+'<span class="odo-unit">MILES</span>';
+  });
+  var drums=[].map.call(document.querySelectorAll('[data-odo]'),function(o){return [].slice.call(o.querySelectorAll('.strip'))});
+  function setMiles(mi){
+    var v=Math.max(0,Math.min(999999,mi));
+    drums.forEach(function(ds){
+      // each wheel turns as the one to its right rolls over, like a mechanical odometer
+      for(var i=0;i<6;i++){
+        var place=Math.pow(10,5-i), whole=Math.floor(v/place)%10, frac=0;
+        var below=v%place;
+        if(i<5 && below>place-1) frac=below-(place-1);
+        ds[i].style.setProperty('--v',(whole+frac).toFixed(3));
+      }
+    });
+  }
+  // map scroll to mileage using each stop's own figure
+  var stops=[].slice.call(document.querySelectorAll('[data-mi]'));
+  var mini=document.querySelector('.mini');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function frame(){
+    var y=scrollY+innerHeight*.5, pts=[[0,0]];
+    stops.forEach(function(s){pts.push([s.offsetTop+s.offsetHeight*.3, +s.dataset.mi])});
+    var mi=pts[pts.length-1][1];
+    for(var i=1;i<pts.length;i++){ if(y<pts[i][0]){ var a=pts[i-1],b=pts[i]; mi=a[1]+(b[1]-a[1])*Math.max(0,(y-a[0])/(b[0]-a[0])); break; } }
+    if(scrollY<innerHeight*.25) mi=Math.min(mi,scrollY*4);
+    setMiles(mi);
+    var p=Math.min(1,mi/60000);
+    document.body.style.setProperty('--p',p.toFixed(4));
+    document.body.classList.toggle('lit',p>0.33);
+    mini.classList.toggle('on',scrollY>innerHeight*.8);
+  }
+  var ticking=false;
+  addEventListener('scroll',function(){ if(!ticking){ticking=true;requestAnimationFrame(function(){ticking=false;frame()})} },{passive:true});
+  addEventListener('resize',frame); frame();
+  // reveal each stop once
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.25});
+  document.querySelectorAll('.reveal').forEach(function(el){ if(reduce) el.classList.add('in'); else io.observe(el); });
+  MotoSearch(document.getElementById('search'));
+  MotoSearch(document.getElementById('search2'));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yamaha Reliability: Problems and Recalls by Model</title>
+<meta name="description" content="What breaks on 387 Yamaha models, at what mileage, and which years were recalled. Official records, each labelled by source.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Red+Hat+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../home/style.css">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body class="page">
+
+<a class="skip" href="#article">Skip to the page</a>
+
+<header class="masthead">
+  <a class="wordmark" href="/">motorcycle<b>problems</b>.com</a>
+  <nav aria-label="Main">
+    <a href="/types/">Bike types</a>
+    <a href="/brands/">Makes</a>
+    <a href="/recalls/">Recalls</a>
+    <a href="/about/methodology/">How we count</a>
+  </nav>
+</header>
+
+<main id="article">
+<section class="page-head">
+  <div class="ph-text">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Yamaha</span></nav>
+    <h1>Yamaha reliability: <span class="lo">problems and recalls by model</span></h1>
+    <p class="byline">Updated 26 November 2026 · Records from UK DVSA, NHTSA, Transport Canada, EU Safety Gate and Japan MLIT</p>
+  </div>
+  <aside class="plate" aria-label="Yamaha at a glance">
+    <h2 class="plate-model"><span class="nb">Yamaha</span></h2>
+    <dl>
+      <div><dt>Models we hold records for</dt><dd class="num" data-k="models">387</dd></div>
+      <div><dt>UK inspections</dt><dd class="num" data-k="tests"></dd></div>
+      <div><dt>Recall notices</dt><dd class="num" data-k="recalls"></dd></div>
+      <div><dt>US owner complaints</dt><dd class="num" data-k="complaints"></dd></div>
+    </dl>
+  </aside>
+</section>
+
+<div class="doc doc-hub">
+  <nav class="toc-rail" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ol>
+      <li><a href="#reliable"><b>1</b>Is Yamaha reliable?</a></li>
+      <li><a href="#models"><b>2</b>Every Yamaha model</a></li>
+      <li><a href="#recalls"><b>3</b>Recalls by year</a></li>
+      <li><a href="#owners"><b>4</b>What owners report</a></li>
+      <li><a href="#method"><b>5</b>How we compare</a></li>
+    </ol>
+  </nav>
+
+  <article class="body">
+    <section id="reliable" class="part-sec">
+      <h2><span class="sec-no">1</span>Is Yamaha reliable?</h2>
+      <p class="capsule"><strong>Yamahas fail UK inspections about as often as other bikes their size at the same mileage.</strong> Across <span data-k="brandn"></span> tests, <span data-k="brandA"></span> in every 100 failed, against <span data-k="brandE"></span> for bikes of the same engine size and mileage. Differences between Yamaha models are far bigger than that gap, so the model matters more than the badge.</p>
+
+      <figure class="figure wide">
+        <figcaption>
+          <span class="fig-no">Fig. 2</span>
+          <span class="fig-t" id="fig-models-title">How Yamaha's most-tested models compare with bikes their size</span>
+          <span class="fig-s">Failed UK inspections per 100 tests, minus the rate for bikes of the same engine size at the same mileage</span>
+          <button class="info" type="button" popovertarget="src-fig2" aria-label="Source for figure 2">i</button>
+          <span id="src-fig2" class="pop" popover>UK DVSA MOT tests, 2005 to 2025. The 20 Yamaha models with the most tests. Each model is compared with all motorcycles in its engine size group, mileage band by mileage band.</span>
+        </figcaption>
+        <div class="legend"><span class="li"><span class="sw better"></span>Fails less</span><span class="li"><span class="sw worse"></span>Fails more</span><span class="li"><span class="sw group"></span>About the same (within 0.5)</span></div>
+        <div class="chart" id="fig-models"></div>
+      </figure>
+    </section>
+
+    <aside class="ad" aria-label="Advertisement"><span>Advertisement</span></aside>
+
+    <section id="models" class="part-sec">
+      <h2><span class="sec-no">2</span>Every Yamaha model</h2>
+      <p>Every Yamaha we hold records for. Sort by any column, or filter by name or bike type. Models with fewer than 1,000 UK inspections show their recalls and complaints, but no comparison.</p>
+
+      <div class="index-tools">
+        <label class="filter"><span class="vh">Filter models</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+          <input id="mfilter" type="search" placeholder="Filter by model or engine size" autocomplete="off">
+        </label>
+        <div class="chips" id="chips" role="group" aria-label="Bike type"></div>
+      </div>
+
+      <div class="table-wrap wide">
+        <table class="index-table" id="mtable">
+          <thead><tr>
+            <th scope="col" data-sort="m" aria-sort="none"><button type="button">Model</button></th>
+            <th scope="col" data-sort="cc" class="r" aria-sort="none"><button type="button">Engine</button></th>
+            <th scope="col" data-sort="t" class="r" aria-sort="descending"><button type="button">UK inspections</button></th>
+            <th scope="col" data-sort="d" class="r" aria-sort="none"><button type="button">Vs bikes its size</button></th>
+            <th scope="col" data-sort="r" class="r" aria-sort="none"><button type="button">Recall notices</button></th>
+            <th scope="col" data-sort="k" class="r" aria-sort="none"><button type="button">US complaints</button></th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="index-foot"><p id="mcount" aria-live="polite"></p><button type="button" class="more-btn" id="mmore">Show all models</button></div>
+    </section>
+
+    <section id="recalls" class="part-sec">
+      <h2><span class="sec-no">3</span>Yamaha recalls by year</h2>
+      <p class="capsule"><strong>Yamaha has filed <span data-k="campaigns"></span> US recall campaigns for motorcycles and scooters since 1980.</strong> Every recall is fixed free at any Yamaha dealer, on new and used bikes.</p>
+
+      <figure class="figure wide">
+        <figcaption>
+          <span class="fig-no">Fig. 3</span>
+          <span class="fig-t">Yamaha US recall campaigns per year, 2000 to 2026</span>
+          <span class="fig-s">Number of new recall campaigns filed with NHTSA each year</span>
+          <button class="info" type="button" popovertarget="src-fig3" aria-label="Source for figure 3">i</button>
+          <span id="src-fig3" class="pop" popover>NHTSA recall campaigns for Yamaha motorcycles and scooters, by the date each campaign was filed. One campaign can cover several models.</span>
+        </figcaption>
+        <div class="chart" id="fig-years"></div>
+      </figure>
+
+      <h3 class="sub-h">Latest Yamaha recalls</h3>
+      <div class="table-wrap">
+        <table class="register wide">
+          <thead><tr><th scope="col">Filed</th><th scope="col">Bikes</th><th scope="col">Part</th><th scope="col">Notice</th></tr></thead>
+          <tbody>
+            <tr><td class="num">5 Jun 2026</td><td>Tenere 700</td><td>Turn signals</td><td><a class="ref" href="https://www.nhtsa.gov/recalls?nhtsaId=26V367000">26V-367</a></td></tr>
+            <tr><td class="num">27 Mar 2026</td><td>TW200</td><td>Speedometer and odometer</td><td><a class="ref" href="https://www.nhtsa.gov/recalls?nhtsaId=26V197000">26V-197</a></td></tr>
+            <tr><td class="num">12 Nov 2025</td><td>XMAX 300</td><td>Engine fasteners</td><td><a class="ref" href="https://www.nhtsa.gov/recalls?nhtsaId=25V778000">25V-778</a></td></tr>
+            <tr><td class="num">16 Apr 2025</td><td>MT-09, MT-10, XSR900, Tracer 9 GT</td><td>Throttle position sensor</td><td><a class="ref" href="https://www.nhtsa.gov/recalls?nhtsaId=25V248000">25V-248</a></td></tr>
+            <tr><td class="num">10 Jul 2023</td><td>Tenere 700</td><td>Brake caliper</td><td><a class="ref" href="https://www.nhtsa.gov/recalls?nhtsaId=23V472000">23V-472</a></td></tr>
+            <tr><td class="num">7 Mar 2022</td><td>MT-09, Tracer 9, Tracer 9 GT</td><td>Engine control software</td><td><a class="ref" href="https://www.nhtsa.gov/recalls?nhtsaId=22V130000">22V-130</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <aside class="ad" aria-label="Advertisement"><span>Advertisement</span></aside>
+
+    <section id="owners" class="part-sec">
+      <h2><span class="sec-no">4</span>What Yamaha owners report</h2>
+      <p>When I asked riders on Reddit what had actually broken, these Yamaha owners answered. Each quote matches something the official records show for that model.</p>
+      <div class="quotes two">
+        <figure class="quote">
+          <blockquote>High/low beam switch needed cleaning around 50k or otherwise switching to high beam turned off my lights.</blockquote>
+          <figcaption>Owner of a 2017 FZ-07, <a href="https://www.reddit.com/r/MT07/comments/1xylfvo/mt07_owners_what_has_actually_broken_on_yours_so/19ss6m9g0pc91/">on r/MT07</a></figcaption>
+          <p class="match"><span>The records</span> Lights and electrics is the MT-07's top reason for failing a UK inspection. <a href="/yamaha/mt-07/">MT-07 problems</a></p>
+        </figure>
+        <figure class="quote">
+          <blockquote>Dealer belatedly did the TPS recall but the delay may have worked in my favor.</blockquote>
+          <figcaption>Owner of a 2025 MT-09, <a href="https://www.reddit.com/r/MT09/comments/1xylgb9/mt09_owners_what_has_actually_broken_on_yours_so/19sssav0mp279/">on r/MT09</a></figcaption>
+          <p class="match"><span>The records</span> US recall <a class="ref" href="https://www.nhtsa.gov/recalls?nhtsaId=25V248000">25V-248</a> covers the throttle position sensor on 2021 to 2025 MT-09s. <a href="/yamaha/mt-09/">MT-09 problems</a></p>
+        </figure>
+        <figure class="quote">
+          <blockquote>Electrical system wasn't keeping up and let the battery go flat while riding. New voltage regulator fixed it.</blockquote>
+          <figcaption>Owner of a 2007 Yamaha FZ6, <a href="https://www.reddit.com/r/motorcycles/comments/1y0bo6j/what_has_actually_broken_on_your_bike_so_far/19svlun0g3gzp/">on r/motorcycles</a></figcaption>
+          <p class="match"><span>The records</span> Fuel injection and electrical faults are the FZ6's top US complaints. <a href="/yamaha/fz6/">FZ6 problems</a></p>
+        </figure>
+        <figure class="quote">
+          <blockquote>Stator replacement in May 2022 (about 29,000 miles). That's been it!</blockquote>
+          <figcaption>Owner of a 2002 Yamaha YZF-R1, <a href="https://www.reddit.com/r/motorcycles/comments/1y0bo6j/what_has_actually_broken_on_your_bike_so_far/19svnsk532zt1/">on r/motorcycles</a></figcaption>
+          <p class="match"><span>The records</span> Electrical faults are the R1's second most common US complaint. <a href="/yamaha/yzf-r1/">YZF-R1 problems</a></p>
+        </figure>
+      </div>
+    </section>
+
+    <section id="method" class="part-sec">
+      <h2><span class="sec-no">5</span>How we compare Yamaha models</h2>
+      <ol class="method">
+        <li><strong>Like with like.</strong> Each model is compared with all motorcycles of the same engine size, mileage band by mileage band, so an old, high-mileage bike isn't judged against new ones.</li>
+        <li><strong>Enough tests, or no rate.</strong> We only compare models with at least 1,000 UK inspections.</li>
+        <li><strong>Recalls are counted as notices.</strong> One defect filed in five countries is five notices. Each model page groups them back into real defects.</li>
+        <li><strong>Complaints are reported, not checked.</strong> US owner complaints are early signs, never proof on their own.</li>
+      </ol>
+      <p class="small">A full methodology page is coming.</p>
+    </section>
+  </article>
+</div>
+</main>
+
+<footer class="colophon">
+  <div class="cols">
+    <p><b>Sources</b> <a href="https://www.data.gov.uk/dataset/e3939ef8-30c7-4ca8-9c7c-ad9475cc9b2f/anonymised-mot-tests-and-results">DVSA MOT data</a>, <a href="https://www.nhtsa.gov/">NHTSA</a>, <a href="https://tc.canada.ca/en/road-transportation/motor-vehicle-safety/motor-vehicle-safety-recalls">Transport Canada</a>, <a href="https://ec.europa.eu/safety-gate">EU Safety Gate</a>, <a href="https://www.mlit.go.jp/">Japan MLIT</a></p>
+    <p><b>Data as of</b> November 2026</p>
+    <p><b>Independent.</b> Not linked to any maker, dealer or insurer.</p>
+  </div>
+</footer>
+
+<script src="yamaha-data.js"></script>
+<script src="pages.js"></script>
+</body>
+</html>

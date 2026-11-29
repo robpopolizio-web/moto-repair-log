@@ -1,0 +1,22 @@
+/* Print stylesheet: the inspection sheet travels to the viewing. */
+@page { margin: 14mm; }
+body { font-size: 11pt; color: #000; }
+.masthead, .site-foot, .ad, .rail-ad, .entry-nav, .odo-rail, .info, .skip, .sheet-tools, .crumbs { display: none !important; }
+.title-block { background: none; color: #000; }
+.crumbs, .crumbs li, .crumbs a, .crumbs [aria-current] { color: #000; }
+.title-block h1 { color: #000; margin-top: 0; }
+.byline, .byline time, .byline b { color: #000; border-color: #999; }
+.opener { background: none; color: #000; border: 1px solid #000; }
+.opener .where, .opener .where b, .opener .of { color: #000; }
+.inside-cover > header { background: none; color: #000; }
+a { color: #000; }
+.entry, .faq { break-inside: auto; }
+.figure, .sheet, .recalls tr, .quote { break-inside: avoid; }
+details { display: block; }
+details > *:not(summary) { display: block; }
+html.print-sheet body * { visibility: hidden; }
+html.print-sheet #inspection-sheet, html.print-sheet #inspection-sheet * { visibility: visible; }
+html.print-sheet #inspection-sheet { position: absolute; left: 0; top: 0; width: 100%; }
+.checks input[type="checkbox"] { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+.inside-cover > header h2, .inside-cover > header span { color: #000; }

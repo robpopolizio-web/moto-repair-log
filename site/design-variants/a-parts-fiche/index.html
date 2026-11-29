@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>motorcycleproblems.com</title>
+<meta name="description" content="motorcycleproblems.com is a motorcycle reliability database of 21M+ records from official recall, complaint and inspection databases worldwide (including NHTSA and UK MOT), plus an owner-submitted repair log that records what was fixed or replaced and the mileage at the time.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#lookup-input">Skip to the bike lookup</a>
+
+<header class="mast">
+  <div class="mast__in">
+    <a class="mark" href="index.html" aria-label="motorcycleproblems.com, home">
+      <span class="mark__plate" aria-hidden="true">MP</span>
+      <span>motorcycleproblems<span class="mark__tld">.com</span></span>
+    </a>
+    <nav class="mast__nav" aria-label="Site">
+      <a href="#by-make" class="hide-sm">Index</a>
+      <a href="#record-types" class="hide-sm">Record types</a>
+      <a href="/">Log a repair</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="cover" aria-labelledby="cover-title">
+    <div class="cover__in">
+      <div class="cover__strip">
+        <span>Catalogue of motorcycle records</span>
+        <span>Records as of 26 November 2026</span>
+      </div>
+
+      <div class="cover__grid">
+        <div>
+          <h1 id="cover-title">Know what breaks before you buy.</h1>
+          <p class="cover__lede">Repair, recall and inspection records for 1,737 motorcycles, by model, year and mileage.</p>
+        </div>
+
+
+        <div class="lookup" id="lookup">
+          <form role="search" id="lookup-form" autocomplete="off">
+            <label class="lookup__label" for="lookup-input">Look up a bike: model name</label>
+            <div class="lookup__row">
+              <input id="lookup-input" type="search" placeholder="Yamaha MT-07" spellcheck="false"
+                     aria-describedby="lookup-hint">
+              <button type="submit">Look up</button>
+            </div>
+          </form>
+          <p class="lookup__hint" id="lookup-hint">Make and model, like
+            <button type="button" data-try="Yamaha MT-07">Yamaha MT-07</button>,
+            <button type="button" data-try="Suzuki SV650">Suzuki SV650</button> or
+            <button type="button" data-try="Kawasaki Z900">Kawasaki Z900</button>.
+          </p>
+          <div class="results" id="results" hidden>
+            <div class="results__head" aria-hidden="true">
+              <span>Model</span><span>UK inspections</span><span>US complaints</span><span>Recall notices</span><span>Entry</span>
+            </div>
+            <ul id="results-list" role="listbox" aria-label="Matching models"></ul>
+            <p class="results__note" id="results-note" hidden></p>
+          </div>
+          <p class="picked" id="picked" role="status" aria-live="polite" hidden></p>
+        </div>
+
+        <aside class="spec" aria-labelledby="spec-title">
+          <div class="spec__title">
+            <h2 id="spec-title">Records on file</h2>
+            <span class="info">
+              <button class="info__btn" type="button" aria-expanded="false" aria-controls="pop-spec" aria-label="About these counts">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="9.2" y="8.4" width="1.6" height="6" fill="currentColor"/><circle cx="10" cy="6" r="1.05" fill="currentColor"/></svg>
+              </button>
+              <span class="info__pop" id="pop-spec" role="dialog" aria-label="About these counts" hidden>
+                <span class="label">Source</span>
+                <span>Record counts as of 26 November 2026. Each figure is always labelled with its type and source.</span>
+              </span>
+            </span>
+          </div>
+          <table>
+            <thead>
+              <tr><th scope="col">Record type and source</th><th scope="col">Records</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">UK MOT inspections <small>DVSA, 2005 to 2025, on 3,240,208 individual motorcycles</small></th><td class="num">21,412,730</td></tr>
+              <tr><th scope="row">US owner complaints <small>NHTSA</small></th><td class="num">15,995</td></tr>
+              <tr><th scope="row">US recall campaigns <small>NHTSA, with the makers' recall documents</small></th><td class="num">1,273</td></tr>
+              <tr><th scope="row">Canada recalls <small>Transport Canada</small></th><td class="num">1,060</td></tr>
+              <tr><th scope="row">EU alerts <small>EU Safety Gate</small></th><td class="num">898</td></tr>
+              <tr><th scope="row">UK recalls <small>DVSA</small></th><td class="num">895</td></tr>
+              <tr><th scope="row">Japan recalls <small>MLIT</small></th><td class="num">443</td></tr>
+              <tr class="spec__total"><th scope="row">Models in the catalogue <small>from 316 brands</small></th><td class="num">1,737</td></tr>
+            </tbody>
+          </table>
+          <p class="spec__foot">A recall is a recall. A complaint is a complaint.</p>
+        </aside>
+
+        <p class="cover__desc"><span class="label">About this catalogue</span>motorcycleproblems.com is a motorcycle reliability database of 21M+ records from official recall, complaint and inspection databases worldwide (including NHTSA and UK MOT), plus an owner-submitted repair log that records what was fixed or replaced and the mileage at the time.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="idx">
+    <div class="idx__in">
+      <div class="idx__two">
+        <section aria-labelledby="by-make">
+          <div class="plate-head">
+            <h2 id="by-make">Index by make</h2>
+            <span class="fig">IDX / A</span>
+          </div>
+          <ul class="index-list index-list--brands" id="brand-list">
+            <li><button type="button" data-brand="Honda">Honda<span class="dots"></span><span class="num" data-count="Honda"></span></button></li>
+            <li><button type="button" data-brand="Harley-Davidson">Harley-Davidson<span class="dots"></span><span class="num" data-count="Harley-Davidson"></span></button></li>
+            <li><button type="button" data-brand="Yamaha">Yamaha<span class="dots"></span><span class="num" data-count="Yamaha"></span></button></li>
+            <li><button type="button" data-brand="Kawasaki">Kawasaki<span class="dots"></span><span class="num" data-count="Kawasaki"></span></button></li>
+            <li><button type="button" data-brand="Suzuki">Suzuki<span class="dots"></span><span class="num" data-count="Suzuki"></span></button></li>
+            <li><button type="button" data-brand="BMW">BMW<span class="dots"></span><span class="num" data-count="BMW"></span></button></li>
+            <li><button type="button" data-brand="Triumph">Triumph<span class="dots"></span><span class="num" data-count="Triumph"></span></button></li>
+            <li><button type="button" data-brand="Ducati">Ducati<span class="dots"></span><span class="num" data-count="Ducati"></span></button></li>
+            <li><button type="button" data-brand="KTM">KTM<span class="dots"></span><span class="num" data-count="KTM"></span></button></li>
+          </ul>
+          <p class="idx__note">Figures are the number of models listed for each make. Pick one to list its models in the lookup.</p>
+        </section>
+
+        <section aria-labelledby="by-type">
+          <div class="plate-head">
+            <h2 id="by-type">Index by bike type</h2>
+            <span class="fig">IDX / B</span>
+          </div>
+          <ul class="index-list">
+            <li><a href="/types/naked/">Naked<span class="dots"></span></a></li>
+            <li><a href="/types/sport/">Sport<span class="dots"></span></a></li>
+            <li><a href="/types/adventure/">Adventure<span class="dots"></span></a></li>
+            <li><a href="/types/touring/">Touring<span class="dots"></span></a></li>
+            <li><a href="/types/cruiser/">Cruiser<span class="dots"></span></a></li>
+            <li><a href="/types/scrambler/">Scrambler<span class="dots"></span></a></li>
+            <li><a href="/types/commuter-125/">Commuter 125<span class="dots"></span></a></li>
+            <li><a href="/types/scooter/">Scooter<span class="dots"></span></a></li>
+          </ul>
+          <p class="idx__note">Sample entry: <a href="mt-07.html">Yamaha MT-07 common problems</a>.</p>
+        </section>
+      </div>
+
+      <section aria-labelledby="record-types" id="types">
+        <div class="plate-head">
+          <h2 id="record-types">Four record types, always labelled</h2>
+          <span class="fig">IDX / C</span>
+        </div>
+        <dl class="types">
+          <div class="types__item">
+            <dt><span class="code">REC</span>Recall</dt>
+            <dd>Manufacturer-confirmed safety defects.<span class="src">NHTSA, DVSA, Transport Canada, MLIT, EU Safety Gate</span></dd>
+          </div>
+          <div class="types__item">
+            <dt><span class="code">INS</span>Inspection</dt>
+            <dd>UK MOT roadworthiness tests.<span class="src">DVSA, 2005 to 2025</span></dd>
+          </div>
+          <div class="types__item">
+            <dt><span class="code">CMP</span>Complaint</dt>
+            <dd>Owner-reported, unverified.<span class="src">US NHTSA</span></dd>
+          </div>
+          <div class="types__item">
+            <dt><span class="code">LOG</span>Owner repair log</dt>
+            <dd>What was fixed or replaced, and the mileage at the time.<span class="src">Submitted by riders</span></dd>
+          </div>
+        </dl>
+        <p class="rule-line">Every figure tells you where it came from. Models are kept apart, never merged to make numbers bigger.</p>
+      </section>
+
+      <div class="log-link">
+        <p>Riders log what was fixed or replaced and the mileage. About 195 bikes logged so far, mostly from Reddit threads.</p>
+        <a href="/">Log a repair on your bike</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="foot__in">
+    <p>motorcycleproblems.com is a motorcycle reliability database of 21M+ records from official recall, complaint and inspection databases worldwide (including NHTSA and UK MOT), plus an owner-submitted repair log that records what was fixed or replaced and the mileage at the time.</p>
+    <div>
+      <div class="foot__links">
+        <a href="mt-07.html">Sample entry: MT-07</a>
+        <a href="/about/methodology/">Methodology</a>
+        <a href="/">Log a repair on your bike</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="models.js"></script>
+<script src="fiche.js"></script>
+<script>
+(function () {
+  "use strict";
+  var MODELS = window.MODELS || [];
+  var OPEN = { "Yamaha MT-07": "mt-07.html" };
+  var fmt = function (n) { return Number(n).toLocaleString("en-GB"); };
+  var norm = function (s) { return s.toLowerCase().replace(/[^a-z0-9]/g, ""); };
+  var INDEX = MODELS.map(function (m) {
+    return { m: m, k: norm(m[0]), mk: norm(m[0].split(" ").slice(1).join(" ")) };
+  });
+
+  // Real model counts per make, from the model list
+  document.querySelectorAll("[data-count]").forEach(function (el) {
+    var b = el.getAttribute("data-count") + " ";
+    var n = MODELS.filter(function (m) { return m[0].indexOf(b) === 0; }).length;
+    el.textContent = fmt(n);
+  });
+
+  var form = document.getElementById("lookup-form");
+  var input = document.getElementById("lookup-input");
+  var box = document.getElementById("results");
+  var list = document.getElementById("results-list");
+  var note = document.getElementById("results-note");
+  var picked = document.getElementById("picked");
+  var items = [], active = -1, total = 0;
+
+  input.setAttribute("role", "combobox");
+  input.setAttribute("aria-autocomplete", "list");
+  input.setAttribute("aria-expanded", "false");
+  input.setAttribute("aria-controls", "results-list");
+
+  function find(q) {
+    var k = norm(q);
+    if (k.length < 2) { total = 0; return []; }
+    var starts = [], inside = [];
+    INDEX.forEach(function (e) {
+      if (e.k.indexOf(k) === 0 || e.mk.indexOf(k) === 0) starts.push(e.m);
+      else if (e.k.indexOf(k) > 0) inside.push(e.m);
+    });
+    var all = starts.concat(inside);
+    total = all.length;
+    return all.slice(0, 8);
+  }
+
+  function cell(lab, v) {
+    return '<span class="n"><span class="opt__mlab">' + lab + "</span>" + fmt(v) + "</span>";
+  }
+
+  function render() {
+    list.innerHTML = "";
+    note.hidden = true;
+    var q = input.value.trim();
+    items = find(q);
+    items.forEach(function (m, i) {
+      var li = document.createElement("li");
+      var open = OPEN[m[0]];
+      li.id = "opt-" + i;
+      li.className = "opt" + (open ? " opt--open" : "");
+      li.setAttribute("role", "option");
+      li.setAttribute("aria-selected", "false");
+      li.setAttribute("aria-label", m[0] + ": " + fmt(m[1]) + " UK inspections, " + fmt(m[2]) +
+        " US complaints, " + fmt(m[3]) + " recall notices. " + (open ? "Entry open." : "Page coming soon."));
+      li.innerHTML = '<span class="opt__name"></span>' + cell("UK inspections", m[1]) +
+        cell("US complaints", m[2]) + cell("Recall notices", m[3]) +
+        '<span class="opt__st">' + (open ? "Open entry" : "Page coming soon") + "</span>";
+      li.querySelector(".opt__name").textContent = m[0];
+      li.addEventListener("mousedown", function (e) { e.preventDefault(); choose(m); });
+      list.appendChild(li);
+    });
+    if (!items.length && q.length > 1) {
+      var none = document.createElement("li");
+      none.className = "results__empty";
+      none.setAttribute("role", "option");
+      none.setAttribute("aria-disabled", "true");
+      none.textContent = "No model by that name in the catalogue. Try the make and model, like Honda CB500F.";
+      list.appendChild(none);
+    }
+    if (total > items.length) {
+      note.textContent = "Showing " + items.length + " of " + fmt(total) + " matches. Type more of the name to narrow the list.";
+      note.hidden = false;
+    }
+    var show = list.children.length > 0;
+    box.hidden = !show;
+    input.setAttribute("aria-expanded", show ? "true" : "false");
+    input.removeAttribute("aria-activedescendant");
+    active = -1;
+  }
+
+  function paint() {
+    [].forEach.call(list.querySelectorAll(".opt"), function (li, i) {
+      li.setAttribute("aria-selected", i === active ? "true" : "false");
+    });
+    if (active >= 0) input.setAttribute("aria-activedescendant", "opt-" + active);
+  }
+
+  function choose(m) {
+    var open = OPEN[m[0]];
+    if (open) { window.location.href = open; return; }
+    input.value = m[0];
+    box.hidden = true;
+    input.setAttribute("aria-expanded", "false");
+    picked.textContent = m[0] + ": the catalogue entry page is coming soon. On file now: " + fmt(m[1]) +
+      " UK inspections, " + fmt(m[2]) + " US owner complaints and " + fmt(m[3]) + " recall notices.";
+    picked.hidden = false;
+  }
+
+  input.addEventListener("input", function () { picked.hidden = true; render(); });
+  input.addEventListener("focus", function () { if (input.value.trim().length > 1) render(); });
+  input.addEventListener("keydown", function (e) {
+    if (box.hidden || !items.length) return;
+    if (e.key === "ArrowDown") { active = Math.min(items.length - 1, active + 1); paint(); e.preventDefault(); }
+    else if (e.key === "ArrowUp") { active = Math.max(0, active - 1); paint(); e.preventDefault(); }
+    else if (e.key === "Escape") { box.hidden = true; input.setAttribute("aria-expanded", "false"); }
+  });
+  input.addEventListener("blur", function () {
+    setTimeout(function () { box.hidden = true; input.setAttribute("aria-expanded", "false"); }, 150);
+  });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var pick = items[active >= 0 ? active : 0] || find(input.value)[0];
+    if (pick) choose(pick);
+    else {
+      picked.textContent = "Type a make and model first, like Yamaha MT-07 or SV650.";
+      picked.hidden = false;
+      input.focus();
+    }
+  });
+
+  function fill(v) { input.value = v; picked.hidden = true; input.focus(); render(); }
+  document.querySelectorAll("[data-try]").forEach(function (b) {
+    b.addEventListener("click", function () { fill(b.getAttribute("data-try")); });
+  });
+  document.querySelectorAll("[data-brand]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.getElementById("lookup").scrollIntoView({ block: "center" });
+      fill(b.getAttribute("data-brand"));
+    });
+  });
+})();
+</script>
+</body>
+</html>
