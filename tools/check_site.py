@@ -76,7 +76,13 @@ titles = defaultdict(list); descs = defaultdict(list)
 for path, p in pages.items():
     t = H.unescape(p.title.strip()); d = p.meta.get("description", "")
     titles[t].append(path); descs[d].append(path)
-    if len(t) > 60: issues["title over 60"].append((path, len(t)))
+    # model pages follow the owner's title templates (brand and model within the first 40 characters,
+    # longer overall); every other page keeps the 60-character limit
+    is_model = path.count("/") == 3 and not path.startswith(("/types/", "/blog/", "/about/"))
+    if is_model:
+        nm = t[7:].split(" Reliable?")[0] if t.startswith("Is the ") else t.split(" Common Problems")[0]
+        if t.find(nm) + len(nm) > 40 and len(nm) <= 40: issues["model name past 40 characters in title"].append((path, t))
+    elif len(t) > 60: issues["title over 60"].append((path, len(t)))
     if not d or len(d) > 160: issues["description missing or over 160"].append((path, len(d)))
     if p.heads.count(1) != 1: issues["H1 count not 1"].append((path, p.heads.count(1)))
     prev = 0

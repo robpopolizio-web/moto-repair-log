@@ -2,9 +2,14 @@
 interface Crumb { label: string; href?: string }
 interface Props { crumbs: Crumb[]; h1: string; byline: string }
 const { crumbs, h1, byline } = Astro.props;
-const i = h1.indexOf(": ");
-const a = i > 0 ? h1.slice(0, i + 1) : h1;
-const b = i > 0 ? h1.slice(i + 2) : "";
+// model titles: "Brand Model Common Problems ..." or "Is the Brand Model Reliable? Common Problems ...":
+// the bike's name (or the question) stays white, the rest goes in the lighter tone
+const cut = h1.indexOf(" Common Problems");
+const q = h1.startsWith("Is the ") ? h1.indexOf("Reliable?") : -1;
+const i = q > 0 ? q + 9 : cut > 0 ? cut : h1.indexOf(": ") > 0 ? h1.indexOf(": ") + 1 : -1;
+const a = i > 0 ? h1.slice(0, i) : h1;
+const b = i > 0 ? h1.slice(i).replace(/^:?\s+/, "") : "";
+const long = h1.length > 48;
 ---
 <section class="page-head">
   <div class="ph-text">
@@ -16,7 +21,7 @@ const b = i > 0 ? h1.slice(i + 2) : "";
         </Fragment>
       ))}
     </nav>
-    <h1>{a}{b && <Fragment> <span class="lo">{b}</span></Fragment>}</h1>
+    <h1 class:list={[{ long }]}>{a}{b && <Fragment> <span class="lo">{b}</span></Fragment>}</h1>
     <p class="byline">{byline}</p>
   </div>
   <slot />

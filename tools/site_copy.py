@@ -99,6 +99,28 @@ def pick(key, options):
     return options[h(key, len(options))]
 
 
+def record_count(m, comp=None):
+    """Every record behind a model page: inspections, recall notices, owner complaints, owner repairs."""
+    n = m.get("allTests") or ((m.get("mot") or {}).get("tests") or 0)
+    n += sum(len(r.get("notices") or [1]) for r in m.get("recalls", []))
+    c = m.get("complaints")
+    n += (c.get("n") or 0) if isinstance(c, dict) else len(c or [])
+    n += (m.get("owners") or {}).get("repairs") or 0
+    return n
+
+
+def model_title(m, name, comp=None):
+    """Title and H1 (kept identical). Half the pages get each template, by a stable hash of the URL.
+    "Is the ..." pushes the name back, so it's used only when brand and model still end within
+    the first 40 characters; otherwise the page takes the first template."""
+    n = record_count(m, comp)
+    t1 = f"{name} Common Problems by Mileage" + (f" ({fmt(n)} Owner{'s' if n != 1 else ''})" if n else "") + " & Recalls"
+    t2 = f"Is the {name} Reliable? Common Problems by Mileage & Recalls"
+    if h(m["url"] + "title", 2) == 1 and len("Is the " + name) <= 40:
+        return t2
+    return t1
+
+
 def fmt(n):
     return f"{int(round(n)):,}"
 
@@ -718,10 +740,7 @@ def model_copy(m, by_url, brands, types):
 
     faqs = model_faqs(m, worse, better)
     toc = [{"id": s["id"], "label": TOC_LABEL[s["id"]]} for s in secs] + [{"id": "faq", "label": "Questions"}]
-    title = m["arch"].get("Meta Title") or f"{name} Problems: What Breaks and When"
-    for alt in (f"{name} Problems and Recalls", f"{name} Problems"):
-        if len(title) > 60:
-            title = alt
+    title = model_title(m, name, comp)
     bits = []
     if mo:
         bits.append(f"{fmt(mo['tests'])} inspections")
@@ -735,7 +754,7 @@ def model_copy(m, by_url, brands, types):
         desc = f"What breaks on the {name} and when. See the facts from {join_and(bits)}."
     if len(desc) > 158:
         desc = f"What breaks on the {name}, at what mileage, and what to check before you buy."
-    return {"h1": f"{name} Problems: What Breaks and When", "title": title, "description": desc, "tldr": " ".join(tl),
+    return {"h1": title, "title": title, "description": desc, "tldr": " ".join(tl),
             "sections": secs, "faqs": faqs, "toc": toc}
 
 

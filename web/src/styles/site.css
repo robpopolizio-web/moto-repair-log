@@ -163,3 +163,7 @@ a{text-decoration-line:underline}
 .note-photo{margin:0;position:relative;min-height:280px}
 .note-photo img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:40% 60%;border:1.5px solid var(--ink)}
 @media (max-width:900px){.note-wrap{grid-template-columns:1fr}.note-photo{min-height:0}.note-photo img{position:static;height:auto}}
+/* long model titles (title templates, 2026-11-29) */
+.page-head h1.long{font-size:clamp(1.9rem,2.9vw,3.1rem);line-height:1.02}
+.page-head h1.long .lo{font-size:.62em;line-height:1.1;margin-top:.25em;letter-spacing:0}
+@media (max-width:700px){.page-head h1.long{font-size:clamp(1.45rem,6.4vw,1.9rem)}}
