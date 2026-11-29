@@ -8,7 +8,7 @@ Three parts, each compared with bikes of the same engine size:
    routine upkeep, where "expected" is bikes of the same engine size and age, at the same
    mileage, in the same test period (cells from mot_build.py). Small samples are noisy (about 39 / tests on
    the log scale, fitted from the data), so each model is pulled toward its brand's level,
-   and the brand toward the overall level. A model with 10,000 inspections keeps about 89% of
+   and the brand toward the overall level. A model with 10,000 inspections keeps about 90% of
    its own record; one with 300 keeps about 20%; one with none takes its brand's level.
 2. High mileage (10%). The same comparison for tests at 20,000 miles and over, as a
    deviation from the model's own record, pulled toward zero when that sample is small.
@@ -17,10 +17,11 @@ Three parts, each compared with bikes of the same engine size:
    last sold before 1990 count as average here: recall records barely cover them.
 
 Each part is scaled by its spread among well-measured models (5,000+ inspections) and the
-parts are added with their weights. The total becomes a score by ranking it against the
-well-measured models: a score of 80 means a better total than 80% of them. Brands and
-bike types take the inspection-weighted average of their models' totals, ranked the same
-way, so a brand's score reads like the score of its typical bike on the road.
+parts are added with their weights. The total is centred on the typical well-measured model,
+put back on the inspection log-ratio scale, and turned into a score by to_score(): 50 is
+typical and the score moves with the size of the gap (not the rank), so small differences
+stay near 50. Brands and bike types take the inspection-weighted average of their models'
+totals, scored the same way.
 
 The fitted settings come from fit() and fit_hi(); re-run
 `python3 tools/reliability_score.py --fit` after a big data refresh and paste them in.
@@ -28,15 +29,15 @@ The fitted settings come from fit() and fit_hi(); re-run
 import math
 from bisect import bisect_left, bisect_right
 from collections import defaultdict
-from statistics import pstdev
+from statistics import median, pstdev
 
-# fitted on 2026-11-29 (like-for-like core failures)
-TAU_W = 0.225   # spread of true model effects within a brand (log scale)
-TAU_B = 0.280   # spread of brand effects
-C_NOISE = 61.4  # noise variance of a model's log ratio is C_NOISE / tests
-MU = 0.157      # overall level of the log ratio across brands
-TAU_D = 0.077   # spread of the high-mileage deviation
-C_HI = 21.1     # its noise variance is C_HI / high-mileage tests
+# fitted on 2026-11-29 (like-for-like core failures, bulbs as upkeep)
+TAU_W = 0.246   # spread of true model effects within a brand (log scale)
+TAU_B = 0.292   # spread of brand effects
+C_NOISE = 59.5  # noise variance of a model's log ratio is C_NOISE / tests
+MU = 0.144      # overall level of the log ratio across brands
+TAU_D = 0.075   # spread of the high-mileage deviation
+C_HI = 27.4     # its noise variance is C_HI / high-mileage tests
 RECALL_PRIOR_YEARS = 4.0
 RECALL_FROM = 1990
 WEIGHTS = {"insp": 0.75, "miles": 0.10, "recalls": 0.15}
@@ -50,6 +51,17 @@ BANDS = [(80, "Much better than average"), (60, "Better than average"), (41, "Av
 
 def band(v):
     return next(lab for lo, lab in BANDS if v >= lo)
+
+
+SPREAD = 0.7   # log-ratio scale of to_score
+
+
+def to_score(L):
+    """Score from the size of the gap, not the rank. L is a bike's record on the log-ratio scale of
+    the inspection comparison, centred on the typical well-measured model (0 = average).
+    About 1.15 times the typical failures scores 40 and 0.87 times 60 (the edges of Average);
+    Much worse (20) needs about 1.6 times; Much better (80) about 0.6 times."""
+    return max(1, min(99, round(50 - 50 * math.tanh(L / SPREAD))))
 
 
 class Ranker:
@@ -254,8 +266,12 @@ def score_models(models):
         ks = [k for k in WEIGHTS if k != "recalls" or yrs.get(u)]   # no recall part for bikes sold before 1990
         return sum(WEIGHTS[k] * p[k] for k in ks) / sum(WEIGHTS[k] for k in ks)
     total = {u: tot_of(u, p) for u, p in parts.items()}
-    rank = Ranker([total[u] for u in well])
-    rank_part = {k: Ranker([parts[u][k] for u in well]) for k in WEIGHTS}
+    # centre on the typical well-measured model, back on the inspection log-ratio scale
+    mid = median([total[u] for u in well])
+    mid_k = {k: median([parts[u][k] for u in well]) for k in WEIGHTS}
+    unit = sd["insp"]
+    rank = lambda t: to_score((t - mid) * unit)
+    rank_part = {k: (lambda k: lambda z: to_score((z - mid_k[k]) * unit))(k) for k in WEIGHTS}
 
     for m in models:
         u = m["url"]
@@ -264,12 +280,13 @@ def score_models(models):
             continue
         share, n = insp[u][1], insp[u][2]
         v = rank(total[u])
+        L = round((total[u] - mid) * unit, 4)
         young = bool(n) and _young(m)
         conf = "high" if n >= HIGH else "medium" if n >= MEDIUM else "low"
         if young and conf == "high":
             conf = "medium"                  # a short record: little evidence yet on how it ages
         m["score"] = {
-            "v": v, "band": band(v), "conf": conf, "young": young,
+            "v": v, "band": band(v), "conf": conf, "young": young, "L": L,
             "t": round(total[u], 4), "own": round(share, 2), "tests": n,
             "parts": {"insp": rank_part["insp"](parts[u]["insp"]),
                       "miles": rank_part["miles"](parts[u]["miles"]) if (_rated(m) and _hi(m)) else None,

@@ -480,15 +480,16 @@ _PEERS = {}
 
 
 def _peer_rank(m, by_url, key, members):
-    """Share (0-100) of well-measured peers with a worse record than this model."""
+    """1-99 on the score's scale: this model's record against the average of well-measured peers
+    (same type or size), from the size of the gap, not the rank."""
+    from reliability_score import to_score
     if key not in _PEERS:
-        _PEERS[key] = sorted(x["score"]["t"] for x in members if x.get("score") and x["score"]["tests"] >= 1000)
-    ref = _PEERS[key]
-    if len(ref) < 8:
+        xs = [x["score"]["L"] for x in members if x.get("score") and x["score"]["tests"] >= 1000 and x["score"].get("L") is not None]
+        _PEERS[key] = (sum(xs) / len(xs), len(xs)) if xs else (0.0, 0)
+    mean, n = _PEERS[key]
+    if n < 8 or m["score"].get("L") is None:
         return None
-    t = m["score"]["t"]
-    worse = sum(1 for v in ref if v > t) + 0.5 * sum(1 for v in ref if v == t)
-    return 100 * worse / len(ref)
+    return to_score(m["score"]["L"] - mean)
 
 
 def _words(s):
@@ -527,15 +528,17 @@ def model_tldr(m, by_url, types, worse):
     #    leaves out the tyres category, which the comparison itself sets aside as wear
     s2_full = s2_short = None
     if mo and mo["tests"] >= 100:
-        cats = [c for c in mo["cats"] if c["m"] > 0 and not c["label"].startswith("Tyres")][:2]
-        on = f", mostly on {join_and([short_cat(c['label']) for c in cats])}" if cats else ""
+        cats = [c for c in mo["cats"] if c["m"] > 0][:2]
+        cw = lambda c: "tyres" if c["label"].startswith("Tyres") else short_cat(c["label"])
+        on = f", mostly on {join_and([cw(c) for c in cats])}" if cats else ""
         lk = mo.get("like")
         if mo["tests"] >= 1000 and lk and lk.get("exp"):
+            most = f" Most of its fails are on {join_and([cw(c) for c in cats])}." if cats else ""
             s2_full = pick(m["url"] + "c2", [
-                f"Leaving out tyres, pads and chains, it fails {per100(lk['fail'])} inspections, against {r1(lk['exp'])} for bikes of the same size, age and mileage{on}.",
-                f"Setting aside tyres, pads and chains, {per100(lk['fail'])} of its inspections end in a fail, against {r1(lk['exp'])} for bikes matched on size, age and mileage{on}.",
-                f"Not counting worn tyres, pads and chains, it fails {r1(lk['fail'])} of every 100 inspections, where bikes of its size, age and mileage fail {r1(lk['exp'])}{on}."])
-            s2_short = f"Leaving out tyres, pads and chains, it fails {per100(lk['fail'])} inspections, against {r1(lk['exp'])} for comparable bikes{on}."
+                f"Leaving out wear items and bulbs, it fails {per100(lk['fail'])} inspections, against {r1(lk['exp'])} for bikes of the same size, age and mileage.",
+                f"Setting aside wear items and bulbs, {per100(lk['fail'])} of its inspections end in a fail, against {r1(lk['exp'])} for bikes matched on size, age and mileage.",
+                f"Not counting worn parts and bulbs, it fails {r1(lk['fail'])} of every 100 inspections, where bikes of its size, age and mileage fail {r1(lk['exp'])}."]) + most
+            s2_short = f"Leaving out wear items and bulbs, it fails {per100(lk['fail'])} inspections, against {r1(lk['exp'])} for comparable bikes." + most
         elif mo["tests"] >= 1000:
             s2_full = f"It fails {per100(mo['fail'])} inspections, against {r1(mo['expected'])} for bikes its size at the same mileage{on}."
         else:

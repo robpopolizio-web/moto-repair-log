@@ -293,7 +293,8 @@ MILE_BANDS = [(0, 4999, "under 5k mi"), (5000, 9999, "5-10k mi"), (10000, 19999,
 
 
 # routine upkeep items: a fail on these says more about the owner than the bike, so the "core" counts leave them out
-UPKEEP = {"Tyre", "Brake pads", "Chain or belt", "Headlight", "Reflectors", "Number plate and ID"}
+UPKEEP = {"Tyre", "Brake pads", "Chain or belt", "Headlight", "Reflectors", "Number plate and ID",
+          "Turn signal", "Tail light", "Brake light", "Number plate light", "Lights"}   # bulbs and lenses
 CELL_AGES = AGE_BANDS[:4] + [(16, 25, "16-25 years"), (26, 40, "26-40 years"), (41, 200, "41+ years")]
 
 
