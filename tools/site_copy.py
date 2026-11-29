@@ -468,6 +468,115 @@ def fig2_title(m):
     return f"{p} {pa}, {pb}"
 
 
+# ---------------------------------------------------------------- answer capsules (TL;DR)
+# Rules (owner, 2026-11-29): 30 to 60 words, self-contained, answers "Is the X reliable?" and the hidden
+# "what should I look out for?"; the first sentence echoes the question's subject and verb ("The X is ...
+# reliable"); no reliability score, since searchers don't know it.
+
+TYPE_PLURAL = {"moped": "mopeds", "tricycle": "trikes", "sidecar": "sidecar outfits"}
+CMP = [(80, "much more reliable than"), (60, "more reliable than"), (41, "about as reliable as"),
+       (21, "less reliable than"), (0, "much less reliable than")]
+_PEERS = {}
+
+
+def _peer_rank(m, by_url, key, members):
+    """Share (0-100) of well-measured peers with a worse record than this model."""
+    if key not in _PEERS:
+        _PEERS[key] = sorted(x["score"]["t"] for x in members if x.get("score") and x["score"]["tests"] >= 1000)
+    ref = _PEERS[key]
+    if len(ref) < 8:
+        return None
+    t = m["score"]["t"]
+    worse = sum(1 for v in ref if v > t) + 0.5 * sum(1 for v in ref if v == t)
+    return 100 * worse / len(ref)
+
+
+def _words(s):
+    return len(re.findall(r"[\w'.,%-]+", s))
+
+
+def model_tldr(m, by_url, types, worse):
+    name, mo, sc, recs, comp = m["name"], m["mot"], m.get("score"), m["recalls"], m["complaints"]
+    tnames = {t["slug"]: t["name"] for t in types}
+    out = []
+    # 1. the direct answer, against bikes of the same type (or size)
+    if sc:
+        group, p = None, None
+        for t in m["types"]:
+            if t in tnames:
+                p = _peer_rank(m, by_url, "t:" + t, [x for x in by_url.values() if t in x.get("types", [])])
+                if p is not None:
+                    group = TYPE_PLURAL.get(t, tname_lower(tnames[t]).replace("motorcycles", "bikes"))
+                    break
+        if p is None:
+            p = _peer_rank(m, by_url, "b:" + str(m.get("band")), [x for x in by_url.values() if x.get("band") == m.get("band")])
+            group = m["sizeShort"] or "bikes its size"
+        if p is None:
+            p, group = sc["v"], "motorcycles"
+        cmpw = next(w for lo, w in CMP if p >= lo)
+        if sc["tests"] == 0:
+            out.append(pick(m["url"] + "c0", [
+                f"The {name} is probably {cmpw} other {group}, judging by similar bikes and its recall record, but it has no inspection records of its own yet.",
+                f"The {name} is likely {cmpw} other {group}. That's an estimate: there are no inspections of it on record, so it rests on comparable bikes and its recalls."]))
+        elif sc["conf"] == "low":
+            out.append(f"The {name} is {cmpw} other {group} on average, going by a small record of {fmt(sc['tests'])} inspections.")
+        else:
+            out.append(pick(m["url"] + "c1", [f"The {name} is {cmpw} other {group} on average.", f"The {name} is {cmpw} most {group}.",
+                                              f"On the records, the {name} is {cmpw} other {group}."]))
+    # 2. how often it fails (the like-for-like figures the verdict rests on), and where: the look-out list
+    #    leaves out the tyres category, which the comparison itself sets aside as wear
+    s2_full = s2_short = None
+    if mo and mo["tests"] >= 100:
+        cats = [c for c in mo["cats"] if c["m"] > 0 and not c["label"].startswith("Tyres")][:2]
+        on = f", mostly on {join_and([short_cat(c['label']) for c in cats])}" if cats else ""
+        lk = mo.get("like")
+        if mo["tests"] >= 1000 and lk and lk.get("exp"):
+            s2_full = pick(m["url"] + "c2", [
+                f"Leaving out tyres, pads and chains, it fails {per100(lk['fail'])} inspections, against {r1(lk['exp'])} for bikes of the same size, age and mileage{on}.",
+                f"Setting aside tyres, pads and chains, {per100(lk['fail'])} of its inspections end in a fail, against {r1(lk['exp'])} for bikes matched on size, age and mileage{on}.",
+                f"Not counting worn tyres, pads and chains, it fails {r1(lk['fail'])} of every 100 inspections, where bikes of its size, age and mileage fail {r1(lk['exp'])}{on}."])
+            s2_short = f"Leaving out tyres, pads and chains, it fails {per100(lk['fail'])} inspections, against {r1(lk['exp'])} for comparable bikes{on}."
+        elif mo["tests"] >= 1000:
+            s2_full = f"It fails {per100(mo['fail'])} inspections, against {r1(mo['expected'])} for bikes its size at the same mileage{on}."
+        else:
+            s2_full = f"It fails {per100(mo['fail'])} inspections{on}."
+    elif not sc:
+        s2_full = f"There are too few inspections of the {name} to say how reliable it is."
+    # 3. recalls, with optional parts dropped if the capsule runs long
+    dated = [r for r in recs if r.get("date")]
+    s3 = ["It has no recalls on record."]
+    if recs:
+        n = len(recs)
+        many = (sc or {}).get("parts", {}).get("recalls") is not None and sc["parts"]["recalls"] <= 25 and n >= 3
+        since = f" since {min(r['date'][:4] for r in dated)}" if len(dated) > 1 else ""
+        latest = ""
+        if dated:
+            part = dated[0]["part"] if dated[0]["part"] not in ("safety", "other") else ""
+            latest = f", the latest {'for the ' + part + ' ' if part else ''}in {dated[0]['date'][:4]}"
+        rw = f"recall{'s' if n != 1 else ''}"
+        v = h(m["url"] + "c3", 2)
+        mm = ", more than most similar bikes" if many else ""
+        if v == 0:
+            s3 = [f"It has had {n} {rw}{since}{mm}{latest}.", f"It has had {n} {rw}{since}{mm}.", f"It has had {n} {rw}{mm}.", f"It has had {n} {rw}."]
+        else:
+            s3 = [f"Its record shows {n} {rw}{since}{mm}{latest}.", f"Its record shows {n} {rw}{since}{mm}.", f"Its record shows {n} {rw}{mm}.", f"Its record shows {n} {rw}."]
+    for s2 in [x for x in (s2_full, s2_short) if x] or [""]:
+        for r in s3:
+            text = " ".join([x for x in out + [s2, r] if x])
+            if _words(text) <= 60:
+                break
+        if _words(text) <= 60:
+            break
+    extras = []
+    if comp and comp["n"] >= MIN_C:
+        extras.append(f"Owners most often report {comp['groups'][0][0]} problems.")
+    extras.append("Before you buy one, check the VIN for open recalls." if recs else "Before you buy one, ask for the service history.")
+    for e in extras:
+        if _words(text + " " + e) <= 60 and (_words(text) < 30 or e.startswith("Owners")):
+            text += " " + e
+    return text
+
+
 def model_copy(m, by_url, brands, types):
     name, short, make = m["name"], m["short"], m["make"]
     mo, comp, recs, own = m["mot"], m["complaints"], m["recalls"], m["owners"]
@@ -715,28 +824,8 @@ def model_copy(m, by_url, brands, types):
     secs.append({"id": "verdict", "h2": f"Final verdict: is the {name} reliable?", "capsule": cap, "paras": paras, "kind": "verdict",
                  "siblings": m.get("siblings", [])[:4]})
 
-    # ---------- TL;DR
-    tl = []
-    if m.get("score"):
-        sc = m["score"]
-        tl.append(pick(key + "ts", [f"The {name} scores {sc['v']} out of 100 for reliability, {BAND_PHRASE[sc['band']]}.",
-                                    f"On reliability, the {name} scores {sc['v']} out of 100: {sc['band'].lower()}.",
-                                    f"The {name}'s reliability score is {sc['v']} out of 100, {BAND_PHRASE[sc['band']]}."])
-                  + ((" " + pick(key + "es", ["That's an estimate from similar bikes.", f"With no {make} inspection records, it's estimated from bikes like it.", "It's a stand-in worked out from comparable bikes."]) if sc.get("similar") else " That's an estimate from the brand.") if sc["tests"] == 0 else " Few inspections, so treat it as a guide." if sc["conf"] == "low" else ""))
-    if mo:
-        tl.append(f"It fails {per100(mo['fail'])} inspections, against {r1(mo['expected'])} for bikes its size at the same mileage.")
-        if worse:
-            tl.append(f"Its weak spot is {short_cat(worse[0]['label'])}" + (f"; it does better on {short_cat(better[0]['label'])}." if better else "."))
-        elif better:
-            tl.append(f"It does better than most on {short_cat(better[0]['label'])}.")
-    else:
-        tl.append(f"The {name} has too few inspections for failure rates.")
-    if recs:
-        tl.append(f"{len(recs)} defect{'s have' if len(recs) != 1 else ' has'} been recalled" + (f", most recently the {recs[0]['part']} in {recs[0]['date'][:4]}." if recs[0]["date"] else "."))
-    else:
-        tl.append("It has no recalls on record.")
-    if comp and comp["n"] >= MIN_C:
-        tl.append(f"Owners report {comp['groups'][0][0]} problems most.")
+    # ---------- TL;DR: an answer capsule for "Is the X reliable? What should I look out for?"
+    tldr = model_tldr(m, by_url, types, worse)
 
     faqs = model_faqs(m, worse, better)
     toc = [{"id": s["id"], "label": TOC_LABEL[s["id"]]} for s in secs] + [{"id": "faq", "label": "Questions"}]
@@ -754,7 +843,7 @@ def model_copy(m, by_url, brands, types):
         desc = f"What breaks on the {name} and when. See the facts from {join_and(bits)}."
     if len(desc) > 158:
         desc = f"What breaks on the {name}, at what mileage, and what to check before you buy."
-    return {"h1": title, "title": title, "description": desc, "tldr": " ".join(tl),
+    return {"h1": title, "title": title, "description": desc, "tldr": tldr,
             "sections": secs, "faqs": faqs, "toc": toc}
 
 
@@ -912,16 +1001,28 @@ def brand_copy(b, by_url, types):
     worse = [x for x in rated if x["delta"] >= 0.5]
     paras, faqs = [], []
     sc = b.get("score")
+    # answer capsule for "Are [brand] motorcycles reliable?" (no score: searchers don't know it)
+    cmpw = next(w for lo, w in CMP if sc["v"] >= lo) if sc else None
+    than = "other bikes of their age" if sc and sc.get("classic") else "the average motorcycle"
     if b["fail"] is not None and sc:
-        cap = (f"{make} motorcycles score {sc['v']} out of 100 for reliability, {BAND_PHRASE[sc['band']]}. Across {fmt(b['tests'])} inspections of {b['rated']} {make} model{'s' if b['rated'] != 1 else ''}, "
-               f"{per100(b['fail'])} fail, against {r1(b['expected'])} for bikes of the same size and mileage."
+        cats = [c for c in (b.get("cats") or []) if c.get("m") and not c["label"].startswith("Tyres")][:2]
+        on = f", mostly on {join_and([short_cat(c['label']) for c in cats])}" if cats else ""
+        cap = (f"{make} motorcycles are {cmpw} {than}"
+               + (", judging by the models built since 1990." if sc.get("classicsLeftOut") else ".")
+               + f" Across {fmt(b['tests'])} inspections of {b['rated']} {make} model{'s' if b['rated'] != 1 else ''}, "
+               f"{per100(b['fail'])} fail, against {r1(b['expected'])} for bikes of the same size and mileage{on}."
                + (f" {len(better)} of those models do better than expected and {len(worse)} do worse." if len(rated) > 1 else ""))
+        if _words(cap) > 60:
+            cap = cap.replace(on + ".", ".")
     else:
-        cap = (f"{make} has too few inspections for a brand-wide failure rate. "
-               f"I hold {b['count']} {make} model page{'s' if b['count'] != 1 else ''}, with {b['recallCount']} recalled defect{'s' if b['recallCount'] != 1 else ''} on record."
-               + (" " + "The pages cover the " + join_and([x["short"] for x in b["models"][:6]] + ([f"{len(b['models']) - 6} more"] if len(b["models"]) > 6 else [])) + "."
-                  + (f" Between them they've drawn {fmt(sum(x.get('complaints') or 0 for x in b['models']))} owner complaints." if any(x.get('complaints') for x in b['models']) else ""))
-               + (" " + pick(make + "be", [f"Its score of {sc['v']} out of 100 is an estimate from similar bikes.", f"The {sc['v']} out of 100 shown is estimated from comparable bikes.", f"So its score, {sc['v']}, leans on bikes like these from other brands."]) if sc else ""))
+        cap = ((f"{make} motorcycles are probably {cmpw} {than}, judging by similar bikes, but there are no inspection records for the brand yet. " if sc
+                else f"There are too few inspections of {make} motorcycles to say how reliable they are. ")
+               + f"I hold {b['count']} {make} model page{'s' if b['count'] != 1 else ''}, with {b['recallCount']} recalled defect{'s' if b['recallCount'] != 1 else ''} on record."
+               + (" " + "The pages cover the " + join_and([x["short"] for x in b["models"][:6]] + ([f"{len(b['models']) - 6} more"] if len(b["models"]) > 6 else [])) + "."))
+        if any(x.get('complaints') for x in b['models']):
+            extra = f" Between them they've drawn {fmt(sum(x.get('complaints') or 0 for x in b['models']))} owner complaints."
+            if _words(cap + extra) <= 60:
+                cap += extra
     sure = [x for x in b["models"] if x.get("score") is not None and x.get("conf") in ("high", "medium")] or [x for x in b["models"] if x.get("score") is not None and x.get("own")]
     if sure:
         best = [x for x in sorted(sure, key=lambda x: -x["score"])[:3] if x["score"] >= 60]
