@@ -1,0 +1,165 @@
+/* Components added for the full site build. Same tokens as base.css and pages.css. */
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.page-head .plate-model{margin:0 0 18px}
+
+/* footer */
+.foot-nav{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0 0 22px;padding-bottom:18px;border-bottom:1px solid #2a2e35}
+.foot-nav a{color:#fff;font-weight:650;font-size:14px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;font-variation-settings:"wdth" 110}
+.foot-nav a:hover{text-decoration:underline}
+
+/* dot-and-line chart (model, type) */
+.dotchart{padding:4px 0 0}
+.dc-row{display:grid;grid-template-columns:1fr;gap:6px;margin-bottom:16px}
+.dc-label{font-size:14px;font-weight:650}
+.dc-track{position:relative;height:22px;margin:0 30px 0 0;background:linear-gradient(90deg,#d3d6d0 1px,transparent 1px) 0 0/25% 100%}
+.dc-line{position:absolute;top:10px;height:2px;background:var(--ink)}
+.dc-dot{position:absolute;top:11px;width:14px;height:14px;border-radius:50%;transform:translate(-50%,-50%)}
+.dc-dot.m{background:var(--blue);z-index:2}
+.dc-dot.g{background:var(--grey-dot)}
+.dc-dot b{position:absolute;top:50%;transform:translateY(-50%);font-size:13px;white-space:nowrap}
+.dc-dot b.r{left:calc(100% + 6px)}
+.dc-dot b.l{right:calc(100% + 6px)}
+.dc-dot.m b{color:var(--blue);font-weight:800}
+.dc-dot.g b{color:#5d626b;font-weight:600}
+.dc-axis{position:relative;height:20px;margin:4px 30px 0 0;font-size:12px;color:var(--ink-2)}
+.dc-axis span{position:absolute;transform:translateX(-50%)}
+
+/* line chart (miles) */
+.linechart{padding:8px 0 0}
+.lc-plot{position:relative;height:240px;margin:0 6px 0 40px;border-bottom:1px solid var(--ink)}
+.lc-plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.lc-m{fill:none;stroke:var(--blue);stroke-width:2.5}
+.lc-g{fill:none;stroke:var(--grey-dot);stroke-width:2.5}
+.lc-tick{position:absolute;left:0;right:0;border-top:1px solid #dfe2dc}
+.lc-tick i{position:absolute;left:-40px;top:-9px;width:34px;text-align:right;font-style:normal;font-size:12px;color:var(--ink-2)}
+.lc-dot{position:absolute;width:12px;height:12px;border-radius:50%;transform:translate(-50%,-50%);border:2px solid var(--paper)}
+.lc-dot.m{background:var(--blue);z-index:2}.lc-dot.g{background:var(--grey-dot)}
+.lc-dot b{position:absolute;left:50%;transform:translateX(-50%);font-size:12.5px;white-space:nowrap}
+.lc-dot b.up{bottom:calc(100% + 4px)}.lc-dot b.dn{top:calc(100% + 4px)}
+.lc-dot.m b{color:var(--blue);font-weight:800}.lc-dot.g b{color:#5d626b;font-weight:600}
+.lc-x{display:grid;grid-template-columns:repeat(5,1fr);margin:8px 6px 0 40px;font-size:12px;color:var(--ink-2);text-align:center}
+.lc-x .short{display:none}
+.lc-xt{margin:6px 0 0!important;text-align:center;font-size:13px!important;font-weight:650;color:var(--ink)}
+
+/* diverging chart (brand, type) */
+.deltachart{padding-top:4px}
+.dl-row{display:grid;grid-template-columns:minmax(110px,30%) 1fr;gap:12px;align-items:center;min-height:30px}
+.dl-name{font-size:14px;font-weight:650;text-align:right;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dl-name:hover{text-decoration:underline;color:var(--blue)}
+.dl-track{position:relative;height:30px;margin:0 44px;background:linear-gradient(var(--grey-dot),var(--grey-dot)) 50% 0/2px 100% no-repeat}
+.dl-bar{position:absolute;top:14px;height:2px}
+.dl-dot{position:absolute;top:15px;width:12px;height:12px;border-radius:50%;transform:translate(-50%,-50%)}
+.dl-bar.less,.dl-dot.less{background:var(--blue)}.dl-bar.more,.dl-dot.more{background:var(--ink)}.dl-bar.same,.dl-dot.same{background:var(--grey-dot)}
+.dl-dot b{position:absolute;top:50%;transform:translateY(-50%);font-size:12.5px;font-weight:800;white-space:nowrap}
+.dl-dot b.l{right:calc(100% + 6px)}.dl-dot b.r{left:calc(100% + 6px)}
+.dl-dot.less b{color:var(--blue)}.dl-dot.same b{color:#5d626b;font-weight:600}
+.dl-axis{position:relative;height:20px;margin:6px 44px 0 calc(30% + 56px);font-size:12px;color:var(--ink-2)}
+.dl-axis span{position:absolute;transform:translateX(-50%)}
+
+/* year bars */
+.yearbars{padding-top:6px}
+.yb-plot{display:flex;align-items:flex-end;gap:3px;height:170px;border-bottom:1px solid var(--ink)}
+.yb{flex:1;position:relative;height:var(--h);background:var(--blue);min-height:0}
+.yb b{position:absolute;bottom:calc(100% + 3px);left:50%;transform:translateX(-50%);font-size:11px;color:var(--blue);font-weight:800}
+.yb-x{display:flex;gap:3px;font-size:11.5px;color:var(--ink-2);margin-top:6px}
+.yb-x span{flex:1;text-align:center;white-space:nowrap}
+.yearbars.months .yb b{font-size:11px}
+
+/* tables, lists */
+.recall-table small.part{display:block;font-weight:500;color:var(--ink-2);font-size:13px;margin-top:4px;text-transform:capitalize}
+.tag.mini{font-size:10px;padding:2px 5px 1px;margin-left:8px;vertical-align:2px}
+.index-table tbody tr[hidden]{display:none}
+.model-index:not(.js) .index-foot{display:none}
+.index-note{font-size:13px!important;color:var(--ink-2)}
+.type-links{font-size:16px!important}
+.sisters.on-blue a{border-color:#fff;color:#fff}
+.sisters.on-blue a:hover{background:#fff;color:var(--blue)}
+.sources-line{margin-top:48px!important;padding-top:14px;border-top:1px solid var(--rule);font-size:14px!important;color:var(--ink-2)}
+.stat-list{list-style:none;margin:0 0 1.2em;padding:0;border-top:2px solid var(--ink)}
+.stat-list li{padding:12px 0;border-bottom:1px solid var(--rule);font-size:17px}
+.stat-list b{font-size:22px;font-weight:850;color:var(--blue);margin-right:8px;font-variation-settings:"wdth" 112}
+.rank{margin:0 0 1em;padding-left:1.4em;font-size:16px}
+.rank li{padding:6px 0;border-bottom:1px solid var(--rule)}
+.rank span{float:right;color:var(--ink-2);font-size:14px;font-weight:650}
+.cols-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 40px}
+.rules{margin:0 0 1em;padding-left:1.2em;font-size:17px;line-height:1.6}
+.rules li{margin:6px 0}
+.type-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:0 32px}
+.type-grid li{padding:14px 0;border-top:1px solid var(--rule)}
+.type-grid a{display:block;text-decoration:none}
+.type-grid strong{display:block;font-size:18px}
+.type-grid a:hover strong{color:var(--blue);text-decoration:underline}
+.type-grid span{font-size:14px;color:var(--ink-2)}
+.type-grid small{display:block;font-size:13px;color:var(--ink-2);margin-top:4px}
+.post-list{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.post-list li{border-bottom:1px solid var(--rule)}
+.post-list a{display:grid;gap:4px;padding:20px 0;text-decoration:none}
+.post-list .pk{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);font-variation-settings:"wdth" 115}
+.post-list strong{font-size:clamp(20px,1.8vw,24px);line-height:1.2}
+.post-list a:hover strong{color:var(--blue);text-decoration:underline}
+.post-list .pd{color:var(--ink-2);font-size:16px}
+.more-posts{margin-top:56px;padding-top:16px;border-top:4px solid var(--ink)}
+.more-posts ul{margin:0;padding-left:1.2em;font-size:17px}
+.more-posts li{margin:6px 0}
+.todo{border-left:4px solid var(--amber);padding-left:14px}
+.nf{max-width:640px;margin:0 auto;padding:80px var(--pad)}
+.nf h1{font-size:clamp(2rem,4vw,3rem);text-transform:uppercase;font-variation-settings:"wdth" 118;margin:0 0 .4em}
+
+/* homepage: brand list is real links */
+.toc a{display:flex;align-items:baseline;gap:8px;width:100%;text-decoration:none;color:inherit}
+.toc a:hover .mk{text-decoration:underline;color:var(--blue)}
+.toc-makes{columns:4 220px}
+.results a.hit{display:grid;text-decoration:none;color:inherit}
+
+@media (max-width:760px){
+  .lc-x .long{display:none}.lc-x .short{display:inline}
+  .lc-plot{height:210px}
+  .dl-row{grid-template-columns:96px 1fr}
+  .dl-axis{margin-left:calc(96px + 56px)}
+  .dl-track{margin:0 38px}
+  .yb b{display:none}
+}
+
+/* Tailwind's reset removes link underlines; body copy keeps them */
+a{text-decoration-line:underline}
+
+/* mobile fixes */
+.dc-track,.dc-axis{margin-left:34px}
+.page-head h1,.part-sec>h2{overflow-wrap:anywhere}
+.page-head .plate dd{overflow-wrap:anywhere}
+@media (max-width:760px){
+  .page-head h1{font-size:clamp(1.55rem,7.4vw,2.1rem)}
+  .page-head .plate-model{font-size:1.5rem}
+  .dl-name{white-space:normal;font-size:12.5px;line-height:1.2}
+}
+.pos{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+@media (max-width:1100px){.pos{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){
+  .compare thead th{letter-spacing:0;font-size:10.5px;overflow-wrap:anywhere}
+  .compare td,.compare tbody th{overflow-wrap:anywhere}
+}
+
+/* ---- homepage revisions 2026-11-29 ---- */
+/* section intros sit under their heading, not beside it */
+.sec-head{grid-template-columns:minmax(0,1fr);align-items:start;gap:16px}
+.sec-head .sec-intro{max-width:68ch}
+/* section 2 */
+.pos-text .pos-close{color:var(--ink);font-weight:700;font-size:18px}
+.lookup-inline{margin-top:26px}
+.lookup-inline label{color:var(--ink)}
+.lookup-inline label .free{color:var(--ink-2)}
+.lookup-inline .lookup-field{border:1.5px solid var(--ink);box-shadow:none}
+.sample-gs .score{padding-bottom:16px;margin-bottom:4px}
+/* bottom call to action with a search box */
+.close-find p{margin:0 0 18px}
+.close .lookup-inline{margin-top:0}
+.close .lookup-inline label{color:#fff}
+.close .lookup-inline label .free{color:#cdd8f6}
+.close .lookup-inline .lookup-field{border:0;box-shadow:0 18px 40px -18px rgba(0,0,0,.32)}
+/* why I built this: photo beside the text, tops aligned */
+.note-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:stretch}
+.note-wrap .note{max-width:none}
+.note-wrap .note p:last-child{margin-bottom:0}
+.note-photo{margin:0;position:relative;min-height:280px}
+.note-photo img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:40% 60%;border:1.5px solid var(--ink)}
+@media (max-width:900px){.note-wrap{grid-template-columns:1fr}.note-photo{min-height:0}.note-photo img{position:static;height:auto}}

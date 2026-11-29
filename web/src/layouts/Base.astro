@@ -1,0 +1,74 @@
+---
+import "../styles/global.css";
+import { SITE } from "../lib/fmt";
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  noindex?: boolean;
+  ogType?: string;
+  jsonld?: object[];
+  bodyClass?: string;
+  skipTo?: string;
+}
+const { title, description, path, noindex = false, ogType = "article", jsonld = [], bodyClass = "page", skipTo = "#main" } = Astro.props;
+const canonical = SITE + path;
+const og = SITE + "/og.png";
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={canonical}>
+{noindex && <meta name="robots" content="noindex, follow">}
+<meta property="og:site_name" content="motorcycleproblems.com">
+<meta property="og:type" content={ogType}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={canonical}>
+<meta property="og:image" content={og}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="motorcycleproblems.com: what breaks on a motorcycle, and when">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Red+Hat+Mono:wght@400;500&display=swap" rel="stylesheet">
+{jsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
+</head>
+<body class={bodyClass}>
+<a class="skip" href={skipTo}>Skip to the page</a>
+<header class="masthead">
+  <a class="wordmark" href="/">motorcycle<b>problems</b>.com</a>
+  <nav aria-label="Main">
+    <a href="/types/">Bike types</a>
+    <a href="/#brands">Brands</a>
+    <a href="/blog/motorcycle-recalls-this-month/">Recalls</a>
+    <a href="/about/methodology/">How I count</a>
+  </nav>
+</header>
+<slot />
+<footer class="colophon">
+  <slot name="footer-top" />
+  <nav class="foot-nav" aria-label="Site">
+    <a href="/about/">About</a>
+    <a href="/about/methodology/">Methodology</a>
+    <a href="/contact/">Contact</a>
+    <a href="/blog/">Blog</a>
+    <a href="/types/">Bike types</a>
+    <a href="/log/">Log a repair</a>
+  </nav>
+  <div class="cols">
+    <p><b>Sources</b> Government recall, complaint and roadworthiness-test records from national safety regulators worldwide</p>
+    <p><b>Data as of</b> November 2026</p>
+    <p><b>Independent.</b> Not linked to any maker, dealer or insurer.</p>
+  </div>
+</footer>
+<slot name="scripts" />
+</body>
+</html>

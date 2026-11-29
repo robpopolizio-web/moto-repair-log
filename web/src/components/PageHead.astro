@@ -1,0 +1,23 @@
+---
+interface Crumb { label: string; href?: string }
+interface Props { crumbs: Crumb[]; h1: string; byline: string }
+const { crumbs, h1, byline } = Astro.props;
+const i = h1.indexOf(": ");
+const a = i > 0 ? h1.slice(0, i + 1) : h1;
+const b = i > 0 ? h1.slice(i + 2) : "";
+---
+<section class="page-head">
+  <div class="ph-text">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      {crumbs.map((c, k) => (
+        <Fragment>
+          {k > 0 && <span aria-hidden="true">/</span>}
+          {c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}
+        </Fragment>
+      ))}
+    </nav>
+    <h1>{a}{b && <Fragment> <span class="lo">{b}</span></Fragment>}</h1>
+    <p class="byline">{byline}</p>
+  </div>
+  <slot />
+</section>

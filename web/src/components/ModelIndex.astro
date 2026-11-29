@@ -1,0 +1,60 @@
+---
+// Every model as a real link (crawlable); pages.js adds filter, type chips, sorting and "show all".
+import { n, r1 } from "../lib/fmt";
+interface Row { url: string; name: string; short: string; cc: number | null; tests: number; delta: number | null; recalls: number; complaints?: number; types?: string[]; score?: number | null; conf?: string | null; own?: boolean }
+interface Props { rows: Row[]; chips?: { slug: string; name: string }[]; showMake?: boolean; label: string; limit?: number }
+const { rows, chips = [], showMake = false, label, limit = 25 } = Astro.props;
+const hasComplaints = rows.some((r) => r.complaints != null);
+const delta = (d: number | null, t: number) => {
+  if (d == null) return { cls: "none", text: t ? "Too few tests" : "No tests yet" };
+  if (Math.abs(d) < 0.5) return { cls: "", text: "About the same" };
+  return { cls: d < 0 ? "less" : "", text: (d < 0 ? "−" : "+") + r1(Math.abs(d)) };
+};
+---
+<div class="model-index" data-index data-limit={limit}>
+  <div class="index-tools">
+    <label class="filter"><span class="vh">Filter models</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+      <input type="search" placeholder="Filter by model or engine size" autocomplete="off">
+    </label>
+    {chips.length > 1 && (
+      <div class="chips" role="group" aria-label="Bike type">
+        <button type="button" data-type="" aria-pressed="true">All types</button>
+        {chips.map((c) => <button type="button" data-type={c.slug} aria-pressed="false">{c.name}</button>)}
+      </div>
+    )}
+  </div>
+  <div class="table-wrap wide">
+    <table class="index-table">
+      <caption class="vh">{label}</caption>
+      <thead><tr>
+        <th scope="col" data-sort="m">Model</th>
+        <th scope="col" class="r" data-sort="sc">Score</th>
+        <th scope="col" class="r" data-sort="cc">Engine</th>
+        <th scope="col" class="r" data-sort="t">Inspections</th>
+        <th scope="col" class="r" data-sort="d">Vs bikes its size</th>
+        <th scope="col" class="r" data-sort="r">Recalls</th>
+        {hasComplaints && <th scope="col" class="r" data-sort="k">Owner complaints</th>}
+      </tr></thead>
+      <tbody>
+        {rows.map((r) => {
+          const d = delta(r.delta, r.tests);
+          return (
+            <tr data-m={showMake ? r.name : r.short} data-sc={r.score ?? ""} data-cc={r.cc ?? ""} data-t={r.tests} data-d={r.delta ?? ""} data-r={r.recalls} data-k={r.complaints ?? ""}
+                data-types={(r.types ?? []).join(" ")} data-s={(r.name + " " + (r.cc ?? "")).toLowerCase().replace(/[^a-z0-9]/g, "")}>
+              <td><a href={r.url}>{showMake ? r.name : r.short}</a></td>
+              <td class="r sc">{r.score != null ? <Fragment><b>{r.score}</b>{r.conf === "low" && <small title={r.own === false ? "Estimated, not from its own inspections" : "Low confidence"}>{r.own === false ? "est." : "low"}</small>}</Fragment> : <small>Not scored</small>}</td>
+              <td class="r">{r.cc ? `${n(r.cc)} cc` : ""}</td>
+              <td class="r">{n(r.tests)}</td>
+              <td class="r"><span class={`delta ${d.cls}`}>{d.text}</span></td>
+              <td class="r">{r.recalls || ""}</td>
+              {hasComplaints && <td class="r">{r.complaints ? n(r.complaints) : ""}</td>}
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+  <div class="index-foot"><p class="index-count" aria-live="polite">{rows.length} models</p><button type="button" class="more-btn" hidden>Show all models</button></div>
+  <p class="index-note"><a href="/about/methodology/#score">Score</a> is out of 100; "est." means estimated from the brand or from similar bikes. "Vs bikes its size" is failed inspections per 100 tests, minus the rate for bikes of the same engine size at the same mileage. Minus is better. Shown from 1,000 inspections up.</p>
+</div>

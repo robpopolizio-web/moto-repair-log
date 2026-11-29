@@ -1,0 +1,19 @@
+{
+  "name": "motorcycleproblems-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "data": "python3 ../tools/export_site_data.py",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check:dupes": "python3 ../tools/check_duplicates.py dist"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^14.4.9",
+    "@astrojs/sitemap": "^3.7.6",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.13",
+    "tailwindcss": "^4.3.5"
+  }
+}

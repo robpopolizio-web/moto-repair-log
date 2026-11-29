@@ -1,0 +1,45 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHead from "../../components/PageHead.astro";
+import Faq from "../../components/Faq.astro";
+import { plain } from "../../lib/md";
+import { SITE, UPDATED, UPDATED_TEXT, FIXED_DESC } from "../../lib/fmt";
+const faqs = [
+  { q: "Who runs motorcycleproblems.com?", a: "I do: one rider who has ridden for 20 years and builds things online. I'm not a mechanic, a dealer or a journalist. The site isn't linked to any maker, dealer or insurer. Everything on it comes from public records and riders' own repair reports." },
+  { q: "How is the site paid for?", a: "By display advertising on the model pages. There are no affiliate links, no sponsored rankings and no lead forms, so nobody pays to look better or worse. If that ever changes, it'll say so on this page." },
+  { q: "Do you rate how motorcycles ride?", a: "No. This site only measures what breaks: what failed, on which model, and at what mileage. Ride, comfort and looks are matters of taste, and reviews cover them well. Repair cost and servicing aren't covered either." },
+  { q: "Can I help?", a: "Yes. The most useful thing is to [log a repair](/log/): what was fixed or replaced, and the mileage. If you spot a figure that looks wrong, [tell me](/contact/) and I'll check it against the source. Sharing a model page with someone buying a bike helps too." },
+];
+const jsonld = [
+  { "@context": "https://schema.org", "@type": "AboutPage", name: "About this database", url: SITE + "/about/", dateModified: UPDATED, description: FIXED_DESC },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" }, { "@type": "ListItem", position: 2, name: "About", item: SITE + "/about/" }] },
+  { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: plain(f.a) } })) },
+];
+---
+<Base title="About the Motorcycle Reliability Database" description="Who runs the site, how the data is collected, what is excluded, and how it is funded. Read why it exists." path="/about/" jsonld={jsonld} skipTo="#article">
+<main id="article">
+  <PageHead crumbs={[{ label: "Home", href: "/" }, { label: "About" }]} h1="About this database" byline={`By Marc · Updated ${UPDATED_TEXT}`} />
+  <div class="doc">
+    <nav class="toc-rail" aria-label="On this page"><p class="toc-title">On this page</p><ol><li><a href="#why"><b>1</b>Why I built this</a></li><li><a href="#what"><b>2</b>What it is</a></li><li><a href="#independent"><b>3</b>Independence</a></li><li><a href="#faq"><b>4</b>Questions</a></li></ol></nav>
+    <article class="body">
+      <section id="why" class="part-sec">
+        <h2><span class="sec-no">1</span>Why I built this</h2>
+        <p>I've ridden for 20 years. I started on a 50cc scooter, grew up on a Kawasaki ER-5, matured on a Harley Sportster 1200 and settled on dual sports: a Honda XR 200 and, most recently, a Kawasaki KLX. I'm also a hiker, a traveller and an online-stuff nerd.</p>
+        <p>I just love to ride, so I want a bike that keeps going. Reviews tell you how a bike rides. They can't tell you what breaks on it years and thousands of miles later, because nobody keeps a test bike that long.</p>
+        <p>The records exist, spread across government databases around the world. I wanted a way to measure a bike's reliability from them, with all the nuance, and couldn't find one. So I built it, mostly on days when it's raining outside. Maybe I'm weird.</p>
+      </section>
+      <section id="what" class="part-sec">
+        <h2><span class="sec-no">2</span>What this database is</h2>
+        <p class="capsule">{FIXED_DESC}</p>
+        <p>It's organised by model, model year and mileage. Each model page shows what fails, at what mileage, which years were recalled and what to check before you buy. The <a href="/about/methodology/">methodology page</a> explains every source and sum, and the <a href="/types/">bike type pages</a> compare models side by side.</p>
+        <p><strong>What it doesn't collect:</strong> how a bike rides, reviews, satisfaction, repair costs or servicing.</p>
+      </section>
+      <section id="independent" class="part-sec">
+        <h2><span class="sec-no">3</span>Independent, and funded by ads</h2>
+        <p>The site isn't linked to any maker, dealer or insurer. Every brand gets the same treatment, and the data decides. It's paid for by display ads on model pages, with no affiliate links and no sponsored rankings.</p>
+      </section>
+      <Faq faqs={faqs} no={4} />
+    </article>
+  </div>
+</main>
+</Base>

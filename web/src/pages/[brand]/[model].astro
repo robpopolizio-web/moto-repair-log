@@ -1,0 +1,187 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHead from "../../components/PageHead.astro";
+import Faq from "../../components/Faq.astro";
+import Figure from "../../components/Figure.astro";
+import PartsChart from "../../components/PartsChart.astro";
+import MilesChart from "../../components/MilesChart.astro";
+import ScorePlate from "../../components/ScorePlate.astro";
+import ScoreParts from "../../components/ScoreParts.astro";
+import models from "../../data/models.json";
+import types from "../../data/types.json";
+import { md, plain } from "../../lib/md";
+import { n, r1, nb, dateText, SITE, UPDATED, UPDATED_TEXT } from "../../lib/fmt";
+import { override } from "../../lib/overrides";
+
+export function getStaticPaths() {
+  return (models as any[]).map((m) => ({ params: { brand: m.brandSlug, model: m.slug }, props: { m } }));
+}
+const { m } = Astro.props as { m: any };
+const c = m.copy;
+const mo = m.mot;
+const tname = Object.fromEntries((types as any[]).map((t) => [t.slug, t.name]));
+const ov = override(m.url);
+const faqs = ov?.faqs ?? c.faqs;
+const path = m.url;
+const sizeLong = m.sizeLabel ? m.sizeLabel.charAt(0).toUpperCase() + m.sizeLabel.slice(1) : "Bikes of its size";
+const verdictWord = !mo || mo.tests < 1000 ? "Too few tests to compare" : Math.abs(mo.delta) < 0.5 ? "About the same as bikes its size" : mo.delta < 0 ? `${r1(-mo.delta)} fewer per 100 than bikes its size` : `${r1(mo.delta)} more per 100 than bikes its size`;
+const partsRows = mo ? mo.cats.filter((x: any) => x.m > 0 || x.g >= 0.3).slice(0, 6).map((x: any) => ({ label: x.label, m: x.m, g: x.g })) : [];
+let fig = 0;
+const recallYears = new Set<number>((c.sections.find((s: any) => s.kind === "years")?.recYears) ?? []);
+const jsonld = [
+  {
+    "@context": "https://schema.org", "@type": "Article", headline: c.h1, description: c.description,
+    datePublished: UPDATED, dateModified: UPDATED, mainEntityOfPage: SITE + path,
+    author: { "@type": "Person", name: "Marc", url: SITE + "/about/" },
+    publisher: { "@type": "Organization", name: "motorcycleproblems.com", url: SITE },
+    image: SITE + "/og.png",
+    about: { "@type": "Product", name: m.name, brand: { "@type": "Brand", name: m.make }, category: "Motorcycle" },
+  },
+  {
+    "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" },
+      { "@type": "ListItem", position: 2, name: m.make, item: SITE + `/${m.brandSlug}/` },
+      { "@type": "ListItem", position: 3, name: m.short, item: SITE + path },
+    ],
+  },
+  {
+    "@context": "https://schema.org", "@type": "FAQPage",
+    mainEntity: faqs.map((f: any) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: plain(f.a) } })),
+  },
+];
+let adCount = 0;
+---
+<Base title={c.title} description={c.description} path={path} noindex={m.noindex} jsonld={jsonld} skipTo="#article">
+<main id="article">
+  <PageHead crumbs={[{ label: "Home", href: "/" }, { label: m.make, href: `/${m.brandSlug}/` }, { label: m.short }]} h1={c.h1.replace(m.short, nb(m.short))}
+    byline={`By Marc · Updated ${UPDATED_TEXT}`}>
+    <aside class="plate" aria-label={`${m.name} at a glance`}>
+      <p class="plate-model"><span>{m.make}</span> <span class="nb">{nb(m.short)}</span></p>
+      <ScorePlate score={m.score} kind="model" make={m.make} />
+      <dl>
+        {m.cc && <div><dt>Engine</dt><dd>{n(m.cc)} cc</dd></div>}
+        {(m.firstYear || m.lastYear) && <div><dt>Years on record</dt><dd>{m.firstYear === m.lastYear ? m.firstYear : `${m.firstYear ?? ""} to ${m.lastYear ?? ""}`}</dd></div>}
+        <div><dt>Inspections</dt><dd class="num">{n(m.allTests)}</dd></div>
+        <div><dt>Failed, at the same mileage</dt><dd>{verdictWord}</dd></div>
+        <div><dt>Recalls</dt><dd>{m.recalls.length ? `${m.recalls.length} defect${m.recalls.length > 1 ? "s" : ""}, ${m.recalls.reduce((a: number, r: any) => a + r.notices.length, 0)} notices` : "None on record"}</dd></div>
+        {m.complaints && <div><dt>Owner complaints</dt><dd class="num">{n(m.complaints.n)}</dd></div>}
+        {m.owners && <div><dt>Owner repair log</dt><dd>{m.owners.bikes} bike{m.owners.bikes > 1 ? "s" : ""}, {m.owners.repairs} repair{m.owners.repairs > 1 ? "s" : ""}</dd></div>}
+      </dl>
+    </aside>
+  </PageHead>
+
+  {ov ? (
+    <Fragment set:html={ov.html} />
+  ) : (
+  <div class="doc">
+    <nav class="toc-rail" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ol>{c.toc.map((t: any, i: number) => <li><a href={`#${t.id}`}><b>{i + 1}</b>{t.label}</a></li>)}</ol>
+    </nav>
+    <article class="body">
+      <div class="tldr"><h2>TL;DR</h2><p set:html={md(c.tldr)} /></div>
+      {c.sections.map((s: any, i: number) => (
+        <Fragment>
+        <section id={s.id} class={`part-sec${s.kind === "verdict" ? " verdict" : ""}`}>
+          <h2><span class="sec-no">{i + 1}</span>{s.h2}</h2>
+          {s.capsule && <p class="capsule" set:html={md(s.capsule)} />}
+          {s.kind === "verdict" && m.score && m.score.tests > 0 && <ScoreParts score={m.score} short={m.short} />}
+
+          {s.kind === "parts" && (
+            <Figure id="parts" no={++fig} title={s.figTitle} sub={s.figSub}
+              source={`${n(mo.tests)} ${m.short} roadworthiness tests (2005 to 2025) against every one of ${m.sizeLabel}.`}
+              legend={[{ cls: "model", label: m.short }, { cls: "group", label: `Other ${m.sizeLabel}` }]}>
+              <PartsChart rows={partsRows} label={`${m.name} against other ${m.sizeLabel}: failed inspections per 100 tests, by part`} />
+            </Figure>
+          )}
+          {s.kind === "miles" && (
+            <Figure id="miles" no={++fig} title={s.figTitle ?? `${m.short} failures by miles on the clock`} sub={s.figSub}
+              source={`${n(mo.tests)} ${m.short} roadworthiness tests, by odometer reading.`}
+              legend={[{ cls: "model", label: m.short }, { cls: "group", label: `Other ${m.sizeLabel}` }]}>
+              <MilesChart bands={mo.miles} label={`${m.name} against other ${m.sizeLabel}: failed inspections per 100 tests, by miles on the clock`} />
+            </Figure>
+          )}
+
+          {s.kind === "recalls" ? (
+            <Fragment>
+              <p set:html={md(s.paras[0])} />
+              <div class="table-wrap wide">
+                <table class="recall-table">
+                  <thead><tr><th scope="col">Bikes affected</th><th scope="col">What can go wrong</th><th scope="col">Filed</th><th scope="col">Recall notices</th></tr></thead>
+                  <tbody>
+                    {m.recalls.map((r: any) => (
+                      <tr>
+                        <td><span class="tag tag-recall">Recall</span>{r.years ? (r.years[0] === r.years[1] ? `${r.years[0]} models` : `${r.years[0]} to ${r.years[1]} models`) : `Notice filed ${r.date ? r.date.slice(0, 4) : ""}`}<small class="part">{r.part}</small></td>
+                        <td>{r.what || "See the recall notice for details."}</td>
+                        <td class="num">{dateText(r.date)}</td>
+                        <td class="refs">{r.notices.map((x: any) => x.url ? <a class="ref" href={x.url} rel="noopener">{x.label}</a> : <span class="ref">{x.label}</span>)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              {s.paras.slice(1).map((p: string) => <p set:html={md(p)} />)}
+              {s.shared?.length > 0 && <ul class="sisters">{s.shared.map((x: any) => <li><a href={x.url}>{x.name}</a></li>)}</ul>}
+            </Fragment>
+          ) : (
+            s.paras.map((p: string) => <p set:html={md(p)} />)
+          )}
+
+          {s.kind === "parts" && s.quote && (
+            <figure class="quote"><blockquote>{s.quote.text}</blockquote><figcaption>{m.short} owner, <a href={s.quote.source} rel="noopener nofollow">on Reddit</a></figcaption></figure>
+          )}
+
+          {s.kind === "years" && (
+            <div class="table-wrap">
+              <table class="year-table">
+                <caption><a href="/about/methodology/#inspections">How the years are counted</a></caption>
+                <thead><tr><th scope="col">Year first on the road</th><th scope="col" class="r">Inspections</th><th scope="col" class="r">Failed</th><th scope="col" class="r">Usual miles on the clock</th></tr></thead>
+                <tbody>
+                  {mo.years.map((y: any) => (
+                    <tr><th scope="row">{y.year}{recallYears.has(y.year) && <span class="tag tag-recall mini" title="A recall covers this model year">Recall</span>}</th><td class="r">{n(y.tests)}</td><td class="r"><span class="bar" style={`--v:${Math.min(y.fail, 40)}`}></span>{r1(y.fail)}%</td><td class="r">{y.miles ? n(y.miles) : ""}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+
+          {s.kind === "owners" && (
+            <Fragment>
+              {s.ownerParts?.length > 0 && (
+                <div class="table-wrap">
+                  <table class="repair-table">
+                    <thead><tr><th scope="col">What was fixed or replaced</th><th scope="col" class="r">Repairs</th></tr></thead>
+                    <tbody>{s.ownerParts.map((p: any) => <tr><th scope="row">{p[0]}</th><td class="r">{p[1]}</td></tr>)}</tbody>
+                  </table>
+                </div>
+              )}
+              {s.quote && <figure class="quote"><blockquote>{s.quote.text}</blockquote><figcaption>{m.short} owner, <a href={s.quote.source} rel="noopener nofollow">on Reddit</a></figcaption></figure>}
+            </Fragment>
+          )}
+
+          {s.kind === "checklist" && (
+            <Fragment>
+              <ol class="procedure">
+                {s.items.map((it: any) => <li><label><input type="checkbox" /><span><strong>{it.t}</strong> {it.d}</span></label></li>)}
+              </ol>
+              <p class="proc-count" data-count aria-live="polite">0 of {s.items.length} checked</p>
+            </Fragment>
+          )}
+
+          {s.kind === "verdict" && s.siblings?.length > 0 && (
+            <Fragment>
+              <p class="next">{m.make} models closest to the {m.short}:</p>
+              <ul class="sisters on-blue">{s.siblings.map((x: any) => <li><a href={x.url}>{x.name}{x.score != null && <b aria-label={`score ${x.score}`}>{x.score}</b>}</a></li>)}</ul>
+            </Fragment>
+          )}
+        </section>
+        {(s.id === "common-problems" || s.id === "years") && !m.noindex && <aside class="ad" aria-label="Advertisement"><span>Advertisement</span></aside>}
+        </Fragment>
+      ))}
+      <Faq faqs={faqs} no={c.sections.length + 1} />
+    </article>
+  </div>
+  )}
+</main>
+<script slot="scripts" src="/js/pages.js" is:inline defer></script>
+</Base>

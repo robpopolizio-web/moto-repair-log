@@ -1,0 +1,58 @@
+---
+import BlogPost from "../../components/BlogPost.astro";
+import blog from "../../data/blog.json";
+import { n, dateText } from "../../lib/fmt";
+const R = (blog as any).recalls;
+const monthName = (ym: string) => new Date(ym + "-15T12:00:00Z").toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
+const cur = monthName(R.month), prev = monthName(R.prevMonth);
+const all = [...R.rows, ...R.prevRows];
+const units = all.reduce((a: number, r: any) => a + (r.units || 0), 0);
+const parts = [...new Set(all.map((r: any) => r.part))];
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const title = (s: string) => s.split(" ").map((w) => (/^[A-Z]{4,}$/.test(w) ? w.charAt(0) + w.slice(1).toLowerCase() : w)).join(" ");
+const faqs = [
+  { q: `How many motorcycle recalls were filed in ${cur}?`, a: `${R.rows.length} motorcycle recall${R.rows.length === 1 ? " was" : "s were"} filed in ${cur} in the records I track, and ${R.prevRows.length} in ${prev}. They cover at least ${n(units)} bikes, counting only the notices that say how many are affected. Each one is listed above with its notice. Recalls filed late in the month can take a few days to appear in the public data.` },
+  { q: "Do I have to pay for a motorcycle recall repair?", a: "No. A recall repair is free at a dealer of that brand, and it stays free when the bike changes owners. Makers contact the registered owner by letter, but if you bought used, that letter may have gone to the last owner. Give the dealer your VIN and they'll check every open recall on it." },
+  { q: "How do I know if my motorcycle is affected by a recall?", a: "Check the VIN with your country's official recall checker. A dealer of the brand can check recalls filed in any country. The model pages linked above list every recall on record for each bike." },
+  { q: "Why is a recall filed in one country but not another?", a: "Makers file recalls market by market. A part may come from a different supplier in different regions, or the defect may only affect bikes built for one market. So a recall filed in one country doesn't always mean bikes elsewhere are affected, and the reverse is true too. A dealer can tell you from the VIN." },
+];
+const Table = (rows: any[]) => rows;
+---
+<BlogPost slug="motorcycle-recalls-this-month" faqs={faqs} toc={[["this-month", cur], ["last-month", prev], ["what-to-do", "What to do"]]}>
+  <div class="tldr"><h2>TL;DR</h2><p>{R.rows.length} motorcycle recall{R.rows.length === 1 ? " was" : "s were"} filed in {cur} and {R.prevRows.length} in {prev}, covering at least {n(units)} bikes. The parts: {parts.join(", ")}. Every recall repair is free at the brand's dealers, so check your VIN.</p></div>
+
+  <section id="this-month" class="part-sec">
+    <h2><span class="sec-no">1</span>Motorcycle recalls filed in {cur}</h2>
+    <p class="capsule"><strong>{R.rows.length} motorcycle recall{R.rows.length === 1 ? " was" : "s were"} filed in {cur}</strong>, as of the latest public data. Each row links to the official notice and, where I have one, to the model's page with its full recall history.</p>
+    <div class="table-wrap wide">
+      <table class="recall-table">
+        <thead><tr><th scope="col">Bikes</th><th scope="col">What can go wrong</th><th scope="col">Filed</th><th scope="col">Notice</th></tr></thead>
+        <tbody>{R.rows.map((r: any) => (
+          <tr><td><span class="tag tag-recall">Recall</span>{r.page ? <a href={r.page}>{r.make} {title(r.model)}</a> : `${r.make} ${title(r.model)}`}{r.years && <small class="part">{r.years[0] === r.years[1] ? r.years[0] : `${r.years[0]} to ${r.years[1]}`} models{r.units ? `, ${n(r.units)} bikes` : ""}</small>}</td>
+          <td><strong>{cap(r.part)}.</strong> {r.what}</td><td class="num">{dateText(r.date)}</td><td class="refs"><a class="ref" href={r.url} rel="noopener">{r.campaign}</a></td></tr>
+        ))}</tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="last-month" class="part-sec">
+    <h2><span class="sec-no">2</span>Recalls filed in {prev}</h2>
+    <p>{R.prevRows.length} more recalls came in {prev}. Recalls from late in a month often show up in the next month's list, so it's worth checking both.</p>
+    <div class="table-wrap wide">
+      <table class="recall-table">
+        <thead><tr><th scope="col">Bikes</th><th scope="col">What can go wrong</th><th scope="col">Filed</th><th scope="col">Notice</th></tr></thead>
+        <tbody>{R.prevRows.map((r: any) => (
+          <tr><td><span class="tag tag-recall">Recall</span>{r.page ? <a href={r.page}>{r.make} {title(r.model)}</a> : `${r.make} ${title(r.model)}`}{r.years && <small class="part">{r.years[0] === r.years[1] ? r.years[0] : `${r.years[0]} to ${r.years[1]}`} models{r.units ? `, ${n(r.units)} bikes` : ""}</small>}</td>
+          <td><strong>{cap(r.part)}.</strong> {r.what}</td><td class="num">{dateText(r.date)}</td><td class="refs"><a class="ref" href={r.url} rel="noopener">{r.campaign}</a></td></tr>
+        ))}</tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="what-to-do" class="part-sec">
+    <h2><span class="sec-no">3</span>What to do if your bike is on the list</h2>
+    <p><strong>Book it in with a dealer of the brand.</strong> The repair is free, whatever the bike's age or how many owners it has had. If the notice says not to ride, take that seriously: those are rare and usually about brakes, steering or fire.</p>
+    <p><strong>If you're buying, ask for the dealer receipt.</strong> A recall that's still open on a bike for sale isn't a reason to walk away, but it is a reason to get it done before you ride it home. The <a href="/blog/used-motorcycle-checklist/">used motorcycle checklist</a> puts the recall check first for that reason.</p>
+    <p>Recalls on this site come from national safety regulators worldwide. The <a href="/about/methodology/#recalls">methodology page</a> explains how notices about the same defect in several countries are counted once.</p>
+  </section>
+</BlogPost>

@@ -3,6 +3,8 @@
   "private": true,
   "scripts": {
     "deploy:page": "npx --yes wrangler@latest pages deploy site --project-name=motorcycle-reliability-index --branch=main --commit-dirty=true",
-    "deploy:script": "npx --yes @google/clasp@latest push -f && npx --yes @google/clasp@latest create-deployment -i AKfycbxY7IrSAkGdcPoNhGjTAbz3x5QSuM5GAw6Z9hfBC0dooyTDQohpkaa3mvKn8R-JxLy3cw -d update"
+    "deploy:script": "npx --yes @google/clasp@latest push -f && npx --yes @google/clasp@latest create-deployment -i AKfycbxY7IrSAkGdcPoNhGjTAbz3x5QSuM5GAw6Z9hfBC0dooyTDQohpkaa3mvKn8R-JxLy3cw -d update",
+    "build:site": "python3 tools/export_site_data.py && cd web && npx astro build && cd .. && python3 tools/check_site.py web/dist/client",
+    "deploy:site": "npx --yes wrangler@latest pages deploy web/dist/client --project-name=motorcycle-reliability-index --branch=main --commit-dirty=true"
   }
 }

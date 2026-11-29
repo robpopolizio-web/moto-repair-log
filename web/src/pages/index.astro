@@ -1,0 +1,82 @@
+---
+import Base from "../layouts/Base.astro";
+import body from "../home/body.html?raw";
+import tail from "../home/tail.html?raw";
+import brands from "../data/brands.json";
+import types from "../data/types.json";
+import site from "../data/site.json";
+import models from "../data/models.json";
+import { md, esc, plain } from "../lib/md";
+import { n, dateText, SITE, FIXED_DESC, UPDATED } from "../lib/fmt";
+import { rankHtml } from "../lib/score";
+
+const faqs = [
+  { q: "Is my bike in the database?", a: `Probably. I hold records for 5,003 models from 318 brands, and ${n((site as any).pageCount)} of them have their own page so far. A model gets a page once it has records worth showing: inspections, recalls, owner complaints or owner repairs. If a model has fewer than 100 inspections, its page still shows recalls and complaints, but not failure rates, because there are too few tests to trust them.` },
+  { q: "Something broke on my bike. How do I know if it's common?", a: "Look up your model and find the part on its page. Each page shows how often that part fails on your bike compared with bikes its size, and at what mileage. If it's high on the list, or a recall covers it, you're not alone. If a recall covers it, the fix is free at the brand's dealers." },
+  { q: "How do I check if a recall was done on a bike?", a: "Give the VIN to any dealer of that brand: they can see which recalls apply and whether the work was done. Your country's official recall checker can also look it up. Recall repairs are free, even on a used bike. Asking the seller for the dealer receipt is the quickest proof." },
+  { q: "Do recalls mean a bike is unreliable?", a: "Not on their own. A recall is a defect the maker has confirmed and fixes for free, so a long list can simply mean a careful maker. I list recalls by year on every model page so you can see whether the bike you're looking at is covered. What matters is that the work was done." },
+  { q: "Is a bike with a high failure rate a bad buy?", a: "Not always. A failure rate tells you what to check and what to budget for. A bike that fails on lights is a cheap fix; one that fails on the engine is not. Each model page shows which parts it fails on, so you can judge for yourself." },
+  { q: "Can I add my own repairs?", a: "Yes. The [owner repair log](/log/) is a short form: what was fixed or replaced, and the bike's mileage at the time. No account is needed. About 195 bikes are logged so far, most of them from Reddit threads. Your entries help show what really breaks, and when." },
+];
+const faqHtml = faqs.map((f, i) => `<details${i === 0 ? " open" : ""}><summary>${esc(f.q)}</summary><p>${md(f.a)}</p></details>`).join("");
+
+const bs = [...(brands as any[])].sort((a, b) => b.count - a.count);
+const makesHtml = `<ol class="toc toc-makes">${bs.map((b) => `<li><a href="${b.url}"><span class="mk">${esc(b.make)} reliability</span><span class="ld" aria-hidden="true"></span><span class="ct">${b.count}</span></a></li>`).join("")}</ol>`;
+const typesHtml = `<ol class="toc">${[...(types as any[])].sort((a, b) => a.name.localeCompare(b.name)).map((t) => `<li><a href="${t.url}"><span class="mk">${esc(t.name)}</span><span class="ld" aria-hidden="true"></span><span class="ct">${t.count}</span></a></li>`).join("")}</ol><p class="small"><a href="/types/">Compare every bike type</a></p>`;
+const recallsHtml = (site as any).latestRecalls.filter((r: any) => r.page).slice(0, 6).map((r: any) =>
+  `<tr><td class="num">${dateText(r.date)}</td><td><a href="${r.page}">${esc(r.pageName)}</a></td><td>${esc(r.part.charAt(0).toUpperCase() + r.part.slice(1))}</td><td><a class="ref" href="${r.url}" rel="noopener">${esc(r.campaign)}</a></td></tr>`).join("");
+
+const rankable = (brands as any[]).filter((b) => b.score && !b.score.estimate && !b.noindex);
+const brandRank = `<figure class="figure wide brand-rank"><figcaption><span class="fig-t">Brands ranked by reliability score</span>`
+  + `<span class="fig-s">Each brand's score is the average of its models' scores, weighted by how many of each were inspected. 50 is average.</span></figcaption>`
+  + `<div class="legend"><span class="li"><span class="sw better"></span>Score from its own records</span>${rankable.some((b) => b.score.conf === "low") ? `<span class="li"><span class="sw lo"></span>Low confidence (under 5,000 inspections)</span>` : ""}</div>`
+  + rankHtml(rankable.map((b) => ({ name: b.make, url: b.url, score: b.score.v, conf: b.score.conf, own: true, classic: b.score.classic, tests: b.score.tests })), { label: "Motorcycle brands ranked by reliability score, best first", limit: 15, unit: "brands" })
+  + `<p class="sr-note"><span class="sr-tag">Classic</span> Mostly bikes built before 1990, compared with bikes of their own age. Survivors from that era are mostly enthusiasts' bikes. <a href="/about/methodology/#score">How the score works</a>.</p></figure>`;
+// extra copies of the bike lookup (the script runs every form.lookup on the page)
+const lookup = (id: string) => `<form class="lookup lookup-inline" role="search" onsubmit="return false">`
+  + `<label for="q-${id}">Look up your bike <span class="free">Free. No sign-up.</span></label>`
+  + `<div class="lookup-field"><svg class="lookup-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>`
+  + `<input id="q-${id}" type="search" autocomplete="off" spellcheck="false" placeholder="Brand and model, e.g. BMW R 1200 GS" aria-expanded="false" aria-autocomplete="list"></div>`
+  + `<div class="results" hidden><ol role="listbox" aria-label="Matching bikes"></ol><p class="results-note"></p></div></form>`;
+
+// sample from a real model page, filled from its data so it never goes stale
+const gs: any = (models as any[]).find((m) => m.url === "/bmw/r-1200-gs/");
+const r1 = (x: number) => (Math.round(x * 10) / 10).toString();
+const gsSample = (() => {
+  if (!gs || !gs.score || !gs.mot) return "";
+  const sc = gs.score, mo = gs.mot;
+  const cats = mo.cats.slice(0, 3);
+  const top = Math.max(...cats.flatMap((c: any) => [c.m, c.g])) * 1.1;
+  const hi = mo.miles.find((b: any) => b.band.startsWith("20,000"));
+  const rec = gs.recalls.filter((r: any) => r.years).slice(0, 2);
+  const chk = (gs.copy.sections.find((x: any) => x.id === "checklist") || {}).items || [];
+  return `<aside class="sample sample-gs" aria-label="Sample from the BMW R 1200 GS page">`
+    + `<p class="sample-tag">Sample: BMW R 1200 GS page</p>`
+    + `<div class="score"><p class="score-k">Reliability score</p><div class="score-row"><p class="score-v">${sc.v}<small>/100</small></p><p class="score-band">${esc(sc.band)}</p></div>`
+    + `<div class="score-meter" aria-hidden="true"><i style="--v:${sc.v}%"></i><s></s></div>`
+    + `<p class="score-conf">${sc.conf === "high" ? "High confidence" : sc.conf === "medium" ? "Medium confidence" : "Low confidence"} · ${n(sc.tests)} inspections</p></div>`
+    + `<ul class="sample-list">`
+    + `<li><b>Most common problem</b> ${esc(cats[0].label)}: ${r1(cats[0].m)} in every 100 inspections fail on it, against ${r1(cats[0].g)} for similar bikes.</li>`
+    + (hi ? `<li><b>High mileage</b> At 20,000 to 40,000 miles, ${r1(hi.m)} in 100 fail, against ${r1(hi.g)} for similar bikes.</li>` : "")
+    + `<li><b>Recalls</b> ${gs.recalls.length} on record, including ${rec.map((r: any) => `${esc(r.part)} (${r.years[0] === r.years[1] ? r.years[0] : `${r.years[0]} to ${r.years[1]}`} bikes)`).join(" and ")}.</li>`
+    + (chk[1] ? `<li><b>Before you buy</b> ${esc(chk[1].t)}</li>` : "")
+    + `</ul>`
+    + `<div class="sample-bars" aria-hidden="true"><p class="sample-key"><span class="sw model"></span>R 1200 GS <span class="sw group"></span>Similar bikes</p>`
+    + cats.map((c: any) => `<div class="sb"><span>${esc(c.label.split(" ")[0])}</span><i style="--v:${Math.round(100 * c.m / top)}%"></i><i class="g" style="--v:${Math.round(100 * c.g / top)}%"></i></div>`).join("")
+    + `</div><p class="sample-src">From ${n(mo.tests)} roadworthiness inspections of the R 1200 GS.</p>`
+    + `<a class="plate-link" href="/bmw/r-1200-gs/">See the full R 1200 GS page <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></aside>`;
+})();
+
+const html = body.replace("<!--LOOKUP:why-->", lookup("why")).replace("<!--LOOKUP:close-->", lookup("close")).replace("<!--GSSAMPLE-->", gsSample).replace("<!--BRANDRANK-->", brandRank).replace("<!--FAQ-->", faqHtml).replace("<!--MAKES-->", makesHtml).replace("<!--TYPES-->", typesHtml).replace("<!--RECALLS-->", recallsHtml);
+const jsonld = [
+  { "@context": "https://schema.org", "@type": "WebSite", name: "motorcycleproblems.com", url: SITE + "/", description: FIXED_DESC, dateModified: UPDATED },
+  { "@context": "https://schema.org", "@type": "Organization", name: "motorcycleproblems.com", url: SITE + "/", logo: SITE + "/favicon.svg", description: "An independent motorcycle reliability database. Not linked to any maker, dealer or insurer." },
+  { "@context": "https://schema.org", "@type": "Dataset", name: "Motorcycle reliability records", description: FIXED_DESC, url: SITE + "/about/methodology/", creator: { "@type": "Organization", name: "motorcycleproblems.com" }, temporalCoverage: "2005/2026", isAccessibleForFree: true },
+  { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: plain(f.a) } })) },
+];
+---
+<Base title="Motorcycle Reliability Database: What Breaks and When" description={`What often breaks on ${n((site as any).pageCount)} motorcycles, and at what mileage, from 21M+ official records. Look up your bike before you buy or fix it.`} path="/" jsonld={jsonld} ogType="website" bodyClass="" skipTo="#find">
+<main set:html={html} />
+<p slot="footer-top" class="fixed-desc">{FIXED_DESC}</p>
+<Fragment slot="scripts"><Fragment set:html={tail} /><script src="/js/bikes.js" is:inline></script><script src="/js/home.js" is:inline defer></script><script src="/js/score.js" is:inline defer></script></Fragment>
+</Base>

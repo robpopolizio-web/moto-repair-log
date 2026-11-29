@@ -1,0 +1,23 @@
+---
+// Diverging dots: each model's failed inspections per 100, minus bikes its size at the same mileage.
+import { r1 } from "../lib/fmt";
+interface Props { rows: { name: string; url: string; delta: number }[]; label: string }
+const { rows, label } = Astro.props;
+const ext = Math.max(4, Math.ceil((Math.max(...rows.map((r) => Math.abs(r.delta))) + 1) / 2) * 2);
+const p = (v: number) => `${((v + ext) / (2 * ext)) * 100}%`;
+---
+<div class="deltachart" role="img" aria-label={label}>
+  {rows.map((r) => {
+    const cls = Math.abs(r.delta) < 0.5 ? "same" : r.delta < 0 ? "less" : "more";
+    return (
+      <div class="dl-row">
+        <a class="dl-name" href={r.url}>{r.name}</a>
+        <div class="dl-track">
+          <span class={`dl-bar ${cls}`} style={`left:${p(Math.min(0, r.delta))};width:${(Math.abs(r.delta) / (2 * ext)) * 100}%`}></span>
+          <span class={`dl-dot ${cls}`} style={`left:${p(r.delta)}`}><b class={r.delta < 0 ? "l" : "r"}>{r.delta > 0 ? "+" : r.delta < 0 ? "−" : ""}{r1(Math.abs(r.delta))}</b></span>
+        </div>
+      </div>
+    );
+  })}
+  <div class="dl-axis"><span style="left:0">{"−"}{ext}</span><span style={`left:50%`}>0</span><span style="left:100%">+{ext}</span></div>
+</div>

@@ -1,0 +1,13 @@
+---
+import { md } from "../lib/md";
+interface Props { faqs: { q: string; a: string }[]; no?: number; title?: string }
+const { faqs, no, title = "Frequently asked questions" } = Astro.props;
+---
+<section id="faq" class="part-sec">
+  <h2>{no != null && <span class="sec-no">{no}</span>}{title}</h2>
+  <div class="faq">
+    {faqs.map((f, i) => (
+      <details open={i === 0}><summary><h3>{f.q}</h3></summary><p set:html={md(f.a)} /></details>
+    ))}
+  </div>
+</section>

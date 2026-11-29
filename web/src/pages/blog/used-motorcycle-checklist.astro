@@ -1,0 +1,50 @@
+---
+import BlogPost from "../../components/BlogPost.astro";
+import blog from "../../data/blog.json";
+import { r1 } from "../../lib/fmt";
+const K = (blog as any).checklist;
+const mid = K.classes[2];
+const faqs = [
+  { q: "What is the most important thing to check on a used motorcycle?", a: "Check the VIN for open recalls first, because it's free to fix and easy to miss. Then check the lights, tyres and brakes: they're the parts inspectors fail most, on every size of bike. After that, look at the parts the model itself is known for, which you'll find on its page here. That order catches the most problems in the least time." },
+  { q: "How do I check a used motorcycle's history?", a: "Ask for the service history and any dealer receipts, especially for recall work. Where your country publishes inspection history, it shows past test results and mileage. A VIN check shows open recalls. Gaps in the mileage or a run of failed tests are worth asking about." },
+  { q: "Should I avoid a used motorcycle with a recall?", a: "No, as long as the recall work is done. A recall repair is free at the brand's dealers, even on a used bike, so an open recall is a reason to get it fixed, not to walk away. Ask the seller to have it done before you buy, or book it yourself. The [monthly recall roundup](/blog/motorcycle-recalls-this-month/) lists the newest." },
+  { q: "Is it worth paying a mechanic to inspect a used motorcycle?", a: "For an expensive or high-mileage bike, often yes. A mechanic can check things you can't on a driveway, like valve clearances, compression and fork internals. For a cheaper bike, this checklist plus the model's page covers what fails most. Either way, take the checklist with you." },
+];
+---
+<BlogPost slug="used-motorcycle-checklist" faqs={faqs} toc={[["order", "Check in this order"], ["by-size", "What fails most"], ["model", "The model's own weak spots"], ["recalls", "Recalls"]]}>
+  <div class="tldr"><h2>TL;DR</h2><p>Check the VIN for open recalls, then the lights, tyres and brakes: they're what inspectors fail most on every size of bike. Then check the parts the model itself is known for, from its page here. Last, ask for the service history.</p></div>
+  <section id="order" class="part-sec">
+    <h2><span class="sec-no">1</span>What should you check when buying a used motorcycle?</h2>
+    <p class="capsule"><strong>When buying a used motorcycle, check the recalls, then the lights, tyres and brakes, then the model's own weak spots.</strong> That order follows where faults actually show up in millions of inspections.</p>
+    <ol class="procedure">
+      <li><label><input type="checkbox"><span><strong>Run the VIN through a recall check.</strong> Use your country's official recall checker, or ask a dealer of the brand. Open recalls are fixed free.</span></label></li>
+      <li><label><input type="checkbox"><span><strong>Switch on every light.</strong> Headlight on both beams, tail light, brake light from lever and pedal, all four indicators and the number plate light. Lights are the top fail at every size.</span></label></li>
+      <li><label><input type="checkbox"><span><strong>Check the tyres.</strong> Tread depth, cracks in the sidewalls and the date code. Old tyres can look fine and still be hard.</span></label></li>
+      <li><label><input type="checkbox"><span><strong>Test both brakes.</strong> Push the bike with each brake on in turn and look at the pad thickness. A brake that drags points to a sticking caliper.</span></label></li>
+      <li><label><input type="checkbox"><span><strong>Rock each wheel.</strong> Lift it and rock it top to bottom. Play means worn wheel bearings.</span></label></li>
+      <li><label><input type="checkbox"><span><strong>Turn the bars lock to lock</strong> with the front wheel lifted. Notches mean worn head bearings.</span></label></li>
+      <li><label><input type="checkbox"><span><strong>Check the chain and sprockets.</strong> Look for tight spots, rust and hooked teeth.</span></label></li>
+      <li><label><input type="checkbox"><span><strong>Look for oil on the fork legs</strong> and push down on the seat: the rear should rise once and settle.</span></label></li>
+      <li><label><input type="checkbox"><span><strong>Press the horn.</strong> It's a quick fail and easy to forget.</span></label></li>
+      <li><label><input type="checkbox"><span><strong>Read the model's page here</strong> for its own weak spots, recalls and years to watch.</span></label></li>
+    </ol>
+    <p class="proc-count" data-count aria-live="polite">0 of 10 checked</p>
+  </section>
+  <section id="by-size" class="part-sec">
+    <h2><span class="sec-no">2</span>The parts that fail most, by engine size</h2>
+    <p class="capsule"><strong>Headlights, tyres and brakes top the list at every size.</strong> On mid-size bikes, {r1(mid.parts[0].rate)} in every 100 inspections fail on the {mid.parts[0].part.toLowerCase()}.</p>
+    <div class="cols-2">
+      {K.classes.map((c: any) => <div><h3 class="sub-h">{c.label}</h3><ol class="rank">{c.parts.map((p: any) => <li>{p.part} <span>{r1(p.rate)} per 100</span></li>)}</ol></div>)}
+    </div>
+  </section>
+  <section id="model" class="part-sec">
+    <h2><span class="sec-no">3</span>Check the model's own weak spots</h2>
+    <p>Every model page has a checklist built from that bike's records: the parts it fails more than bikes its size, its recalls and what owners report. The <a href="/yamaha/mt-07/">Yamaha MT-07 page</a> is a good example. Find yours from the <a href="/#find">search on the home page</a> or browse by <a href="/types/">bike type</a>.</p>
+    <p>Mileage matters too. The <a href="/blog/high-mileage-motorcycle/">high-mileage guide</a> shows how fail rates rise with miles for each engine size.</p>
+  </section>
+  <section id="recalls" class="part-sec">
+    <h2><span class="sec-no">4</span>Models with the most recalled defects</h2>
+    <p>These models have the most separate recalled defects on record. That doesn't make them bad buys, but it does make the VIN check essential.</p>
+    <ol class="rank">{K.mostRecalled.map((m: any) => <li><a href={m.url}>{m.name}</a> <span>{m.n} defects</span></li>)}</ol>
+  </section>
+</BlogPost>

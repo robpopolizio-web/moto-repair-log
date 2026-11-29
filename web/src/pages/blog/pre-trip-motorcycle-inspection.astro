@@ -1,0 +1,48 @@
+---
+import BlogPost from "../../components/BlogPost.astro";
+import blog from "../../data/blog.json";
+import { n, r1 } from "../../lib/fmt";
+const T = (blog as any).touring;
+const top = T.parts.slice(0, 6);
+const worse = T.parts.filter((p: any) => p.g && p.m / p.g >= 1.05);
+const faqs = [
+  { q: "What should I check before a long motorcycle trip?", a: `Check the parts touring bikes fail most: ${top.slice(0, 4).map((p: any) => p.part.toLowerCase()).join(", ")}. Then the chain or shaft, the battery and the tyre pressures with luggage on. Do it a week before you leave, so there's time to order parts. A recall check on the VIN takes a minute and costs nothing.` },
+  { q: "How often do touring motorcycles fail inspections?", a: `Across ${n(T.tests)} inspections of ${T.models} touring, bagger, sport touring and adventure models, the most common fail is the ${top[0].part.toLowerCase()}, at ${r1(top[0].m)} in every 100 tests. Big touring bikes generally fail fewer inspections than smaller bikes. The model pages show how each one compares with bikes its size.` },
+  { q: "Do I need to check for recalls before a road trip?", a: `Yes, it's worth a minute. The ${T.models} touring and adventure models on this site have ${n(T.recalls)} recalled defects between them, some covering brakes and fuel parts. Use your country's official recall checker, or ask a dealer. The repair is free.` },
+  { q: "Which touring motorcycles hold up best at high mileage?", a: `On the inspection records, ${T.steady.slice(0, 2).map((m: any) => `the ${m.name}`).join(" and ")} fail far fewer inspections past 40,000 miles than bikes their size. The table in this post lists more, each from at least 300 tests at that mileage. See the [high-mileage guide](/blog/high-mileage-motorcycle/) for every size of bike.` },
+];
+---
+<BlogPost slug="pre-trip-motorcycle-inspection" faqs={faqs} toc={[["answer", "What to check"], ["parts", "Where touring bikes fail"], ["steady", "High-mileage tourers"]]}>
+  <div class="tldr"><h2>TL;DR</h2><p>Before a long trip, check what touring and adventure bikes fail most at inspection: {top.slice(0, 4).map((p: any) => p.part.toLowerCase()).join(", ")}. Then check the VIN for open recalls. Do it a week before you leave.</p></div>
+  <section id="answer" class="part-sec">
+    <h2><span class="sec-no">1</span>What to check before a long motorcycle trip</h2>
+    <p class="capsule"><strong>Before a long trip, check the parts touring bikes fail most at inspection</strong>, in this order. The list comes from {n(T.tests)} inspections of {T.models} touring, bagger, sport touring and adventure models.</p>
+    <ol class="procedure">
+      <li><label><input type="checkbox"><span><strong>Check the VIN for open recalls.</strong> Free to fix, and a dealer can do it before you go.</span></label></li>
+      {top.map((p: any) => <li><label><input type="checkbox"><span><strong>{p.part}.</strong> {r1(p.m)} in every 100 touring-bike inspections fail here{p.g ? `, against ${r1(p.g)} for bikes their size` : ""}.</span></label></li>)}
+      <li><label><input type="checkbox"><span><strong>Tyre pressures with luggage on.</strong> Loaded pressures are higher; the figure is in the owner's manual.</span></label></li>
+    </ol>
+    <p class="proc-count" data-count aria-live="polite">0 of {top.length + 2} checked</p>
+  </section>
+  <section id="parts" class="part-sec">
+    <h2><span class="sec-no">2</span>Where touring and adventure bikes fail</h2>
+    <p class="capsule"><strong>Touring bikes fail on the same parts as other bikes, just less often.</strong> {worse.length ? `The parts where they fall behind bikes their size are ${worse.slice(0, 3).map((p: any) => p.part.toLowerCase()).join(", ")}.` : "No single part stands out against bikes their size."}</p>
+    <div class="table-wrap">
+      <table class="year-table">
+        <thead><tr><th scope="col">Part</th><th scope="col" class="r">Touring bikes, per 100</th><th scope="col" class="r">Bikes their size</th></tr></thead>
+        <tbody>{T.parts.map((p: any) => <tr><th scope="row">{p.part}</th><td class="r">{r1(p.m)}</td><td class="r">{r1(p.g)}</td></tr>)}</tbody>
+      </table>
+    </div>
+    <p>Compare the types on <a href="/types/touring/">touring motorcycles</a>, <a href="/types/bagger/">baggers</a>, <a href="/types/sport-touring/">sport touring motorcycles</a> and <a href="/types/adventure/">adventure motorcycles</a>.</p>
+  </section>
+  <section id="steady" class="part-sec">
+    <h2><span class="sec-no">3</span>Touring bikes that stay strong at high mileage</h2>
+    <p>These touring and adventure models fail at least 3 fewer inspections in every 100 than bikes their size, past 40,000 miles.</p>
+    <div class="table-wrap">
+      <table class="year-table">
+        <thead><tr><th scope="col">Model</th><th scope="col" class="r">Tests past 40,000</th><th scope="col" class="r">Failed per 100</th><th scope="col" class="r">Bikes its size</th></tr></thead>
+        <tbody>{T.steady.map((m: any) => <tr><th scope="row"><a href={m.url}>{m.name}</a></th><td class="r">{n(m.tests)}</td><td class="r">{r1(m.m)}</td><td class="r">{r1(m.g)}</td></tr>)}</tbody>
+      </table>
+    </div>
+  </section>
+</BlogPost>

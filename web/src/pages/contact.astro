@@ -1,0 +1,74 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import Faq from "../components/Faq.astro";
+import { plain } from "../lib/md";
+import { SITE, UPDATED } from "../lib/fmt";
+// Messages go to the "messages" tab of the owner's data sheet (Apps Script action "contact").
+const API = "https://script.google.com/macros/s/AKfycbxY7IrSAkGdcPoNhGjTAbz3x5QSuM5GAw6Z9hfBC0dooyTDQohpkaa3mvKn8R-JxLy3cw/exec";
+const faqs = [
+  { q: "How do I report a wrong figure?", a: "Send the page address and the figure that looks wrong, and say why if you know. I'll check it against the source record and correct it if it's wrong. Corrections are dated on the page. Model mix-ups, like two bikes sharing a name, are the most common error, so they're worth flagging." },
+  { q: "Can I add a repair instead of emailing it?", a: "Yes, and it's quicker. The [owner repair log](/log/) takes the part that was fixed or replaced and the bike's mileage. No account is needed. Repairs show up on model pages once enough owners of that model have logged them." },
+  { q: "Can journalists use the data?", a: "Yes. Every figure is dated and sourced, so you can quote it with a link to the page. For something the pages don't show, like a custom cut of the inspection data, get in touch and say what you need. The [statistics page](/blog/motorcycle-reliability-statistics/) is a good place to start." },
+  { q: "Do you answer questions about a specific bike?", a: "I can't inspect a bike or give advice on one purchase. The model's page shows everything I hold on it: its weak spots, recalls, mileage record and a checklist. If a model is missing or its page looks thin, tell me and I'll see what records exist." },
+];
+const jsonld = [
+  { "@context": "https://schema.org", "@type": "ContactPage", name: "Contact", url: SITE + "/contact/", dateModified: UPDATED },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" }, { "@type": "ListItem", position: 2, name: "Contact", item: SITE + "/contact/" }] },
+  { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: plain(f.a) } })) },
+];
+---
+<Base title="Contact Us" description="Report a data error, send a correction or ask about the dataset. Get in touch here." path="/contact/" jsonld={jsonld} skipTo="#article">
+<main id="article">
+  <PageHead crumbs={[{ label: "Home", href: "/" }, { label: "Contact" }]} h1="Contact" byline="Data corrections, questions about the dataset and press" />
+  <div class="doc">
+    <nav class="toc-rail" aria-label="On this page"><p class="toc-title">On this page</p><ol><li><a href="#write"><b>1</b>Get in touch</a></li><li><a href="#faq"><b>2</b>Questions</a></li></ol></nav>
+    <article class="body">
+      <section id="write" class="part-sec">
+        <h2><span class="sec-no">1</span>Get in touch</h2>
+        <p class="capsule">Use the form below. I read everything, and corrections come first.</p>
+        <form class="contact-form" id="contact-form" novalidate>
+          <label>What is it about?
+            <select name="topic">
+              <option value="correction">A wrong figure or a model mix-up</option>
+              <option value="question">A question about the data</option>
+              <option value="press">Press or research</option>
+              <option value="other">Something else</option>
+            </select>
+          </label>
+          <label>Page address <span class="opt">(optional)</span><input name="page" type="text" inputmode="url" autocomplete="off" placeholder="https://..." /></label>
+          <label>Message<textarea name="message" rows="7" required minlength="10"></textarea></label>
+          <div class="pair">
+            <label>Your name <span class="opt">(optional)</span><input name="name" type="text" autocomplete="name" /></label>
+            <label>Email for a reply <span class="opt">(optional)</span><input name="email" type="email" autocomplete="email" /></label>
+          </div>
+          <label class="hp" aria-hidden="true">Website<input name="website" type="text" tabindex="-1" autocomplete="off" /></label>
+          <button type="submit">Send message</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+        <p>For a correction, include the page address and the figure. For press, say what you're writing and your deadline. There's no sales team: the site doesn't sell placements, rankings or reviews. Before you write, the <a href="/about/methodology/">methodology page</a> may already answer it, and <a href="/about/">about this site</a> covers who runs it.</p>
+      </section>
+      <Faq faqs={faqs} no={2} />
+    </article>
+  </div>
+</main>
+<script define:vars={{ API }}>
+  const f = document.getElementById("contact-form");
+  const st = f.querySelector(".form-status");
+  f.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(f));
+    if ((d.message || "").trim().length < 10) { st.textContent = "Please write a little more."; f.message.focus(); return; }
+    const btn = f.querySelector("button");
+    btn.disabled = true; st.textContent = "Sending...";
+    try {
+      const r = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "contact", ...d }) });
+      const j = await r.json();
+      if (!j.ok) throw new Error(j.error || "Something went wrong.");
+      f.reset(); st.textContent = "Thanks, your message has been sent.";
+    } catch (err) {
+      st.textContent = (err && err.message) || "It didn't send. Please try again in a minute.";
+    } finally { btn.disabled = false; }
+  });
+</script>
+</Base>

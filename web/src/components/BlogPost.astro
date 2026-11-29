@@ -1,0 +1,42 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "./PageHead.astro";
+import Faq from "./Faq.astro";
+import { plain } from "../lib/md";
+import { SITE, UPDATED, UPDATED_TEXT } from "../lib/fmt";
+import { POSTS } from "../lib/posts";
+interface Props { slug: string; faqs: { q: string; a: string }[]; toc: [string, string][] }
+const { slug, faqs, toc } = Astro.props;
+const post = POSTS.find((p) => p.slug === slug)!;
+const path = `/blog/${slug}/`;
+const others = POSTS.filter((p) => p.slug !== slug).slice(0, 3);
+const jsonld = [
+  { "@context": "https://schema.org", "@type": "BlogPosting", headline: post.h1, description: post.description, datePublished: post.date, dateModified: UPDATED,
+    mainEntityOfPage: SITE + path, image: SITE + "/og.png", author: { "@type": "Person", name: "Marc", url: SITE + "/about/" },
+    publisher: { "@type": "Organization", name: "motorcycleproblems.com", url: SITE } },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" }, { "@type": "ListItem", position: 2, name: "Blog", item: SITE + "/blog/" },
+    { "@type": "ListItem", position: 3, name: post.h1, item: SITE + path }] },
+  { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: plain(f.a) } })) },
+];
+---
+<Base title={post.title} description={post.description} path={path} jsonld={jsonld} skipTo="#article">
+<main id="article">
+  <PageHead crumbs={[{ label: "Home", href: "/" }, { label: "Blog", href: "/blog/" }, { label: post.short }]} h1={post.h1} byline={`By Marc · Updated ${UPDATED_TEXT} · ${post.kicker}`} />
+  <div class="doc">
+    <nav class="toc-rail" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ol>{[...toc, ["faq", "Questions"]].map(([id, l], i) => <li><a href={`#${id}`}><b>{i + 1}</b>{l}</a></li>)}</ol>
+    </nav>
+    <article class="body post">
+      <slot />
+      <Faq faqs={faqs} no={toc.length + 1} />
+      <aside class="more-posts">
+        <p class="toc-title">More from the blog</p>
+        <ul>{others.map((p) => <li><a href={`/blog/${p.slug}/`}>{p.h1}</a></li>)}</ul>
+      </aside>
+    </article>
+  </div>
+</main>
+<script slot="scripts" src="/js/pages.js" is:inline defer></script>
+</Base>

@@ -19,6 +19,7 @@ SPECIAL = {"Iii": "III", "Xii": "XII", "Ii": "II", "Vmax": "VMAX", "Tmax": "TMAX
 
 # (make, raw model) -> display name
 OVERRIDES = {
+ ("Buell", "S2"): "S2 Thunderbolt",   # the 1995 S2 is the S2 Thunderbolt: one page
  # Yamaha
  ("Yamaha", "MT-03 MT-03"): "MT-03", ("Yamaha", "Mt 120"): "MT-125", ("Yamaha", "MT125"): "MT-125", ("Yamaha", "Wr 120"): "WR125",
  ("Yamaha", "FZ1S"): "FZ1 Fazer", ("Yamaha", "FZ1N"): "FZ1", ("Yamaha", "Fazer FZS600"): "FZS600 Fazer",

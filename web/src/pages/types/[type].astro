@@ -1,0 +1,116 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHead from "../../components/PageHead.astro";
+import Faq from "../../components/Faq.astro";
+import Figure from "../../components/Figure.astro";
+import ModelIndex from "../../components/ModelIndex.astro";
+import ScorePlate from "../../components/ScorePlate.astro";
+import ScoreRank from "../../components/ScoreRank.astro";
+import PartsChart from "../../components/PartsChart.astro";
+import MilesChart from "../../components/MilesChart.astro";
+import types from "../../data/types.json";
+import { md, plain } from "../../lib/md";
+import { n, r1, dateText, SITE, UPDATED, UPDATED_TEXT } from "../../lib/fmt";
+
+export function getStaticPaths() {
+  return (types as any[]).map((t) => ({ params: { type: t.slug }, props: { t } }));
+}
+const { t } = Astro.props as { t: any };
+const c = t.copy;
+const nl = t.name.startsWith("Caf") ? t.name : t.name.toLowerCase();
+const rankRows = t.models.map((x: any) => ({ name: x.name, url: x.url, score: x.score, conf: x.conf, own: x.own, classic: x.classic, tests: x.tests }));
+const unranked = t.models.filter((x: any) => !x.own).length;
+const path = t.url;
+const jsonld = [
+  { "@context": "https://schema.org", "@type": "CollectionPage", name: c.h1, description: c.description, url: SITE + path, dateModified: UPDATED,
+    mainEntity: { "@type": "ItemList", numberOfItems: t.models.length, itemListOrder: "https://schema.org/ItemListOrderAscending",
+      itemListElement: t.models.slice(0, 100).map((x: any, i: number) => ({ "@type": "ListItem", position: i + 1, url: SITE + x.url, name: x.name })) } },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" }, { "@type": "ListItem", position: 2, name: "Bike types", item: SITE + "/types/" },
+    { "@type": "ListItem", position: 3, name: t.name, item: SITE + path }] },
+  { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: c.faqs.map((f: any) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: plain(f.a) } })) },
+];
+const toc = [["reliable", "Most reliable"], ["models", "Every model, ranked"], ...(t.cats.length ? [["parts", "What breaks"]] : []), ["recalls", "Recalls"], ["faq", "Questions"]];
+let no = 0, fig = 0;
+---
+<Base title={c.title} description={c.description} path={path} noindex={t.noindex} jsonld={jsonld} ogType="website" skipTo="#article">
+<main id="article">
+  <PageHead crumbs={[{ label: "Home", href: "/" }, { label: "Bike types", href: "/types/" }, { label: t.name }]} h1={c.h1}
+    byline={`Updated ${UPDATED_TEXT}${t.also ? ` · Also called: ${t.also}` : ""}`}>
+    <aside class="plate" aria-label={`${t.name} at a glance`}>
+      <p class="plate-model"><span class="nb">{t.name}</span></p>
+      <ScorePlate score={t.score} kind="type" />
+      <dl>
+        <div><dt>Model pages</dt><dd class="num">{n(t.count)}</dd></div>
+        <div><dt>Models with a rating</dt><dd class="num">{n(t.rated)}</dd></div>
+        {t.tests > 0 && <div><dt>Inspections</dt><dd class="num">{n(t.tests)}</dd></div>}
+        <div><dt>Recalled defects</dt><dd class="num">{n(t.recallCount)}</dd></div>
+      </dl>
+    </aside>
+  </PageHead>
+  <div class="doc doc-hub">
+    <nav class="toc-rail" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ol>{toc.map(([id, l], i) => <li><a href={`#${id}`}><b>{i + 1}</b>{l}</a></li>)}</ol>
+    </nav>
+    <article class="body">
+      <section id="reliable" class="part-sec">
+        <h2><span class="sec-no">{++no}</span>Which {nl} are the most reliable?</h2>
+        <p class="capsule" set:html={md(c.capsule)} />
+        {t.examples && <p>Typical {nl}: {t.examples}.</p>}
+        <ScoreRank rows={rankRows} no={++fig} id="ranking" title={`${t.name} ranked by reliability score`} label={`${t.name} ranked by reliability score, best first`} unit={nl} left={unranked} ends={[10, 5]} restNote="see the table"
+          source={`From ${n(t.tests)} roadworthiness tests (2005 to 2025) and ${n(t.recallCount)} recalled defects on ${n(t.count)} ${nl}. See the methodology page for the weights.`} />
+        {c.paras.map((p: string) => <p set:html={md(p)} />)}
+      </section>
+
+      <section id="models" class="part-sec">
+        <h2><span class="sec-no">{++no}</span>Every {nl.replace(/s$/, "")} model, ranked</h2>
+        <p>Best score first; models with too few inspections come last. Sort any column to compare another way.</p>
+        <ModelIndex rows={t.models} showMake label={`Every ${nl} model page`} limit={30} />
+      </section>
+
+      {t.cats.length > 0 && (
+        <section id="parts" class="part-sec">
+          <h2><span class="sec-no">{++no}</span>What breaks most on {nl}?</h2>
+          <p class="capsule">{t.cats[0].label} {t.cats[0].label.endsWith("s") ? "are" : "is"} the top reason {nl} fail an inspection: {r1(t.cats[0].m)} in every 100 tests, against {r1(t.cats[0].g)} for bikes of the same sizes.</p>
+          <Figure id="parts" no={++fig} title={`Where ${nl} fail, part by part`} sub="Out of every 100 roadworthiness inspections, how many failed on each part"
+            source={`roadworthiness tests, 2005 to 2025. ${n(t.tests)} tests of ${t.rated} ${nl}, against all motorcycles of the same engine sizes.`}
+            legend={[{ cls: "model", label: t.name }, { cls: "group", label: "Bikes of the same sizes" }]}>
+            <PartsChart rows={t.cats.filter((x: any) => x.m > 0).slice(0, 6)} label={`${t.name}: failed inspections per 100 tests, by part`} />
+          </Figure>
+          {t.miles.filter((x: any) => x.m != null).length >= 3 && (
+            <Figure id="miles" no={++fig} title={`How ${nl} hold up as the miles build`} sub="Out of every 100 roadworthiness inspections, how many failed, by miles on the clock"
+              source={`roadworthiness tests, 2005 to 2025, grouped by the odometer reading at each test.`}
+              legend={[{ cls: "model", label: t.name }, { cls: "group", label: "Bikes of the same sizes" }]}>
+              <MilesChart bands={t.miles} label={`${t.name}: failed inspections per 100 tests, by miles on the clock`} />
+            </Figure>
+          )}
+        </section>
+      )}
+
+      <section id="recalls" class="part-sec">
+        <h2><span class="sec-no">{++no}</span>{t.name} recalls</h2>
+        {t.recallCount > 0 ? (
+          <Fragment>
+            <p>I count <strong>{n(t.recallCount)} separate recalled defects</strong> across the {n(t.count)} {nl} on this site. These are the latest.</p>
+            <div class="table-wrap">
+              <table class="register wide">
+                <thead><tr><th scope="col">Filed</th><th scope="col">Bikes</th><th scope="col">Part</th><th scope="col">Notice</th></tr></thead>
+                <tbody>
+                  {t.recalls.map((r: any) => (
+                    <tr><td class="num">{dateText(r.date)}</td><td>{r.models.slice(0, 3).map((x: any, i: number) => <Fragment>{i > 0 && ", "}<a href={x.url}>{x.name}</a></Fragment>)}</td><td>{r.part.charAt(0).toUpperCase() + r.part.slice(1)}</td><td>{r.notices.slice(0, 2).map((x: any) => x.url ? <a class="ref" href={x.url} rel="noopener">{x.label}</a> : <span class="ref">{x.label}</span>)}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Fragment>
+        ) : <p>None of the {nl} on this site has a recall on record, as of November 2026.</p>}
+      </section>
+
+      <Faq faqs={c.faqs} no={++no} />
+      <p class="sources-line">Bike types are assigned by model. <a href="/types/">See every bike type</a> or read <a href="/about/methodology/#types">how types are assigned</a>.</p>
+    </article>
+  </div>
+</main>
+<Fragment slot="scripts"><script src="/js/pages.js" is:inline defer></script><script src="/js/score.js" is:inline defer></script></Fragment>
+</Base>

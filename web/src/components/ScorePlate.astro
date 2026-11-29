@@ -1,0 +1,29 @@
+---
+// The reliability score at the top of a data plate: the page's headline figure.
+import { n } from "../lib/fmt";
+import { confText, METHOD_URL } from "../lib/score";
+interface Props { score: any; kind: "model" | "brand" | "type"; make?: string }
+const { score: s, kind, make } = Astro.props;
+const basis = !s ? "" : kind === "model"
+  ? (s.tests ? `${n(s.tests)} inspections${s.young ? ", mostly of bikes under 7 years old" : ""}` : s.similar ? "Estimated from similar bikes" : `Estimated from ${make}`)
+  : s.estimate ? `Estimated from similar bikes` : `${n(s.models)} rated model${s.models === 1 ? "" : "s"}${s.classicsLeftOut ? `, built since 1990` : ""}`;
+const label = s ? `Reliability score ${s.v} out of 100: ${s.band}. ${confText(s.conf)}, ${basis}.` : "Reliability score: not scored";
+---
+<div class="score" role="group" aria-label={label}>
+  <p class="score-k">Reliability score</p>
+  {s ? (
+    <Fragment>
+      <div class="score-row" aria-hidden="true">
+        <p class="score-v">{s.v}<small>/100</small></p>
+        <p class="score-band">{s.band}</p>
+      </div>
+      <div class="score-meter" aria-hidden="true"><i style={`--v:${s.v}%`}></i><s></s></div>
+      <p class="score-conf" aria-hidden="true"><span class={`conf conf-${s.conf}`}>{confText(s.conf)}</span> · {basis} · <a href={METHOD_URL}>How it works</a></p>
+    </Fragment>
+  ) : (
+    <Fragment>
+      <p class="score-none">Not scored yet</p>
+      <p class="score-conf">Too few records to score this {kind === "model" ? "model" : kind}. <a href={METHOD_URL}>How scoring works</a></p>
+    </Fragment>
+  )}
+</div>

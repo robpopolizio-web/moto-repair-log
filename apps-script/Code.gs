@@ -112,6 +112,7 @@ function doPost(e) {
     if (body.action === 'add') return json_(add_(body));
     if (body.action === 'delete') return json_(delete_(body));
     if (body.action === 'rename') return json_(rename_(body));
+    if (body.action === 'contact') return json_(contact_(body));
     return json_({ ok: false, error: 'Unknown action' });
   } catch (err) {
     return json_({ ok: false, error: String(err && err.message || err) });
@@ -367,6 +368,39 @@ function rename_(b) {
 }
 
 /* ---------- helpers ---------- */
+
+/* ---------- contact form (site /contact/) ---------- */
+
+const MSG_SHEET = 'messages';
+const MSG_HEADERS = ['created_at', 'topic', 'name', 'email', 'page', 'message'];
+const MSG_TOPICS = ['correction', 'question', 'press', 'other'];
+
+function contact_(b) {
+  const message = String(b.message == null ? '' : b.message).replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ').trim().slice(0, 4000);
+  if (message.length < 10) return { ok: false, error: 'Please write a little more.' };
+  const email = clean_(b.email, 200);
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, error: 'That email address looks wrong.' };
+  const cache = CacheService.getScriptCache();
+  const count = Number(cache.get('rl_contact') || 0);
+  if (count >= 30) return { ok: false, error: 'Too many messages this hour. Try again later.' };
+  cache.put('rl_contact', String(count + 1), 3600);
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    let sh = ss.getSheetByName(MSG_SHEET);
+    if (!sh) {
+      sh = ss.insertSheet(MSG_SHEET);
+      sh.getRange(1, 1, 1, MSG_HEADERS.length).setValues([MSG_HEADERS]).setFontWeight('bold');
+      sh.setFrozenRows(1);
+    }
+    sh.appendRow([new Date().toISOString(), oneOf_(b.topic, MSG_TOPICS, 'other'), safe_(clean_(b.name, 100)),
+                  safe_(email), safe_(clean_(b.page, 300)), safe_(message)]);
+  } finally {
+    lock.releaseLock();
+  }
+  return { ok: true };
+}
 
 function validGarage_(g) { return /^[a-z0-9]{12,32}$/.test(String(g || '')); }
 function key_(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }

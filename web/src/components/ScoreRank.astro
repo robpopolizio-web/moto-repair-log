@@ -1,0 +1,23 @@
+---
+// Directory ranking: every entry with a score of its own, best first. Table twin: the index table below it.
+import Figure from "./Figure.astro";
+import { rankHtml, rankedCount, shownRows, type RankRow } from "../lib/score";
+interface Props { rows: RankRow[]; no: number; id: string; title: string; label: string; unit: string; limit?: number; source: string; left?: number; ends?: [number, number]; restNote?: string; lowLabel?: string }
+const { rows, no, id, title, label, unit, limit = 15, source, left = 0, ends, restNote, lowLabel = "Low confidence (under 500 inspections)" } = Astro.props;
+const count = rankedCount(rows);
+const shown = shownRows(rows, ends);
+const hasLow = shown.some((r) => r.conf === "low");
+const hasClassic = shown.some((r) => r.classic);
+const legend = [{ cls: "better", label: "Score from its own records" }, ...(hasLow ? [{ cls: "lo", label: lowLabel }] : [])];
+---
+{count >= 2 && (
+  <Figure id={id} no={no} title={title} sub="Score out of 100, where 50 is average" source={source} legend={legend}>
+    <Fragment set:html={rankHtml(rows, { label, limit, unit, ends, restNote })} />
+    {(hasClassic || left > 0) && (
+      <p class="sr-note">
+        {hasClassic && <Fragment><span class="sr-tag">Classic</span> Built mostly before 1990 and compared with bikes of their own age. </Fragment>}
+        {left > 0 && <Fragment>Not ranked: {left} with too few inspections.</Fragment>}
+      </p>
+    )}
+  </Figure>
+)}

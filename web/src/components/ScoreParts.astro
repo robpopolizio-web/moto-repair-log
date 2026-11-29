@@ -1,0 +1,23 @@
+---
+// How a model's score adds up: the three parts, each as a score out of 100, with its weight.
+interface Props { score: any; short: string }
+const { score: s, short } = Astro.props;
+const rows = [
+  { k: "Inspections", w: "75%", v: s.parts.insp },
+  { k: "Past 20,000 miles", w: "10%", v: s.parts.miles },
+  { k: "Recalls", w: "15%", v: s.parts.recalls },
+];
+---
+<div class="score-parts">
+  <p class="sp-title">Score parts</p>
+  <ul>
+    {rows.map((r) => (
+      <li>
+        <span class="sp-k">{r.k} <small>{r.w}</small></span>
+        {r.v != null ? (
+          <Fragment><span class="sp-track" aria-hidden="true"><i style={`--v:${r.v}%`}></i></span><b class="sp-v">{r.v}</b></Fragment>
+        ) : <span class="sp-na">{r.k === "Recalls" ? "Counted as average" : "As above"}</span>}
+      </li>
+    ))}
+  </ul>
+</div>

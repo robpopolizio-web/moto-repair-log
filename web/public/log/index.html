@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="canonical" href="https://motorcycleproblems.com/log/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moto Repair Log: what actually broke, and at what mileage</title>
+<meta name="description" content="Log which parts failed on your motorcycle and at what mileage. See what other owners of the same model have had to fix. No account needed.">
+<style>
+  :root {
+    --bg: #f5f3ee; --card: #fff; --ink: #1c1c1a; --muted: #6a675f; --line: #e2ded4;
+    --accent: #b8430f; --accent-soft: #fbeee6; --ok: #2e6b3c; --err: #a12a1f; --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 20px 16px 72px; }
+  header h1 { font-size: 1.65rem; line-height: 1.2; margin: 6px 0 6px; letter-spacing: -0.01em; }
+  .lede { color: var(--muted); margin: 0 0 6px; }
+  .demo { background: #fff6d6; border: 1px solid #ecd98c; border-radius: 10px; padding: 10px 12px; font-size: .9rem; margin: 12px 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin: 14px 0; }
+  .card h2 { font-size: 1.1rem; margin: 0 0 4px; }
+  .card .sub { color: var(--muted); font-size: .9rem; margin: 0 0 6px; }
+  label { display: block; font-size: .85rem; font-weight: 600; margin: 12px 0 4px; }
+  .hint { font-weight: 400; color: var(--muted); }
+  input, select, textarea { width: 100%; font: inherit; padding: 10px 12px; border: 1px solid #d6d1c5;
+    border-radius: 8px; background: #fff; color: inherit; }
+  textarea { min-height: 72px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .row-odo { display: grid; grid-template-columns: 1fr 90px; gap: 10px; }
+  .row > div > label { margin-top: 12px; }
+  button { font: inherit; cursor: pointer; border-radius: 8px; border: 1px solid var(--ink); background: var(--ink);
+    color: #fff; padding: 11px 16px; font-weight: 600; }
+  button:disabled { opacity: .55; cursor: default; }
+  button.secondary { background: transparent; color: var(--ink); }
+  button.link { background: none; border: 0; color: var(--accent); padding: 0; font-weight: 600; }
+  .actions { display: flex; gap: 10px; align-items: center; margin-top: 16px; flex-wrap: wrap; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+  .seg button { background: #fff; color: var(--ink); border: 1px solid #d6d1c5; font-weight: 500; padding: 10px 6px; font-size: .92rem; line-height: 1.25; }
+  .seg button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .seg button[data-type="checkin"][aria-pressed="true"] { border-color: var(--ok); background: #e6f2e8; color: var(--ok); }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 16px 0 0; }
+  .tab { background: #fff; color: var(--ink); border: 1px solid var(--line); font-weight: 500; padding: 8px 12px; font-size: .9rem; }
+  .tab[aria-selected="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0 6px; }
+  .stat { background: var(--bg); border-radius: 10px; padding: 10px 6px; text-align: center; }
+  .stat b { display: block; font-size: 1.35rem; line-height: 1.2; }
+  .stat span { font-size: .78rem; color: var(--muted); }
+  .note { font-size: .88rem; color: var(--muted); margin: 8px 0 0; }
+  .entry { border-top: 1px solid var(--line); padding: 12px 0; }
+  .entry:first-of-type { border-top: 0; }
+  .entry-title { font-weight: 600; }
+  .badge { display: inline-block; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+    padding: 2px 7px; border-radius: 999px; margin-right: 6px; vertical-align: 1px; }
+  .b-repair { background: var(--accent-soft); color: var(--accent); }
+  .b-checkin { background: #e6f2e8; color: var(--ok); }
+  .meta { color: var(--muted); font-size: .88rem; }
+  .detail { font-size: .92rem; margin-top: 2px; }
+  .empty { color: var(--muted); font-size: .95rem; }
+  .error { color: var(--err); font-size: .92rem; }
+  .what-counts { font-size: .9rem; color: var(--muted); }
+  .what-counts summary { cursor: pointer; color: var(--ink); font-weight: 600; }
+  .what-counts ul { margin: 8px 0 0; padding-left: 18px; }
+  footer { margin-top: 28px; font-size: .9rem; color: var(--muted); }
+  .photo-pick { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; border: 1px dashed #c9c3b5; border-radius: 8px;
+    padding: 10px 14px; font-weight: 600; font-size: .92rem; background: #fff; margin: 0; }
+  .photo-pick input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .thumbs { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+  .thumb { position: relative; }
+  .thumb img { width: 72px; height: 72px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); display: block; }
+  .thumb button { position: absolute; top: -8px; right: -8px; width: 24px; height: 24px; padding: 0; border-radius: 50%;
+    font-size: 15px; line-height: 1; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--ink); color: #fff;
+    padding: 10px 16px; border-radius: 999px; font-size: .92rem; opacity: 0; pointer-events: none; transition: opacity .2s; max-width: 90vw; }
+  .toast.show { opacity: 1; }
+  .check { display: flex; align-items: center; gap: 8px; font-weight: 500; font-size: .92rem; margin-top: 10px; cursor: pointer; }
+  .check input { width: auto; margin: 0; }
+  .part-row { display: grid; grid-template-columns: 1fr 110px 72px 40px; gap: 8px; margin-bottom: 8px; }
+  .part-row .p-remove { padding: 0; font-size: 1.2rem; line-height: 1; }
+  .add-part { margin-top: 2px; }
+  @media (max-width: 560px) {
+    .part-row { grid-template-columns: 1fr 72px 40px; padding-bottom: 10px; border-bottom: 1px dashed var(--line); margin-bottom: 10px; }
+    .part-row .p-name { grid-column: 1 / -1; }
+  }
+  .my-bikes { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 12px; }
+  .my-bikes .tabs { margin-top: 6px; }
+  .modal { position: fixed; inset: 0; background: rgba(28, 28, 26, .45); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 20; }
+  .modal-box { background: var(--card); border-radius: var(--radius); padding: 24px 22px; max-width: 380px; width: 100%; text-align: center; }
+  .modal-box h2 { margin: 0 0 6px; font-size: 1.3rem; }
+  .modal-box p { margin: 0 0 18px; color: var(--muted); }
+  .hidden { display: none !important; }
+  @media (max-width: 560px) { .when-odo { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 id="appName">Moto Repair Log</h1>
+    <p class="lede">Log which parts failed on your bike and at what mileage. Your answers help build a reliability index for every model. No account, takes a minute.</p>
+    <details class="what-counts">
+      <summary>What should I log?</summary>
+      <ul>
+        <li><b>Something failed:</b> any part that failed or wore out early, including ones fixed under warranty or recall. Skip routine wear items like oil, tires, brake pads and chains.</li>
+        <li><b>Don't remember the mileage?</b> Log the part anyway and leave the mileage empty. It still counts toward how often that part fails.</li>
+        <li><b>Nothing broke?</b> Just add your bike with its current mileage. Bikes with zero problems need to count too, or the numbers only reflect the unlucky owners.</li>
+      </ul>
+    </details>
+  </header>
+
+  <div id="demoBanner" class="demo hidden">Demo mode: entries are saved only in this browser. Paste your Apps Script URL into <code>API_URL</code> to go live.</div>
+
+  <!-- Add bike -->
+  <section id="setupCard" class="card hidden" aria-labelledby="setupTitle">
+    <h2 id="setupTitle">Add your bike</h2>
+    <p class="sub" id="setupSub">Start with the bike. You can add more than one.</p>
+    <form id="bikeForm" novalidate>
+      <div class="row">
+        <div>
+          <label for="brand">Brand</label>
+          <select id="brand" required></select>
+        </div>
+        <div>
+          <label for="model">Model</label>
+          <input id="model" list="modelList" autocomplete="off" placeholder="e.g. MT-07" required maxlength="60">
+          <datalist id="modelList"></datalist>
+        </div>
+      </div>
+      <div id="brandOtherWrap" class="hidden">
+        <label for="brandOther">Brand name</label>
+        <input id="brandOther" maxlength="40">
+      </div>
+      <div class="row when-odo">
+        <div>
+          <label for="year">Model year</label>
+          <input id="year" type="number" inputmode="numeric" min="1950" placeholder="e.g. 2019">
+        </div>
+        <div>
+          <label for="bikeOdo">Current mileage</label>
+          <div class="row-odo">
+            <input id="bikeOdo" type="number" inputmode="numeric" min="0" placeholder="e.g. 24000" required>
+            <select id="bikeUnit" aria-label="Distance unit"><option>km</option><option>mi</option></select>
+          </div>
+        </div>
+      </div>
+      <p id="bikeError" class="error hidden" role="alert"></p>
+      <div class="actions">
+        <button type="submit" id="bikeSubmit">Add bike</button>
+        <button type="button" id="cancelBike" class="secondary hidden">Cancel</button>
+      </div>
+    </form>
+    <div id="myBikes" class="my-bikes hidden">
+      <p class="sub">Or add to a bike you already logged:</p>
+      <div class="tabs" id="myBikeList"></div>
+    </div>
+  </section>
+
+  <!-- Garage -->
+  <section id="garage" class="hidden">
+    <div class="tabs" id="tabs" role="tablist" aria-label="Your bikes"></div>
+
+    <div class="card">
+      <h2>Add an entry</h2>
+      <div class="seg" role="group" aria-label="Entry type">
+        <button type="button" data-type="repair" aria-pressed="true">Something failed</button>
+        <button type="button" data-type="checkin" aria-pressed="false">Update mileage</button>
+      </div>
+      <form id="entryForm" novalidate>
+        <div data-show="repair">
+          <label>What failed, and at what mileage? <span class="hint">(leave the mileage empty if you don't remember)</span></label>
+          <div id="partRows"></div>
+          <button type="button" class="link add-part" id="addPart">+ Add another part</button>
+        </div>
+
+        <div data-show="checkin">
+          <label for="odometer">Current bike mileage</label>
+          <div class="row-odo">
+            <input id="odometer" type="number" inputmode="numeric" min="0" placeholder="e.g. 18400">
+            <select id="unit" aria-label="Distance unit"><option>km</option><option>mi</option></select>
+          </div>
+        </div>
+
+        <div data-show="repair">
+          <label>Photos <span class="hint">(optional, up to 3, e.g. the failed part)</span></label>
+          <label class="photo-pick" id="photoPick">+ Add photos
+            <input id="photoInput" type="file" accept="image/*" multiple>
+          </label>
+          <div class="thumbs" id="thumbs"></div>
+          <p id="photoNote" class="note hidden"></p>
+        </div>
+
+        <div data-show="repair">
+          <label for="notes">Notes <span class="hint">(optional)</span></label>
+          <textarea id="notes" maxlength="500" placeholder="Symptoms, anything another owner should know"></textarea>
+        </div>
+
+        <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" tabindex="-1" autocomplete="off"></div>
+        <p id="entryError" class="error hidden" role="alert"></p>
+        <div class="actions">
+          <button type="submit" id="saveBtn">Save</button>
+          <button type="button" id="doneBtn" class="secondary" data-show="repair">Nothing failed, I'm done</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2 id="logTitle">Your log</h2>
+      <div id="logBody"></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Your own log is saved in this browser. Nothing you enter is shown publicly.</p>
+    <p>Reliability reports: <a href="/yamaha/mt-07/">Yamaha MT-07</a> · <a href="/yamaha/mt-09/">Yamaha MT-09</a> · <a href="/">Look up any bike</a></p>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="thanks" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="thanksTitle">
+  <div class="modal-box">
+    <h2 id="thanksTitle">Thank you!</h2>
+    <p id="thanksText"></p>
+    <button type="button" id="thanksOk">Done</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ======== CONFIG: edit these ======== */
+  var CONFIG = {
+    API_URL: 'https://script.google.com/macros/s/AKfycbxY7IrSAkGdcPoNhGjTAbz3x5QSuM5GAw6Z9hfBC0dooyTDQohpkaa3mvKn8R-JxLy3cw/exec',
+    APP_NAME: 'Moto Repair Log'
+  };
+  /* ==================================== */
+
+  var BRANDS = ['Aprilia', 'BMW', 'CFMoto', 'Ducati', 'Harley-Davidson', 'Honda', 'Husqvarna', 'Indian',
+    'Kawasaki', 'KTM', 'Moto Guzzi', 'MV Agusta', 'Royal Enfield', 'Suzuki', 'Triumph', 'Yamaha', 'Zero', 'Other'];
+  var CATEGORIES = ['Engine', 'Electrical & lights', 'Battery & charging', 'Fuel system', 'Cooling',
+    'Clutch & gearbox', 'Final drive', 'Brakes & ABS', 'Suspension & steering', 'Wheels & bearings',
+    'Frame & bodywork', 'Electronics & dash', 'Other'];
+  var TYPE_LABEL = { repair: 'Failed', checkin: 'Mileage' };
+  var KM_PER_MI = 1.609344;
+
+  /* ---------- helpers ---------- */
+  var $ = function (id) { return document.getElementById(id); };
+  var store = {
+    get: function (k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+  function key(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
+  function bikeKey(b) { return key(b.brand) + '|' + key(b.model) + '|' + (b.year || ''); }
+  function bikeName(b) { return b.brand + ' ' + b.model + (b.year ? ' (' + b.year + ')' : ''); }
+  function el(tag, attrs, kids) {
+    var n = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      if (k === 'text') n.textContent = attrs[k];
+      else if (k === 'class') n.className = attrs[k];
+      else if (k.slice(0, 2) === 'on') n.addEventListener(k.slice(2), attrs[k]);
+      else n.setAttribute(k, attrs[k]);
+    });
+    (kids || []).forEach(function (c) { if (c != null) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    return n;
+  }
+  function show(node, on) { node.classList.toggle('hidden', !on); }
+  function fmtNum(n) { var x = Number(n); return isFinite(x) ? x.toLocaleString() : String(n); }
+  function newGarageId() {
+    var a = new Uint8Array(16), out = '';
+    (window.crypto || window.msCrypto).getRandomValues(a);
+    for (var i = 0; i < a.length; i++) out += (a[i] % 36).toString(36);
+    return out;
+  }
+  function withTimeout(p, ms) {
+    return Promise.race([p, new Promise(function (_, rej) { setTimeout(function () { rej(new Error('timeout')); }, ms); })]);
+  }
+  var toastTimer;
+  function toast(msg) {
+    var t = $('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2600);
+  }
+  function monthLabel(ym) {
+    if (!/^\d{4}-\d{2}$/.test(ym || '')) return '';
+    var d = new Date(+ym.slice(0, 4), +ym.slice(5, 7) - 1, 1);
+    return d.toLocaleDateString(undefined, { month: 'short', year: 'numeric' });
+  }
+
+  /* ---------- demo backend (localStorage) ---------- */
+  var PUBLIC = ['entry_id', 'created_at', 'brand', 'model', 'year', 'country', 'type', 'date', 'odometer', 'unit', 'category', 'part_failed', 'notes', 'mileage_type'];
+  function pub(r) { var o = {}; PUBLIC.forEach(function (f) { o[f] = r[f]; }); o.photo_count = r.photo_count || 0; return o; }
+  var demo = {
+    rows: function () { return store.get('mrl_demo_rows', []); },
+    get: function (p) {
+      var rows = this.rows();
+      if (p.action === 'log') return { ok: true, entries: rows.filter(function (r) { return r.garage_id === p.garage; }).map(pub) };
+      if (p.action === 'models') {
+        var seen = {}, out = [];
+        rows.forEach(function (r) { if (key(r.brand) === key(p.brand) && !seen[r.model_key]) { seen[r.model_key] = 1; out.push(r.model); } });
+        return { ok: true, models: out };
+      }
+      return { ok: false, error: 'Unknown action' };
+    },
+    post: function (b) {
+      var rows = this.rows();
+      if (b.action === 'add') {
+        var e = {};
+        Object.keys(b).forEach(function (k) { e[k] = b[k]; });
+        e.entry_id = newGarageId().slice(0, 12).replace(/[^a-f0-9]/g, 'a');
+        e.created_at = new Date().toISOString();
+        e.garage_id = b.garage; e.model_key = key(b.model);
+        e.photo_count = (b.type === 'repair' && b.photos) ? Math.min(b.photos.length, 3) : 0; delete e.photos;
+        if (b.type === 'checkin') { e.category = 'No repairs'; e.part_failed = ''; e.mileage_type = ''; }
+        rows.push(e); store.set('mrl_demo_rows', rows);
+        return { ok: true, entry: pub(e) };
+      }
+      if (b.action === 'rename') {
+        var f = b.from || {}, n = 0;
+        rows.forEach(function (r) {
+          if (r.garage_id !== b.garage || key(r.brand) !== key(f.brand) || r.model_key !== key(f.model) || String(r.year || '') !== String(f.year || '')) return;
+          r.brand = b.brand; r.model = b.model; r.model_key = key(b.model); r.year = b.year; n++;
+        });
+        store.set('mrl_demo_rows', rows);
+        return { ok: true, updated: n };
+      }
+      if (b.action === 'delete') {
+        store.set('mrl_demo_rows', rows.filter(function (r) { return !(r.entry_id === b.entry_id && r.garage_id === b.garage); }));
+        return { ok: true };
+      }
+      return { ok: false, error: 'Unknown action' };
+    }
+  };
+
+  /* ---------- API ---------- */
+  function apiGet(params) {
+    if (!CONFIG.API_URL) return withTimeout(Promise.resolve(demo.get(params)), 10000);
+    var u = new URL(CONFIG.API_URL);
+    Object.keys(params).forEach(function (k) { u.searchParams.set(k, params[k]); });
+    return withTimeout(fetch(u.toString()).then(function (r) { return r.json(); }), 10000);
+  }
+  function apiPost(body) {
+    if (!CONFIG.API_URL) return withTimeout(Promise.resolve(demo.post(body)), 10000);
+    // text/plain body keeps this a "simple" request, which Apps Script accepts cross-origin.
+    return withTimeout(fetch(CONFIG.API_URL, { method: 'POST', body: JSON.stringify(body) }).then(function (r) { return r.json(); }), 60000);
+  }
+
+  /* ---------- state ---------- */
+  var qs = new URLSearchParams(location.search);
+  if (qs.get('src') && !store.get('mrl_src', '')) store.set('mrl_src', qs.get('src').slice(0, 60));
+  var garage = store.get('mrl_garage', '');
+  if (!/^[a-z0-9]{12,32}$/.test(garage)) { garage = newGarageId(); store.set('mrl_garage', garage); }
+  var bikes = store.get('mrl_bikes', []);
+  var activeKey = store.get('mrl_active', bikes[0] ? bikeKey(bikes[0]) : '');
+  var unitPref = store.get('mrl_unit', 'km');
+  var entries = [];
+  var entryType = 'repair';
+  var logState = 'loading';
+  var setupOpen = true;    // the page starts on the bike form; the entry screen shows only after picking a bike
+  var editingKey = null;   // bikeKey of the bike being edited, or null when adding
+
+  function activeBike() {
+    for (var i = 0; i < bikes.length; i++) if (bikeKey(bikes[i]) === activeKey) return bikes[i];
+    return bikes[0] || null;
+  }
+  // Highest mileage we know for this bike, from any of its entries.
+  function latestMileage(bike) {
+    var k = bikeKey(bike), best = null, bestKm = -1;
+    entries.forEach(function (e) {
+      if (bikeKey(e) !== k || e.odometer === '' || e.odometer == null) return;
+      var km = e.unit === 'mi' ? Number(e.odometer) * KM_PER_MI : Number(e.odometer);
+      if (km > bestKm) { bestKm = km; best = { odo: e.odometer, unit: e.unit }; }
+    });
+    return best;
+  }
+  function saveBikes() { store.set('mrl_bikes', bikes); store.set('mrl_active', activeKey); }
+  function addBike(b) {
+    if (!bikes.some(function (x) { return bikeKey(x) === bikeKey(b); })) bikes.push(b);
+    activeKey = bikeKey(b); saveBikes();
+  }
+
+  /* ---------- init UI ---------- */
+  document.title = CONFIG.APP_NAME + ': what actually broke, and at what mileage';
+  $('appName').textContent = CONFIG.APP_NAME;
+  show($('demoBanner'), !CONFIG.API_URL);
+  $('brand').appendChild(el('option', { value: '', text: 'Choose brand' }));
+  BRANDS.forEach(function (b) { $('brand').appendChild(el('option', { value: b, text: b })); });
+  $('year').max = new Date().getFullYear() + 1;
+  $('unit').value = unitPref;
+  $('bikeUnit').value = unitPref;
+
+  /* ---------- photos ---------- */
+  var MAX_PHOTOS = 3, MAX_EDGE = 1600;
+  var pendingPhotos = [];
+  function loadImage(file) {
+    if (window.createImageBitmap) {
+      return createImageBitmap(file, { imageOrientation: 'from-image' }).catch(function () { return viaImg(file); });
+    }
+    return viaImg(file);
+  }
+  function viaImg(file) {
+    return new Promise(function (res, rej) {
+      var url = URL.createObjectURL(file), img = new Image();
+      img.onload = function () { URL.revokeObjectURL(url); res(img); };
+      img.onerror = function () { URL.revokeObjectURL(url); rej(new Error('unreadable')); };
+      img.src = url;
+    });
+  }
+  // Shrink to MAX_EDGE px and re-encode as JPEG. Re-encoding also drops EXIF data such as GPS location.
+  function shrink(file) {
+    return loadImage(file).then(function (img) {
+      var w = img.width, h = img.height, s = Math.min(1, MAX_EDGE / Math.max(w, h));
+      var c = document.createElement('canvas');
+      c.width = Math.round(w * s); c.height = Math.round(h * s);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      var q = 0.82, d = c.toDataURL('image/jpeg', q);
+      while (d.length > 1.3 * 1024 * 1024 && q > 0.5) { q -= 0.1; d = c.toDataURL('image/jpeg', q); }
+      return d;
+    });
+  }
+  function renderThumbs() {
+    var box = $('thumbs'); box.textContent = '';
+    pendingPhotos.forEach(function (d, i) {
+      box.appendChild(el('div', { class: 'thumb' }, [
+        el('img', { src: d, alt: 'Photo ' + (i + 1) }),
+        el('button', { type: 'button', 'aria-label': 'Remove photo', text: '×',
+          onclick: function () { pendingPhotos.splice(i, 1); renderThumbs(); show($('photoNote'), false); } })
+      ]));
+    });
+    show($('photoPick'), pendingPhotos.length < MAX_PHOTOS);
+  }
+  $('photoInput').addEventListener('change', function () {
+    var files = Array.prototype.slice.call(this.files || []).filter(function (f) { return /^image\//.test(f.type) || !f.type; });
+    this.value = '';
+    var room = MAX_PHOTOS - pendingPhotos.length, skipped = Math.max(0, files.length - room), failed = 0;
+    files = files.slice(0, room);
+    if (!files.length) return;
+    var note = $('photoNote'); note.textContent = 'Preparing photos…'; show(note, true);
+    Promise.all(files.map(function (f) { return shrink(f).catch(function () { failed++; return null; }); })).then(function (list) {
+      list.forEach(function (d) { if (d && pendingPhotos.length < MAX_PHOTOS) pendingPhotos.push(d); });
+      renderThumbs();
+      var msgs = [];
+      if (failed) msgs.push(failed + (failed === 1 ? ' photo' : ' photos') + " couldn't be read. Try a JPEG or PNG.");
+      if (skipped) msgs.push('Only ' + MAX_PHOTOS + ' photos per entry.');
+      note.textContent = msgs.join(' '); show(note, msgs.length > 0);
+    });
+  });
+
+  /* ---------- part rows ---------- */
+  function addPartRow(focus) {
+    var row = el('div', { class: 'part-row' });
+    var name = el('input', { class: 'p-name', maxlength: '300', placeholder: 'Part, e.g. Regulator/rectifier', 'aria-label': 'Part that failed' });
+    var odo = el('input', { class: 'p-odo', type: 'number', inputmode: 'numeric', min: '0', placeholder: 'Mileage', 'aria-label': 'Mileage when it failed' });
+    var unit = el('select', { class: 'p-unit', 'aria-label': 'Distance unit' }, [el('option', { text: 'km' }), el('option', { text: 'mi' })]);
+    unit.value = unitPref;
+    var rm = el('button', { type: 'button', class: 'p-remove secondary', 'aria-label': 'Remove this part', text: '×',
+      onclick: function () { row.remove(); updateRemoveButtons(); } });
+    [name, odo, unit, rm].forEach(function (n) { row.appendChild(n); });
+    $('partRows').appendChild(row);
+    updateRemoveButtons();
+    if (focus) name.focus();
+  }
+  function updateRemoveButtons() {
+    var rows = $('partRows').children;
+    for (var i = 0; i < rows.length; i++) rows[i].querySelector('.p-remove').style.visibility = rows.length > 1 ? 'visible' : 'hidden';
+  }
+  function readPartRows() {
+    return Array.prototype.map.call($('partRows').children, function (row) {
+      return { row: row, part: row.querySelector('.p-name').value.trim(), odo: row.querySelector('.p-odo').value.trim(), unit: row.querySelector('.p-unit').value };
+    }).filter(function (x) { return x.part || x.odo; });
+  }
+  $('addPart').addEventListener('click', function () { addPartRow(true); });
+  $('entryForm').addEventListener('input', function () { show($('entryError'), false); });
+
+  function resetEntryDefaults() {
+    ['odometer', 'notes', 'website'].forEach(function (id) { $(id).value = ''; });
+    $('partRows').textContent = ''; addPartRow(false);
+    pendingPhotos = []; renderThumbs(); show($('photoNote'), false);
+  }
+  resetEntryDefaults();
+
+  /* ---------- bike form ---------- */
+  $('brand').addEventListener('change', function () {
+    var v = $('brand').value;
+    show($('brandOtherWrap'), v === 'Other');
+    var dl = $('modelList'); dl.textContent = '';
+    if (!v || v === 'Other') return;
+    apiGet({ action: 'models', brand: v }).then(function (res) {
+      if (!res || !res.ok || $('brand').value !== v) return;
+      res.models.forEach(function (m) { dl.appendChild(el('option', { value: m })); });
+    }).catch(function () {});
+  });
+
+  $('bikeForm').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var brand = $('brand').value === 'Other' ? $('brandOther').value.trim() : $('brand').value;
+    var model = $('model').value.trim();
+    var year = $('year').value.trim();
+    var odo = $('bikeOdo').value.trim();
+    var err = '';
+    if (!brand) err = 'Pick a brand.';
+    else if (!model) err = 'Enter the model.';
+    else if (year && (+year < 1950 || +year > new Date().getFullYear() + 1)) err = 'That model year looks off.';
+    else if (odo === '' || +odo < 0) err = 'Add the current mileage.';
+    $('bikeError').textContent = err; show($('bikeError'), !!err);
+    if (err) return;
+    var bike = { brand: brand, model: model, year: year, country: '' };
+    var old = editingKey ? bikes.filter(function (x) { return bikeKey(x) === editingKey; })[0] : null;
+    if (bikes.some(function (x) { return bikeKey(x) === bikeKey(bike) && x !== old; })) {
+      $('bikeError').textContent = 'You already have this bike in your list.'; show($('bikeError'), true); return;
+    }
+    var unit = $('bikeUnit').value;
+    unitPref = unit; store.set('mrl_unit', unitPref); $('unit').value = unitPref;
+    var known = old && latestMileage(old);
+    var renamed = old && (old.brand !== brand || old.model !== model || String(old.year || '') !== year);
+    var mileageChanged = !known || String(known.odo) !== odo || known.unit !== unit;
+    var steps = [];
+    if (renamed) steps.push(function () {
+      return apiPost({ action: 'rename', garage: garage, from: { brand: old.brand, model: old.model, year: old.year || '' }, brand: brand, model: model, year: year });
+    });
+    // The current mileage is saved as a mileage entry, so the bike counts even if nothing ever failed.
+    if (mileageChanged) steps.push(function () {
+      return apiPost({
+        action: 'add', garage: garage, source: store.get('mrl_src', ''),
+        brand: brand, model: model, year: year, country: '',
+        type: 'checkin', date: '', odometer: odo, unit: unit, part_failed: '', notes: '', website: $('website').value, photos: []
+      });
+    });
+    var btn = $('bikeSubmit'), label = btn.textContent;
+    btn.disabled = true; btn.textContent = 'Saving…';
+    steps.reduce(function (p, step) {
+      return p.then(step).then(function (res) { if (!res || !res.ok) throw new Error(res && res.error || 'Could not save'); });
+    }, Promise.resolve()).then(function () {
+      if (old) { bikes[bikes.indexOf(old)] = bike; activeKey = bikeKey(bike); saveBikes(); }
+      else addBike(bike);
+      closeBikeForm(); refresh();
+    }).catch(function (e) {
+      $('bikeError').textContent = e.message === 'timeout' ? 'The log did not answer. Check your connection and try again.' : e.message;
+      show($('bikeError'), true);
+    }).then(function () { btn.disabled = false; btn.textContent = label; });
+  });
+  $('cancelBike').addEventListener('click', function () { closeBikeForm(); });
+
+  // Show the bike form: empty to add a bike, or filled in to edit one.
+  function openBikeForm(bike) {
+    editingKey = bike ? bikeKey(bike) : null;
+    $('bikeForm').reset(); show($('bikeError'), false);
+    $('setupTitle').textContent = bike ? 'Edit bike' : 'Add a bike';
+    $('setupSub').textContent = bike ? 'Fix the name or year, or update the mileage.' : 'You can add more than one.';
+    $('bikeSubmit').textContent = bike ? 'Save changes' : 'Add bike';
+    $('bikeUnit').value = unitPref;
+    if (bike) {
+      var listed = BRANDS.indexOf(bike.brand) >= 0 && bike.brand !== 'Other';
+      $('brand').value = listed ? bike.brand : 'Other';
+      $('brandOther').value = listed ? '' : bike.brand;
+      $('model').value = bike.model; $('year').value = bike.year || '';
+      var known = latestMileage(bike);
+      if (known) { $('bikeOdo').value = known.odo; $('bikeUnit').value = known.unit; }
+    }
+    show($('brandOtherWrap'), $('brand').value === 'Other');
+    setupOpen = true; render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function resetBikeForm() {
+    editingKey = null;
+    $('bikeForm').reset(); show($('brandOtherWrap'), false); show($('bikeError'), false);
+    $('setupTitle').textContent = 'Add your bike';
+    $('setupSub').textContent = 'Start with the bike. You can add more than one.';
+    $('bikeSubmit').textContent = 'Add bike';
+    $('bikeUnit').value = unitPref;
+  }
+  // After adding or editing a bike: go to the entry screen for it.
+  function closeBikeForm() { resetBikeForm(); setupOpen = false; render(); }
+  // Back to the empty first screen.
+  function goHome() {
+    resetBikeForm(); resetEntryDefaults(); setType('repair');
+    setupOpen = true; render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ---------- thank-you pop-up ---------- */
+  function showThanks(text) {
+    $('thanksText').textContent = text;
+    show($('thanks'), true); $('thanksOk').focus();
+  }
+  function closeThanks() { if ($('thanks').classList.contains('hidden')) return; show($('thanks'), false); goHome(); }
+  $('thanksOk').addEventListener('click', closeThanks);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeThanks(); });
+
+  $('doneBtn').addEventListener('click', function () {
+    if (readPartRows().length) {
+      $('entryError').textContent = 'You have parts filled in. Press Save to keep them, or clear them first.';
+      show($('entryError'), true); return;
+    }
+    var bike = activeBike();
+    showThanks('Your ' + (bike ? bikeName(bike) : 'bike') + ' is saved with its mileage. Bikes with nothing broken count too.');
+  });
+
+  /* ---------- entry type ---------- */
+  function setType(t) {
+    entryType = t;
+    document.querySelectorAll('.seg button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.type === t)); });
+    document.querySelectorAll('#garage [data-show]').forEach(function (n) {
+      show(n, n.getAttribute('data-show').split(' ').indexOf(t) >= 0);
+    });
+    $('saveBtn').textContent = t === 'checkin' ? 'Save mileage' : 'Save';
+    updateOdoField();
+    $('notes').placeholder = t === 'checkin' ? 'Anything worth knowing about the bike so far' : 'Symptoms, anything another owner should know';
+    show($('entryError'), false);
+  }
+  // "Update mileage": start from the last mileage we know for this bike.
+  function updateOdoField() {
+    var bike = activeBike(), known = bike && latestMileage(bike);
+    if (entryType === 'checkin' && known && $('odometer').value === '') {
+      $('odometer').value = known.odo; $('unit').value = known.unit;
+    }
+  }
+
+  document.querySelectorAll('.seg button').forEach(function (b) {
+    b.addEventListener('click', function () { setType(b.dataset.type); });
+  });
+  setType('repair');
+
+  /* ---------- entry form ---------- */
+  $('entryForm').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var bike = activeBike(); if (!bike) return;
+    var base = {
+      action: 'add', garage: garage, source: store.get('mrl_src', ''),
+      brand: bike.brand, model: bike.model, year: bike.year, country: bike.country, date: '', website: $('website').value
+    };
+    var bodies = [], err = '';
+    if (entryType === 'checkin') {
+      var odo = $('odometer').value.trim();
+      if (odo === '' || +odo < 0) err = 'Add the current mileage.';
+      else bodies.push(Object.assign({}, base, { type: 'checkin', odometer: odo, unit: $('unit').value, part_failed: '', notes: '', photos: [] }));
+    } else {
+      var rows = readPartRows(), known = latestMileage(bike);
+      var notes = $('notes').value.trim();
+      var photos = pendingPhotos.map(function (d) { return d.split(',')[1]; });
+      if (!rows.length) err = 'Add the part that failed.';
+      else if (rows.some(function (x) { return !x.part; })) err = 'Each row needs the name of the part.';
+      else if (rows.some(function (x) { return x.odo !== '' && +x.odo < 0; })) err = 'Mileage cannot be negative.';
+      else if (rows.some(function (x) { return x.odo === ''; }) && !known) err = 'Add the bike’s current mileage first, under “Update mileage”.';
+      else rows.forEach(function (x, i) {
+        // No mileage given: store the bike's current mileage and mark it "before", so we know it failed at or before that point.
+        bodies.push(Object.assign({}, base, {
+          type: 'repair', part_failed: x.part,
+          odometer: x.odo !== '' ? x.odo : known.odo, unit: x.odo !== '' ? x.unit : known.unit,
+          mileage_type: x.odo !== '' ? 'exact' : 'before',
+          notes: notes, photos: i === 0 ? photos : [], _row: x.row
+        }));
+      });
+      if (!err) { unitPref = rows[rows.length - 1].unit; store.set('mrl_unit', unitPref); }
+    }
+    $('entryError').textContent = err; show($('entryError'), !!err);
+    if (err) return;
+
+    var btn = $('saveBtn'), label = btn.textContent, saved = 0;
+    btn.disabled = true; btn.textContent = bodies[0].photos.length ? 'Uploading photos…' : 'Saving…';
+    bodies.reduce(function (p, b) {
+      return p.then(function () {
+        var row = b._row; delete b._row;
+        return apiPost(b).then(function (res) {
+          if (!res || !res.ok) throw new Error(res && res.error || 'Could not save');
+          saved++;
+          if (row) row.remove(); // saved parts leave the form, so a retry only sends what is left
+          if (saved === 1) { pendingPhotos = []; renderThumbs(); }
+        });
+      });
+    }, Promise.resolve()).then(function () {
+      showThanks(entryType === 'checkin' ? 'The mileage for your ' + bikeName(bike) + ' is saved.'
+        : (saved === 1 ? 'The failure on your ' + bikeName(bike) + ' is saved.' : 'The ' + saved + ' failures on your ' + bikeName(bike) + ' are saved.')
+          + ' It helps other owners of the same bike.');
+      refresh();
+    }).catch(function (e) {
+      if (!$('partRows').children.length) addPartRow(false);
+      updateRemoveButtons();
+      var msg = e.message === 'timeout' ? 'The log did not answer. Check your connection and try again.' : e.message;
+      $('entryError').textContent = saved ? 'Saved ' + saved + ' of ' + bodies.length + '. The rest did not save: ' + msg : msg;
+      show($('entryError'), true);
+      if (saved) refresh();
+    }).then(function () { btn.disabled = false; btn.textContent = label; });
+  });
+
+  /* ---------- loading ---------- */
+  function loadLog() {
+    logState = 'loading'; renderLog();
+    return apiGet({ action: 'log', garage: garage }).then(function (res) {
+      if (!res || !res.ok) throw new Error(res && res.error || 'error');
+      entries = res.entries || [];
+      entries.forEach(function (e) { // restore bikes known only to the server
+        var b = { brand: e.brand, model: e.model, year: e.year, country: e.country };
+        if (!bikes.some(function (x) { return bikeKey(x) === bikeKey(b); })) bikes.push(b);
+      });
+      if (!activeBike() && bikes[0]) activeKey = bikeKey(bikes[0]);
+      saveBikes(); logState = 'ready';
+    }).catch(function () { logState = 'error'; }).then(render);
+  }
+
+  function refresh() { loadLog().then(updateOdoField); }
+
+  /* ---------- rendering ---------- */
+  function render() {
+    var hasBikes = bikes.length > 0;
+    var formShown = !hasBikes || setupOpen;
+    show($('setupCard'), formShown);
+    show($('cancelBike'), !!editingKey);
+    show($('garage'), hasBikes && !formShown);
+    renderMyBikes(formShown && hasBikes && !editingKey);
+    if (!hasBikes) return;
+    renderTabs(); renderLog();
+  }
+
+  function renderMyBikes(on) {
+    show($('myBikes'), on);
+    var list = $('myBikeList'); list.textContent = '';
+    if (!on) return;
+    bikes.forEach(function (b) {
+      list.appendChild(el('button', {
+        type: 'button', class: 'tab', text: bikeName(b),
+        onclick: function () {
+          activeKey = bikeKey(b); saveBikes();
+          resetEntryDefaults(); setType('repair');
+          setupOpen = false; render(); updateOdoField();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }));
+    });
+  }
+
+  function renderTabs() {
+    var tabs = $('tabs'); tabs.textContent = '';
+    bikes.forEach(function (b) {
+      var k = bikeKey(b);
+      tabs.appendChild(el('button', {
+        type: 'button', class: 'tab', role: 'tab', 'aria-selected': String(k === activeKey), text: bikeName(b),
+        onclick: function () { activeKey = k; saveBikes(); render(); updateOdoField(); }
+      }));
+    });
+    tabs.appendChild(el('button', {
+      type: 'button', class: 'tab', text: 'Edit bike',
+      onclick: function () { openBikeForm(activeBike()); }
+    }));
+    tabs.appendChild(el('button', {
+      type: 'button', class: 'tab', text: '+ Add bike',
+      onclick: function () { goHome(); }
+    }));
+  }
+
+  function renderLog() {
+    var bike = activeBike(); var body = $('logBody'); body.textContent = '';
+    if (!bike) return;
+    $('logTitle').textContent = 'Your log: ' + bikeName(bike);
+    if (logState === 'loading') { body.appendChild(el('p', { class: 'empty', text: 'Loading…' })); return; }
+    if (logState === 'error') {
+      body.appendChild(el('p', { class: 'error' }, ['Could not load your log. ', el('button', { type: 'button', class: 'link', text: 'Try again', onclick: refresh })]));
+      return;
+    }
+    var k = bikeKey(bike);
+    var mine = entries.filter(function (e) { return bikeKey(e) === k; })
+      .sort(function (a, b) { return (Number(b.odometer) || 0) - (Number(a.odometer) || 0) || (b.created_at || '').localeCompare(a.created_at || ''); });
+    if (!mine.length) {
+      body.appendChild(el('p', { class: 'empty', text: 'Nothing logged for this bike yet. Add its current mileage with “Update mileage” so the bike counts.' }));
+      return;
+    }
+    mine.forEach(function (e) { body.appendChild(entryNode(e)); });
+  }
+
+  function entryNode(e) {
+    var title = e.type === 'checkin' ? 'Odometer reading' : (e.part_failed || '');
+    var odo = e.odometer !== '' && e.odometer != null ? fmtNum(e.odometer) + ' ' + e.unit : '';
+    if (odo && e.type === 'repair' && e.mileage_type === 'before') odo = 'mileage not sure, before ' + odo;
+    var meta = [odo, monthLabel(e.date)].filter(Boolean).join(' · ');
+    var del = el('button', { type: 'button', class: 'link', text: 'Delete' });
+    var armed = false, timer;
+    del.addEventListener('click', function () {
+      if (!armed) { armed = true; del.textContent = 'Tap again to delete'; timer = setTimeout(function () { armed = false; del.textContent = 'Delete'; }, 3000); return; }
+      clearTimeout(timer); del.disabled = true; del.textContent = 'Deleting…';
+      apiPost({ action: 'delete', garage: garage, entry_id: e.entry_id }).then(function (res) {
+        if (!res || !res.ok) throw new Error();
+        toast('Entry deleted'); refresh();
+      }).catch(function () { del.disabled = false; armed = false; del.textContent = 'Delete'; toast('Could not delete. Try again.'); });
+    });
+    return el('div', { class: 'entry' }, [
+      el('div', { class: 'entry-title' }, [el('span', { class: 'badge b-' + e.type, text: TYPE_LABEL[e.type] || e.type }), title]),
+      el('div', { class: 'meta', text: meta }),
+      e.notes ? el('div', { class: 'detail', text: e.notes }) : null,
+      e.photo_count ? el('div', { class: 'meta', text: e.photo_count + (e.photo_count === 1 ? ' photo' : ' photos') + ' attached' }) : null,
+      el('div', { class: 'meta', style: 'margin-top:4px' }, [del])
+    ]);
+  }
+
+  /* ---------- prefill from report pages (?brand=Yamaha&model=MT-07) ---------- */
+  (function () {
+    var pb = (qs.get('brand') || '').slice(0, 40), pm = (qs.get('model') || '').slice(0, 60);
+    if (!pb && !pm) return;
+    if (BRANDS.indexOf(pb) >= 0) $('brand').value = pb;
+    else if (pb) { $('brand').value = 'Other'; $('brandOther').value = pb; show($('brandOtherWrap'), true); }
+    if (pm) $('model').value = pm;
+    if (bikes.length) setupOpen = true;
+  })();
+
+  /* ---------- go ---------- */
+  render();
+  if (bikes.length) refresh(); else loadLog();
+})();
+</script>
+</body>
+</html>

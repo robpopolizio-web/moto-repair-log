@@ -292,6 +292,19 @@ MILE_BANDS = [(0, 4999, "under 5k mi"), (5000, 9999, "5-10k mi"), (10000, 19999,
               (40000, 10 ** 7, "40k+ mi")]
 
 
+# routine upkeep items: a fail on these says more about the owner than the bike, so the "core" counts leave them out
+UPKEEP = {"Tyre", "Brake pads", "Chain or belt", "Headlight", "Reflectors", "Number plate and ID"}
+CELL_AGES = AGE_BANDS[:4] + [(16, 25, "16-25 years"), (26, 40, "26-40 years"), (41, 200, "41+ years")]
+
+
+def cell_key(age, miles, year):
+    """Age band | mileage band | test period, '?' when unknown. Test periods follow rule changes (2012, 2018)."""
+    a = band(age, CELL_AGES) if age is not None and 0 <= age < 100 else "?"
+    m = band(miles, MILE_BANDS) if miles else "?"
+    per = "2005-2011" if year < 2012 else "2012-2017" if year < 2018 else "2018+"
+    return f"{a}|{m}|{per}"
+
+
 def band(v, bands):
     for lo, hi, name in bands:
         if lo <= v <= hi:
@@ -302,7 +315,7 @@ def band(v, bands):
 def main():
     rfr = item_map()
     S = lambda: {"tests": 0, "fails": 0, "vehicles": set(), "miles": Counter(), "cat": Counter(), "part": Counter(), "adv": Counter(),
-                 "age": defaultdict(lambda: [0, 0]), "mile": defaultdict(lambda: [0, 0]), "year": defaultdict(lambda: [0, 0, Counter()]),
+                 "age": defaultdict(lambda: [0, 0]), "mile": defaultdict(lambda: [0, 0]), "cell": defaultdict(lambda: [0, 0]), "core": defaultdict(lambda: [0, 0]), "year": defaultdict(lambda: [0, 0, Counter()]),
                  "names": Counter(), "cc": Counter(), "makes": Counter()}
     print(f"model families: {build_families(sorted(glob.glob(os.path.join(SRC, 'test_result_*.csv.gz'))))} raw make/model/size names", flush=True)
     models = defaultdict(S)
@@ -379,6 +392,10 @@ def main():
                     a = band(age, AGE_BANDS); st["age"][a][0] += 1; st["age"][a][1] += failed
                 if miles:
                     b = band(miles, MILE_BANDS); st["mile"][b][0] += 1; st["mile"][b][1] += failed
+                # joint cell (age, mileage, test period) for like-for-like comparisons in the score
+                ck = cell_key(age, miles, int(year))
+                c = st["cell"][ck]; c[0] += 1; c[1] += failed
+                c = st["core"][ck]; c[0] += 1; c[1] += any(k == "F" and pt not in UPKEEP for k, pt, _ in items)
                 if fu:
                     y = st["year"][fu]; y[0] += 1; y[1] += failed
                     if miles:
@@ -425,7 +442,7 @@ def main():
         for c, n in st["cat"].items():
             con.execute(f"insert into {prefix}_parts values ({','.join('?' * (len(key) + 5))})",
                         key + ("fail_category", c, c, n, n / st["tests"]))
-        for bt, d in (("age", st["age"]), ("mileage", st["mile"])):
+        for bt, d in (("age", st["age"]), ("mileage", st["mile"]), ("cell", st["cell"]), ("core", st["core"])):
             for b, (t, fl) in d.items():
                 con.execute(f"insert into {prefix}_bands values ({','.join('?' * (len(key) + 4))})", key + (bt, b, t, fl / t))
 

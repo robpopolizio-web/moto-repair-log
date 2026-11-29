@@ -1,0 +1,40 @@
+---
+import BlogPost from "../../components/BlogPost.astro";
+import blog from "../../data/blog.json";
+import { n } from "../../lib/fmt";
+const F = (blog as any).firstYear;
+const pct = Math.round((100 * F.hits) / F.withRecalls);
+const pc: Record<string, number> = {};
+F.rows.forEach((r: any) => r.parts.forEach((p: string) => (pc[p] = (pc[p] || 0) + 1)));
+const topParts = Object.entries(pc).sort((a, b) => b[1] - a[1]).slice(0, 4).map((x) => x[0]);
+const faqs = [
+  { q: "Are first-year motorcycles less reliable?", a: `They're more likely to be recalled. Of the ${n(F.withRecalls)} models since 2005 that have any recall, ${pct}% have one that covers their first year on sale. Makers find and fix early faults as the first bikes reach owners. A recall is fixed free, so a first-year bike with the work done can be a fine buy.` },
+  { q: "Should I wait a year before buying a new motorcycle model?", a: "If you want to avoid early recalls, waiting a year helps: problems found in the first year often get fixed on the production line too. If you buy in the first year, check the VIN for open recalls before every service. Either way, the model's page here shows which years each recall covers." },
+  { q: "How do I find out if a new motorcycle has had a recall?", a: "Look up the model on this site, or check the VIN with your country's official recall checker. New recalls are listed in the [monthly recall roundup](/blog/motorcycle-recalls-this-month/). Your dealer can check recalls filed in other countries too." },
+  { q: "Why do new motorcycle models get recalled?", a: `New models use new parts and new suppliers, and some faults only show up once thousands of bikes are on the road. Makers then file a recall to fix the bikes already sold. On the list below, the parts that come up most are ${topParts.join(", ")}. The repair is free at the brand's dealers.` },
+];
+---
+<BlogPost slug="first-year-model-watch" faqs={faqs} toc={[["answer", "First-year recalls"], ["list", "Models to watch"], ["buying", "Buying a first-year bike"]]}>
+  <div class="tldr"><h2>TL;DR</h2><p>{pct}% of models with any recall since 2005 have one that covers their first year on sale. Of the {n(F.newModels)} models first sold from 2021 on, {n(F.newWithRecall)} already have a recall. Buying a first-year bike is fine once the recall work is done, so check the VIN.</p></div>
+  <section id="answer" class="part-sec">
+    <h2><span class="sec-no">1</span>Do first-year motorcycles have more problems?</h2>
+    <p class="capsule"><strong>First-year motorcycles are often recalled.</strong> Of the {n(F.withRecalls)} models since 2005 with any recall on record, {n(F.hits)} ({pct}%) have a recall that covers their first model year. That's the year makers find the faults the test riders missed.</p>
+    <p>Inspection data can't tell us much about first-year bikes yet: a bike's first roadworthiness test is usually at three years old. So for new models, recalls are the earliest official sign of trouble. This page uses every recall from the national safety regulators I track; see the <a href="/about/methodology/#recalls">methodology</a>.</p>
+  </section>
+  <section id="list" class="part-sec">
+    <h2><span class="sec-no">2</span>New models with a first-year recall</h2>
+    <p class="capsule"><strong>These are the newest models with a recall covering their first year</strong>, newest first. Each links to the model page with every recall and its years.</p>
+    <div class="table-wrap">
+      <table class="year-table">
+        <thead><tr><th scope="col">Model</th><th scope="col" class="r">First year</th><th scope="col">What was recalled</th></tr></thead>
+        <tbody>{F.rows.map((r: any) => <tr><th scope="row"><a href={r.url}>{r.name}</a></th><td class="r">{r.year}</td><td>{r.parts.join(", ")}</td></tr>)}</tbody>
+      </table>
+    </div>
+    <p>I'll update this list as new models reach owners and new recalls are filed. The <a href="/blog/motorcycle-recalls-this-month/">monthly recall roundup</a> has the latest.</p>
+  </section>
+  <section id="buying" class="part-sec">
+    <h2><span class="sec-no">3</span>Buying a first-year motorcycle</h2>
+    <p><strong>Check the VIN at every service.</strong> First-year recalls often come months after you buy. Dealers check open recalls when the bike is in, but only if you ask, or if it's in for work.</p>
+    <p><strong>On a used one, ask for the recall receipts.</strong> The model page lists every recall by year, so you'll know what to ask for. The <a href="/blog/used-motorcycle-checklist/">used motorcycle checklist</a> covers the rest.</p>
+  </section>
+</BlogPost>

@@ -1,0 +1,17 @@
+@import "tailwindcss";
+@import "./base.css";
+@import "./pages.css";
+@import "./site.css";
+
+@theme {
+  --color-blue: #1d45a8;
+  --color-blue-lo: #a9bdf0;
+  --color-paper: #eef0ec;
+  --color-paper-2: #e3e6e0;
+  --color-ink: #121418;
+  --color-ink-2: #454a52;
+  --color-rule: #c9cdc6;
+  --color-amber: #f0b020;
+  --font-wide: "Archivo", system-ui, sans-serif;
+  --font-mono: "Red Hat Mono", ui-monospace, monospace;
+}

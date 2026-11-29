@@ -1,0 +1,27 @@
+---
+// Dot-and-line comparison, one row per part. Pure HTML/CSS so labels stay readable at any width.
+import { r1 } from "../lib/fmt";
+interface Row { label: string; m: number; g: number }
+interface Props { rows: Row[]; label: string }
+const { rows, label } = Astro.props;
+const max = Math.max(4, Math.ceil(Math.max(...rows.map((r) => Math.max(r.m, r.g))) / 2) * 2);
+const ticks: number[] = [];
+for (let t = 0; t <= max; t += max > 12 ? 4 : 2) ticks.push(t);
+const p = (v: number) => `${(v / max) * 100}%`;
+---
+<div class="dotchart" role="img" aria-label={label}>
+  {rows.map((r) => {
+    const mr = r.m >= r.g;
+    return (
+      <div class="dc-row">
+        <span class="dc-label">{r.label}</span>
+        <div class="dc-track">
+          <span class="dc-line" style={`left:${p(Math.min(r.m, r.g))};width:${p(Math.abs(r.m - r.g))}`}></span>
+          <span class="dc-dot g" style={`left:${p(r.g)}`}><b class={mr ? "l" : "r"}>{r1(r.g)}</b></span>
+          <span class="dc-dot m" style={`left:${p(r.m)}`}><b class={mr ? "r" : "l"}>{r1(r.m)}</b></span>
+        </div>
+      </div>
+    );
+  })}
+  <div class="dc-axis">{ticks.map((t) => <span style={`left:${p(t)}`}>{t}%</span>)}</div>
+</div>

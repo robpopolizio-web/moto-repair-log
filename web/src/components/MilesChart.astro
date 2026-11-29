@@ -1,0 +1,31 @@
+---
+// Two lines over miles on the clock. SVG lines stretch with the box; dots and labels are HTML so text never scales.
+import { r1 } from "../lib/fmt";
+interface Band { band: string; m: number | null; g: number | null }
+interface Props { bands: Band[]; label: string }
+const { bands, label } = Astro.props;
+const vals = bands.flatMap((b) => [b.m, b.g]).filter((v): v is number => v != null);
+const max = Math.max(10, Math.ceil(Math.max(...vals) / 10) * 10);
+const x = (i: number) => ((i + 0.5) / bands.length) * 100;
+const y = (v: number) => 100 - (v / max) * 100;
+const line = (k: "m" | "g") => bands.map((b, i) => (b[k] != null ? `${x(i)},${y(b[k]!)}` : null)).filter(Boolean).join(" ");
+const ticks = [0, max / 2, max];
+const short = (s: string) => s.replace(/,000/g, "k");
+---
+<div class="linechart" role="img" aria-label={label}>
+  <div class="lc-plot">
+    {ticks.map((t) => <span class="lc-tick" style={`top:${y(t)}%`}><i>{t}%</i></span>)}
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <polyline points={line("g")} class="lc-g" vector-effect="non-scaling-stroke" />
+      <polyline points={line("m")} class="lc-m" vector-effect="non-scaling-stroke" />
+    </svg>
+    {bands.map((b, i) => (
+      <Fragment>
+        {b.g != null && <span class="lc-dot g" style={`left:${x(i)}%;top:${y(b.g)}%`}><b class={b.m != null && b.m > b.g ? "dn" : "up"}>{r1(b.g)}</b></span>}
+        {b.m != null && <span class="lc-dot m" style={`left:${x(i)}%;top:${y(b.m)}%`}><b class={b.g != null && b.m > b.g ? "up" : "dn"}>{r1(b.m)}</b></span>}
+      </Fragment>
+    ))}
+  </div>
+  <div class="lc-x">{bands.map((b) => <span><span class="long">{b.band}</span><span class="short">{short(b.band)}</span></span>)}</div>
+  <p class="lc-xt">Miles on the clock at the test</p>
+</div>

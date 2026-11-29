@@ -1,0 +1,14 @@
+---
+interface Props { id: string; no: number; title: string; sub: string; source: string; legend?: { cls: string; label: string }[] }
+const { id, no, title, sub, source, legend = [] } = Astro.props;
+---
+<figure class="figure wide">
+  <figcaption>
+    <span class="fig-t">{title}</span>
+    <span class="fig-s">{sub}</span>
+    <button class="info" type="button" popovertarget={`src-${id}`} aria-label={`Source for: ${title}`}>i</button>
+    <span id={`src-${id}`} class="pop" popover>{source}</span>
+  </figcaption>
+  {legend.length > 0 && <div class="legend">{legend.map((l) => <span class="li"><span class={`sw ${l.cls}`}></span>{l.label}</span>)}</div>}
+  <slot />
+</figure>

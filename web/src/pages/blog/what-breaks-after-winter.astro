@@ -1,0 +1,64 @@
+---
+import BlogPost from "../../components/BlogPost.astro";
+import blog from "../../data/blog.json";
+import { n } from "../../lib/fmt";
+const W = (blog as any).winter;
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const all = W.months.all as number[];
+const tot = all.reduce((a, b) => a + b, 0);
+const winter = all[11] + all[0] + all[1], spring = all[2] + all[3] + all[4];
+const mx = Math.max(...all);
+const peak = MON[all.indexOf(mx)];
+const el = W.months.electrics as number[], fuel = W.months["fuel system"] as number[];
+const share = (arr: number[], i: number[]) => Math.round((100 * i.reduce((a, k) => a + arr[k], 0)) / arr.reduce((a, b) => a + b, 0));
+const op = W.ownerParts as [string, number][];
+const faqs = [
+  { q: "Why won't my motorcycle start after winter?", a: `Usually it's the battery, then the fuel. In the owner repair log, the parts riders mention most for starting and charging trouble are ${op.slice(0, 3).map((x) => x[0].toLowerCase()).join(", ")}. A battery left on the bike over winter slowly drains, and old fuel can gum up a carburettor or injectors. Charge the battery first; if it cranks but won't fire, look at the fuel.` },
+  { q: "Do motorcycles break down more in spring?", a: `Owner complaints climb in spring, from ${n(spring)} in March to May against ${n(winter)} in December to February. But they keep climbing into summer and peak in ${peak}, which points to how much bikes are ridden rather than winter damage. So spring isn't uniquely risky; it's when problems start to show.` },
+  { q: "How should I store a motorcycle over winter?", a: "Keep the battery on a smart charger or take it inside. Fill the tank and add a fuel stabiliser, or drain the carburettor on older bikes. Check tyre pressures and keep the bike off damp ground if you can. Those three steps cover the parts owners report fixing most in spring." },
+  { q: "What should I check before the first ride of the year?", a: "Charge and test the battery, check tyre pressures and look for cracks, and test both brakes. Switch on every light and check the indicators. Then check the chain is lubed and the fluids are at the right level. The [used motorcycle checklist](/blog/used-motorcycle-checklist/) works as a spring check too." },
+];
+---
+<BlogPost slug="what-breaks-after-winter" faqs={faqs} toc={[["answer", "What breaks first"], ["months", "Complaints by month"], ["owners", "What owners fixed"], ["first-ride", "Before the first ride"]]}>
+  <div class="tldr"><h2>TL;DR</h2><p>Batteries, charging parts and fuel systems are what owners report fixing when a bike won't start after winter. Owner complaints rise through spring and peak in {peak}, following how much bikes are ridden. Charge the battery and use fresh fuel before the first ride.</p></div>
+  <section id="answer" class="part-sec">
+    <h2><span class="sec-no">1</span>What breaks first on a motorcycle after winter?</h2>
+    <p class="capsule"><strong>The battery and charging system break first after winter, then the fuel system.</strong> In the owner repair log, the starting and charging parts riders mention most are {op.slice(0, 4).map((x) => `${x[0].toLowerCase()} (${x[1]})`).join(", ")}.</p>
+    <p>That's a small log next to the official records, so I check it against owner complaints. Electrical complaints make up a steady share all year, about {share(el, [2, 3, 4])}% of them falling in March to May, close to the {Math.round((100 * spring) / tot)}% of all complaints in those months. So winter doesn't create new faults so much as reveal the weak battery or tired fuel you had already.</p>
+  </section>
+  <section id="months" class="part-sec">
+    <h2><span class="sec-no">2</span>Motorcycle complaints by month</h2>
+    <p class="capsule"><strong>Owner complaints follow the riding season.</strong> They rise from {n(all[0])} in January to a peak of {n(mx)} in {peak}, then fall back in autumn. These are the months the fault happened, across {n(tot)} complaints with a date.</p>
+    <div class="yearbars months" role="img" aria-label="Motorcycle owner complaints by month the fault happened">
+      <div class="yb-plot">{all.map((k, i) => <span class="yb" style={`--h:${(k / mx) * 100}%`} title={`${MON[i]}: ${k}`}><b>{n(k)}</b></span>)}</div>
+      <div class="yb-x">{MON.map((m) => <span>{m}</span>)}</div>
+    </div>
+    <div class="table-wrap">
+      <table class="year-table">
+        <thead><tr><th scope="col">Months</th><th scope="col" class="r">All complaints</th><th scope="col" class="r">Electrics</th><th scope="col" class="r">Fuel system</th></tr></thead>
+        <tbody>
+          {[["December to February", [11, 0, 1]], ["March to May", [2, 3, 4]], ["June to August", [5, 6, 7]], ["September to November", [8, 9, 10]]].map(([l, ix]: any) => (
+            <tr><th scope="row">{l}</th><td class="r">{share(all, ix)}%</td><td class="r">{share(el, ix)}%</td><td class="r">{share(fuel, ix)}%</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p>Share of each group's complaints, from safety-regulator complaint records. Complaints are owner reports, not checked findings; see <a href="/about/methodology/#complaints">how I use them</a>.</p>
+  </section>
+  <section id="owners" class="part-sec">
+    <h2><span class="sec-no">3</span>What owners fixed when their bikes wouldn't start</h2>
+    <ul class="stat-list">{op.map((x) => <li><b>{x[1]}</b> {x[0].toLowerCase()} repairs</li>)}</ul>
+    <p>From the <a href="/log/">owner repair log</a>, which riders fill in with what was fixed and the mileage. Model pages like the <a href="/yamaha/mt-09/">Yamaha MT-09</a> show where these repairs cluster.</p>
+  </section>
+  <section id="first-ride" class="part-sec">
+    <h2><span class="sec-no">4</span>Before the first ride of the year</h2>
+    <ol class="procedure">
+      <li><label><input type="checkbox"><span><strong>Charge the battery fully</strong> and check it holds a charge overnight.</span></label></li>
+      <li><label><input type="checkbox"><span><strong>Use fresh fuel.</strong> Old fuel left in a carburettor is the usual reason a bike cranks but won't fire.</span></label></li>
+      <li><label><input type="checkbox"><span><strong>Check tyre pressures and look for cracks.</strong> Tyres lose pressure over a winter.</span></label></li>
+      <li><label><input type="checkbox"><span><strong>Test both brakes</strong> before you ride off. Calipers can stick after months parked.</span></label></li>
+      <li><label><input type="checkbox"><span><strong>Switch on every light</strong> and test the horn.</span></label></li>
+    </ol>
+    <p class="proc-count" data-count aria-live="polite">0 of 5 checked</p>
+  </section>
+</BlogPost>

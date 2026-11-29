@@ -1,0 +1,51 @@
+---
+import BlogPost from "../../components/BlogPost.astro";
+import blog from "../../data/blog.json";
+import { n, r1 } from "../../lib/fmt";
+const M = (blog as any).mileage;
+const C = M.classes.filter((c: any) => c.label !== "Electric");
+const mid = C[2], big = C[3], small = C[0];
+const jump = (c: any) => r1(c.miles[4].fail - c.miles[0].fail);
+const faqs = [
+  { q: "Is 30,000 miles a lot for a motorcycle?", a: `30,000 miles is high-ish for a small bike but middling for a big one. In the inspection records, half of mid-size bikes are tested with fewer than ${n(mid.medianMiles)} miles, and half of bikes over 900 cc with fewer than ${n(big.medianMiles)}. At 20,000 to 40,000 miles, a mid-size bike fails ${r1(mid.miles[3].fail)} inspections in every 100, against ${r1(mid.miles[0].fail)} under 5,000. That's a steady climb, not a cliff.` },
+  { q: "How many miles do motorcycles usually last?", a: `Plenty of motorcycles pass 40,000 miles and keep passing inspections. In the inspection records, ${M.highMiles[0].share}% of ${M.highMiles[0].name} inspections are past 40,000 miles. Touring bikes and big shaft-drive models rack up the highest mileages. Care matters more than the number: a serviced bike at 50,000 miles can be a better buy than a neglected one at 15,000.` },
+  { q: "Do motorcycles get less reliable as the miles go up?", a: `Yes, but gradually. For mid-size bikes, the fail rate rises from ${r1(mid.miles[0].fail)} in every 100 inspections under 5,000 miles to ${r1(mid.miles[4].fail)} past 40,000. Most of that is wear: tyres, brake pads, chains and bearings. Those are things you can check and price before you buy.` },
+  { q: "Which motorcycles are best at high mileage?", a: `Among models with at least 500 inspections past 40,000 miles, the ${M.steady[0].name} and ${M.steady[1].name} beat bikes their size by the widest margin. The full list is in this post, and each model page shows its own mileage chart. Compare a bike with others of its size at the same mileage, not with all bikes.` },
+];
+---
+<BlogPost slug="high-mileage-motorcycle" faqs={faqs} toc={[["answer", "The short answer"], ["by-size", "By engine size"], ["steady", "Strong at high mileage"], ["buying", "Buying high mileage"]]}>
+  <div class="tldr"><h2>TL;DR</h2><p>There's no single "high" mileage. Half of mid-size bikes in the inspection records are tested under {n(mid.medianMiles)} miles, and half of big bikes under {n(big.medianMiles)}. Fail rates climb steadily with miles, by about {jump(mid)} points from new to past 40,000 on a mid-size bike. Condition matters more than the number.</p></div>
+  <section id="answer" class="part-sec">
+    <h2><span class="sec-no">1</span>How many miles is high for a motorcycle?</h2>
+    <p class="capsule"><strong>High mileage for a motorcycle depends on its size.</strong> Past about {n(small.medianMiles)} miles a small bike is above average; for a bike over 900 cc, the middle of the pack is {n(big.medianMiles)}. Those are the usual odometer readings at an inspection.</p>
+    <p>The figures come from the odometer reading taken at every roadworthiness test, millions of them, so they show how far bikes really go, not what owners claim in an advert. See <a href="/about/methodology/#inspections">how the inspection data works</a>.</p>
+  </section>
+  <section id="by-size" class="part-sec">
+    <h2><span class="sec-no">2</span>How fail rates rise with mileage, by engine size</h2>
+    <p class="capsule"><strong>Fail rates rise steadily as the miles build, with no sudden cliff.</strong> A mid-size bike fails {r1(mid.miles[0].fail)} inspections in every 100 under 5,000 miles and {r1(mid.miles[4].fail)} past 40,000.</p>
+    <div class="table-wrap">
+      <table class="year-table">
+        <thead><tr><th scope="col">Miles on the clock</th>{C.map((c: any) => <th scope="col" class="r">{c.label}</th>)}</tr></thead>
+        <tbody>{mid.miles.map((b: any, i: number) => <tr><th scope="row">{b.band}</th>{C.map((c: any) => <td class="r">{r1(c.miles[i].fail)}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+    <p>Failed inspections per 100 tests. Small bikes start higher and climb fastest. Big bikes start lowest and stay lowest, partly because many are touring bikes that get looked after.</p>
+  </section>
+  <section id="steady" class="part-sec">
+    <h2><span class="sec-no">3</span>Motorcycles that stay strong past 40,000 miles</h2>
+    <p class="capsule"><strong>These models fail far fewer inspections past 40,000 miles than bikes their size</strong>, each from at least 500 tests at that mileage.</p>
+    <div class="table-wrap">
+      <table class="year-table">
+        <thead><tr><th scope="col">Model</th><th scope="col" class="r">Tests past 40,000</th><th scope="col" class="r">Failed per 100</th><th scope="col" class="r">Bikes its size</th></tr></thead>
+        <tbody>{M.steady.map((m: any) => <tr><th scope="row"><a href={m.url}>{m.name}</a></th><td class="r">{n(m.tests)}</td><td class="r">{r1(m.m)}</td><td class="r">{r1(m.g)}</td></tr>)}</tbody>
+      </table>
+    </div>
+    <h3 class="sub-h">Bikes that rack up the most miles</h3>
+    <p>Share of each model's inspections that were past 40,000 miles: {M.highMiles.slice(0, 6).map((m: any, i: number) => <Fragment>{i > 0 && ", "}<a href={m.url}>{m.name}</a> ({m.share}%)</Fragment>)}.</p>
+  </section>
+  <section id="buying" class="part-sec">
+    <h2><span class="sec-no">4</span>Buying a high-mileage motorcycle</h2>
+    <p><strong>Price the wear items first.</strong> Past 20,000 miles, most fails are tyres, brake pads, chains and wheel bearings. They're cheap to check and easy to price into an offer. The <a href="/blog/used-motorcycle-checklist/">used motorcycle checklist</a> covers them in order.</p>
+    <p><strong>Then check the model's own record.</strong> Each model page has a mileage chart against bikes its size. A model that pulls ahead at high mileage, like the bikes above, is a safer high-mileage buy than one that falls behind. Browse by <a href="/types/touring/">touring motorcycles</a> or <a href="/types/adventure/">adventure motorcycles</a> to compare the usual high-milers.</p>
+  </section>
+</BlogPost>

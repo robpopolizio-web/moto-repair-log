@@ -1,0 +1,14 @@
+---
+interface Props { years: [string, number][]; from?: number; to?: number; label: string }
+const { years, from = 2000, to = 2026, label } = Astro.props;
+const by = Object.fromEntries(years.map(([y, k]) => [Number(y), k]));
+const ys: [number, number][] = [];
+for (let y = from; y <= to; y++) ys.push([y, by[y] ?? 0]);
+const mx = Math.max(1, ...ys.map((v) => v[1]));
+---
+<div class="yearbars" role="img" aria-label={label}>
+  <div class="yb-plot">
+    {ys.map(([y, k]) => <span class="yb" style={`--h:${(k / mx) * 100}%`} title={`${y}: ${k}`}>{k > 0 && <b>{k}</b>}</span>)}
+  </div>
+  <div class="yb-x">{ys.map(([y]) => <span>{y % 5 === 0 ? y : ""}</span>)}</div>
+</div>

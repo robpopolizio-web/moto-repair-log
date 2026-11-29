@@ -1,0 +1,37 @@
+---
+import BlogPost from "../../components/BlogPost.astro";
+import blog from "../../data/blog.json";
+import { n, r1 } from "../../lib/fmt";
+const S = (blog as any).stats;
+const faqs = [
+  { q: "Does Consumer Reports still rate motorcycle reliability?", a: "No. Its motorcycle reliability surveys covered model years 2008 to 2014 and stopped after 2015. Bikes built since then aren't in them at all. For anything newer, you need records that are still being updated, like recalls and inspection results." },
+  { q: "Did Consumer Reports rate individual motorcycle models?", a: "No, it rated brands. Its surveys asked subscribers about problems with their bikes and reported the results by brand. That hides big differences inside a brand: on the inspection records, two models from the same maker can sit at opposite ends of the table. This site compares model by model for that reason." },
+  { q: "How is this site different from Consumer Reports?", a: `It uses official records instead of a subscriber survey: ${n(S.allTests)} inspections, recalls from five sources and ${n(S.complaints)} owner complaints. It rates models, not just brands, and compares each with bikes of its size at the same mileage. And it's updated as new records arrive. The [methodology page](/about/methodology/) shows every sum.` },
+  { q: "Which motorcycle brands are most reliable without Consumer Reports?", a: `On the inspection records, compared with bikes of the same size at the same mileage, ${S.brandsBest.slice(0, 3).map((b: any) => b.make).join(", ")} have the best records among brands with at least 50,000 tests. ${S.brandsWorst[0].make} has the weakest. The [statistics page](/blog/motorcycle-reliability-statistics/) has the full table, and each brand page breaks it down by model.` },
+];
+---
+<BlogPost slug="consumer-reports-motorcycle-reliability" faqs={faqs} toc={[["what", "What it measured"], ["gaps", "What it left out"], ["records", "What the records show"]]}>
+  <div class="tldr"><h2>TL;DR</h2><p>Consumer Reports' motorcycle reliability ratings came from subscriber surveys, rated brands rather than models, covered model years 2008 to 2014 and stopped after 2015. Official records can fill the gap: inspections, recalls and complaints, model by model and still updated.</p></div>
+  <section id="what" class="part-sec">
+    <h2><span class="sec-no">1</span>What did Consumer Reports measure about motorcycle reliability?</h2>
+    <p class="capsule"><strong>Consumer Reports measured how many of its subscribers reported a problem with their motorcycle</strong>, and published the results by brand. Its surveys covered bikes from model years 2008 to 2014 and stopped after 2015.</p>
+    <p>A survey of owners is a fair way to ask about reliability. The catch is who answers: subscribers to a consumer magazine, in one country, who chose to fill in the form. Their bikes and riding may not look like yours.</p>
+  </section>
+  <section id="gaps" class="part-sec">
+    <h2><span class="sec-no">2</span>What it left out</h2>
+    <p><strong>It rated brands, not models.</strong> A brand average mixes scooters with superbikes. On the inspection records, the gap between two models from the same maker is often bigger than the gap between brands.</p>
+    <p><strong>It stopped after 2015.</strong> Nothing built since 2014 is covered, so it can't tell you about the bike you're likely to be looking at today.</p>
+    <p><strong>It didn't tie problems to mileage.</strong> A problem at 2,000 miles and one at 40,000 count the same in a survey. The <a href="/blog/high-mileage-motorcycle/">mileage guide</a> shows why that matters.</p>
+  </section>
+  <section id="records" class="part-sec">
+    <h2><span class="sec-no">3</span>What the official records show instead</h2>
+    <p class="capsule"><strong>Official records rate every model, at every mileage, and keep updating.</strong> inspections alone cover {n(S.allTests)} tests on {n(S.allVehicles)} motorcycles.</p>
+    <div class="table-wrap">
+      <table class="year-table">
+        <thead><tr><th scope="col">Brand</th><th scope="col" class="r">Inspections</th><th scope="col" class="r">Failed per 100</th><th scope="col" class="r">Expected for their size and mileage</th></tr></thead>
+        <tbody>{[...S.brandsBest.slice(0, 4), ...S.brandsWorst.slice(0, 3)].map((b: any) => <tr><th scope="row"><a href={b.url}>{b.make}</a></th><td class="r">{n(b.tests)}</td><td class="r">{r1(b.fail)}</td><td class="r">{r1(b.expected)}</td></tr>)}</tbody>
+      </table>
+    </div>
+    <p>Brand figures are just a starting point. Each brand page, like <a href="/bmw/">BMW reliability</a> or <a href="/honda/">Honda reliability</a>, ranks every model against bikes its size.</p>
+  </section>
+</BlogPost>
