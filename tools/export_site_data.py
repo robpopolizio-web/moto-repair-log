@@ -135,7 +135,8 @@ PART_CAT = {}
 # ---------------- class (size group) baselines ----------------
 CLASS = {}
 for band, tests, veh, fr, mm in q(mot, "select cc_band,tests,vehicles,fail_rate,median_miles from classes"):
-    CLASS[band] = {"tests": tests, "fail": fr, "miles": mm, "cats": {}, "parts": {}, "bands": {}, "ages": {}, "cells": {}, "core": {}}
+    CLASS[band] = {"tests": tests, "fail": fr, "miles": mm, "cats": {}, "parts": {}, "bands": {}, "ages": {}, "cells": {}, "core": {},
+                   "cellT": {}, "cellPart": defaultdict(dict), "cellCat": defaultdict(dict)}
 for band, kind, part, catg, tests, rate in q(mot, "select cc_band,kind,part,category,tests,rate from class_parts"):
     if kind == "fail_category":
         CLASS[band]["cats"][catg] = rate
@@ -144,6 +145,13 @@ for band, kind, part, catg, tests, rate in q(mot, "select cc_band,kind,part,cate
         PART_CAT[part] = catg
 for band, bt, b, tests, fr in q(mot, "select cc_band,band_type,band,tests,fail_rate from class_bands"):
     CLASS[band]["core" if bt == "core" else "cells" if bt == "cell" else "bands" if bt == "mileage" else "ages"][b] = fr
+    if bt == "cell":
+        CLASS[band]["cellT"][b] = tests
+# failures per part and per area in each cell (age | mileage | test period), for like-for-like comparisons
+if q(mot, "select count(*) from sqlite_master where name='class_cell_parts'")[0][0]:
+    for band, cell, kind, part, n in q(mot, "select cc_band,cell,kind,part,fails from class_cell_parts"):
+        if band in CLASS:
+            CLASS[band]["cellPart" if kind == "part" else "cellCat"][cell][part] = n
 
 # ---------------- architecture rows ----------------
 ARCH_ROWS = [r for r in csv.DictReader(open(ARCH)) if r.get("Page Type")]
@@ -318,11 +326,39 @@ def model_record(row):
                        "hiTests": like["ht"], "hiFail": round(100 * like["hf"] / like["ht"], 2) if like["ht"] else None,
                        "hiExp": round(100 * like["he"] / like["ht"], 2) if like["ht"] else None,
                        "oldShare": round(like["old"] / like["t"], 3)}
+        # every "vs similar bikes" figure: bikes of the same size, age, mileage and test period. The overall
+        # expected rate, each area and each part are worked out from the cells this model's tests fall in.
+        expected_miles = expected
+        allparts = []
+        cov = {c: t for c, (t, _) in cells.items() if cls["cellT"].get(c)}
+        T = sum(cov.values())
+        if T >= 0.5 * tests and cls["cellPart"]:
+            expected = sum(t * cls["cells"].get(c, 0) for c, t in cov.items()) / T
+            ecat = {k: sum(t * cls["cellCat"][c].get(k, 0) / cls["cellT"][c] for c, t in cov.items()) / T for k in CAT_LABEL}
+            for x in catl:
+                x["g"] = round(100 * ecat[x["key"]], 1)
+            for x in partl:
+                x["g"] = round(100 * sum(t * cls["cellPart"][c].get(x["part"], 0) / cls["cellT"][c] for c, t in cov.items()) / T, 2)
+            allparts = [[x["part"], x["m"], x["g"]] for x in partl if x["m"] > 0 or x["g"] >= 0.05]
+            # mileage and age bands: the same matching within each band
+            def band_exp(pos, match):
+                tt = sum(t for c, t in cov.items() if match(c.split("|")[pos]))
+                return (sum(t * cls["cells"].get(c, 0) for c, t in cov.items() if match(c.split("|")[pos])) / tt) if tt else None
+            for x, b in zip(bl, BAND_ORDER):
+                e = band_exp(1, lambda v, b=b: v == b)
+                if e is not None:
+                    x["g"] = round(100 * e, 1)
+            for x, b in zip(al, AGE_ORDER):
+                e = band_exp(0, (lambda v: v in ("16-25 years", "26-40 years", "41+ years")) if b == "16+ years" else (lambda v, b=b: v == b))
+                if e is not None:
+                    x["g"] = round(100 * e, 1)
+            partl.sort(key=lambda x: -x["m"])
         motd = {
             "tests": tests, "vehicles": vehicles, "fail": round(100 * fail, 1), "medianMiles": med,
             "expected": round(100 * expected, 1), "groupFail": round(100 * cls["fail"], 1),
             "delta": round(100 * (fail - expected), 1), "cats": catl, "parts": partl[:12],
-            "miles": bl, "ages": al, "years": yl, "like": likeout,
+            "miles": bl, "ages": al, "years": yl, "like": likeout, "allParts": allparts,
+            "expectedMiles": round(100 * expected_miles, 1),
         }
 
     # ---- recalls: US via model family, world via bike_recalls

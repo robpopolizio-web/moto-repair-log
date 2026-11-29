@@ -24,7 +24,7 @@ const jsonld = [
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" }, { "@type": "ListItem", position: 2, name: "About", item: SITE + "/about/" }, { "@type": "ListItem", position: 3, name: "Methodology", item: SITE + path }] },
   { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: plain(f.a) } })) },
 ];
-const toc = [["definition", "What counts"], ["sources", "Sources"], ["inspections", "Inspections"], ["same-mileage", "Same-mileage comparison"], ["score", "Reliability score"], ["sample-size", "Sample sizes"], ["recalls", "Recalls"], ["complaints", "Complaints"], ["owners", "Owner log"], ["models", "Matching models"], ["types", "Bike types"], ["faq", "Questions"]];
+const toc = [["definition", "What counts"], ["sources", "Sources"], ["inspections", "Inspections"], ["same-mileage", "Like-for-like comparison"], ["score", "Reliability score"], ["sample-size", "Sample sizes"], ["recalls", "Recalls"], ["complaints", "Complaints"], ["owners", "Owner log"], ["models", "Matching models"], ["types", "Bike types"], ["faq", "Questions"]];
 ---
 <Base title="How We Measure Motorcycle Reliability" description="The definition of reliability, every data source and what it measures, sample-size rules, and how each figure is calculated. See every sum." path={path} jsonld={jsonld} skipTo="#article">
 <main id="article">
@@ -32,7 +32,7 @@ const toc = [["definition", "What counts"], ["sources", "Sources"], ["inspection
   <div class="doc">
     <nav class="toc-rail" aria-label="On this page"><p class="toc-title">On this page</p><ol>{toc.map(([id, l], i) => <li><a href={`#${id}`}><b>{i + 1}</b>{l}</a></li>)}</ol></nav>
     <article class="body">
-      <div class="tldr"><h2>TL;DR</h2><p>I combine four kinds of record, each labelled: official recalls, inspections, owner complaints and an owner repair log. Every model is compared with bikes of the same engine size at the same mileage, and gets a reliability score from 1 to 100, where 50 is average. Rates are hidden below 100 inspections, and every figure shows its source and sample.</p></div>
+      <div class="tldr"><h2>TL;DR</h2><p>I combine four kinds of record, each labelled: official recalls, inspections, owner complaints and an owner repair log. Every model is compared with bikes of the same engine size, age and mileage, and gets a reliability score from 1 to 100, where 50 is average. Rates are hidden below 100 inspections, and every figure shows its source and sample.</p></div>
 
       <section id="definition" class="part-sec">
         <h2><span class="sec-no">1</span>What counts as a reliability problem?</h2>
@@ -64,11 +64,11 @@ const toc = [["definition", "What counts"], ["sources", "Sources"], ["inspection
       </section>
 
       <section id="same-mileage" class="part-sec">
-        <h2><span class="sec-no">4</span>How bikes are compared: same size, same mileage</h2>
-        <p class="capsule"><strong>Each model is compared with every motorcycle of the same engine size, tested at the same mileage.</strong> That stops a low-mileage bike looking better than it is, and a high-mileage tourer looking worse.</p>
-        <p>There are five size groups: up to 125 cc, 126 to 500 cc, 501 to 900 cc, over 900 cc, and electric. Each has its own fail rate in each mileage band: under 5,000 miles, 5,000 to 10,000, 10,000 to 20,000, 20,000 to 40,000 and over 40,000.</p>
-        <p><strong>The expected rate is a weighted sum.</strong> For each mileage band, I take the number of the model's tests in that band and multiply it by the size group's fail rate in that band. I add those up and divide by the model's total tests. For example, mid-size bikes fail {r1(mid.miles[0].fail)} in every 100 tests under 5,000 miles and {r1(mid.miles[3].fail)} at 20,000 to 40,000. A model tested mostly at low mileage gets a low expected rate, and one tested mostly at high mileage a high one.</p>
-        <p><strong>The gap is the model's fail rate minus its expected rate</strong>, in failed tests per 100. Minus means it fails less than bikes its size at the same mileage. Brand and bike-type figures add up their models' tests the same way.</p>
+        <h2><span class="sec-no">4</span>How bikes are compared: same size, age and mileage</h2>
+        <p class="capsule"><strong>Each model is compared with motorcycles of the same engine size and age, tested at the same mileage, in the same years.</strong> That stops a low-mileage or young bike looking better than it is, and a high-mileage tourer looking worse.</p>
+        <p>There are five size groups: up to 125 cc, 126 to 500 cc, 501 to 900 cc, over 900 cc, and electric. Within each, tests are split by the bike's age (0 to 3 years, 4 to 6, 7 to 10, 11 to 15, 16 to 25, 26 to 40, over 40), its mileage (under 5,000 miles, 5,000 to 10,000, 10,000 to 20,000, 20,000 to 40,000 and over 40,000) and the test period (2005 to 2011, 2012 to 2017, and 2018 on, since the test rules changed in 2012 and 2018). Bikes tested since 2018 fail far less often than bikes tested earlier, so a model sold only recently would look better than it is without that split.</p>
+        <p><strong>The expected rate is a weighted sum.</strong> For each group a model's tests fall in, I take the number of its tests there and multiply it by the fail rate of all bikes in that group. I add those up and divide by the model's total tests. The same is done for every part and every area of the bike, so "fails more often on brakes than similar bikes" always means bikes of the same size, age and mileage, tested in the same years. For example, mid-size bikes fail {r1(mid.miles[0].fail)} in every 100 tests under 5,000 miles and {r1(mid.miles[3].fail)} at 20,000 to 40,000.</p>
+        <p><strong>The gap is the model's fail rate minus its expected rate</strong>, in failed tests per 100. Minus means it fails less than bikes of its size, age and mileage. A part is only called a weak spot or a strong point when the gap is too big to be chance: at least a quarter more or less than expected, at least 3 in every 1,000 inspections, and more than three times the random variation for that sample. Brand and bike-type figures add up their models' tests the same way.</p>
       </section>
 
       <section id="score" class="part-sec">

@@ -63,9 +63,9 @@ function milesChart(box,m,g2){
   line(g2,m,GREY,"val-g");line(m,g2,BLUE,"val-m");
 }
 if($("fig-parts")){
-  partsChart($("fig-parts"),[["Lights and electrics",8.8,7.9],["Reflectors",3.8,1.9],["Wheels and bearings",2.6,3.9],["Brakes",2.1,5.3],["Suspension and steering",1.2,2.5]],10);
+  partsChart($("fig-parts"),[["Lights and electrics",8.8,5.9],["Reflectors",3.8,1.9],["Wheels and bearings",2.6,2.1],["Brakes",2.1,2.3],["Suspension and steering",1.2,1.1],["Engine and exhaust",1.1,0.4]],10);
 }
-if($("fig-miles")){milesChart($("fig-miles"),[7.6,11.3,15.8,21.3,24.0],[9.5,11.7,15.6,20.5,22.7])}
+if($("fig-miles")){milesChart($("fig-miles"),[7.6,11.3,15.8,21.3,24.0],[7.2,9.4,12.0,16.1,19.7])}
 
 /* model index tables (brand and type pages): rows are in the HTML; this adds filter, chips, sort and "show all" */
 document.querySelectorAll("[data-index]").forEach(function(wrap){

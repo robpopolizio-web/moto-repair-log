@@ -62,7 +62,7 @@ let adCount = 0;
         {m.cc && <div><dt>Engine</dt><dd>{n(m.cc)} cc</dd></div>}
         {(m.firstYear || m.lastYear) && <div><dt>Years on record</dt><dd>{m.firstYear === m.lastYear ? m.firstYear : `${m.firstYear ?? ""} to ${m.lastYear ?? ""}`}</dd></div>}
         <div><dt>Inspections</dt><dd class="num">{n(m.allTests)}</dd></div>
-        <div><dt>Failed, at the same mileage</dt><dd>{verdictWord}</dd></div>
+        <div><dt>Failed, vs similar bikes</dt><dd>{verdictWord}</dd></div>
         <div><dt>Recalls</dt><dd>{m.recalls.length ? `${m.recalls.length} defect${m.recalls.length > 1 ? "s" : ""}, ${m.recalls.reduce((a: number, r: any) => a + r.notices.length, 0)} notices` : "None on record"}</dd></div>
         {m.complaints && <div><dt>Owner complaints</dt><dd class="num">{n(m.complaints.n)}</dd></div>}
         {m.owners && <div><dt>Owner repair log</dt><dd>{m.owners.bikes} bike{m.owners.bikes > 1 ? "s" : ""}, {m.owners.repairs} repair{m.owners.repairs > 1 ? "s" : ""}</dd></div>}

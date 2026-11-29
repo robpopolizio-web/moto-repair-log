@@ -317,7 +317,7 @@ def main():
     rfr = item_map()
     S = lambda: {"tests": 0, "fails": 0, "vehicles": set(), "miles": Counter(), "cat": Counter(), "part": Counter(), "adv": Counter(),
                  "age": defaultdict(lambda: [0, 0]), "mile": defaultdict(lambda: [0, 0]), "cell": defaultdict(lambda: [0, 0]), "core": defaultdict(lambda: [0, 0]), "year": defaultdict(lambda: [0, 0, Counter()]),
-                 "names": Counter(), "cc": Counter(), "makes": Counter()}
+                 "names": Counter(), "cc": Counter(), "makes": Counter(), "cellpart": Counter(), "cellcat": Counter()}
     print(f"model families: {build_families(sorted(glob.glob(os.path.join(SRC, 'test_result_*.csv.gz'))))} raw make/model/size names", flush=True)
     models = defaultdict(S)
     classes = defaultdict(S)
@@ -401,6 +401,13 @@ def main():
                     y = st["year"][fu]; y[0] += 1; y[1] += failed
                     if miles:
                         y[2][miles // 100] += 1
+            if cb:   # per part and per area, by cell, for like-for-like part comparisons (classes only)
+                ck = cell_key(age, miles, int(year))
+                cs = classes[cb]
+                for pt in {pt for k, pt, _ in items if k == "F"}:
+                    cs["cellpart"][(ck, pt)] += 1
+                for c in {c for k, _, c in items if k == "F"}:
+                    cs["cellcat"][(ck, c)] += 1
             st = models[(mk, mkey)]
             st["names"][p[ix["model"]].strip().upper()] += 1
             st["makes"][p[ix["make"]].strip().upper()] += 1
@@ -432,6 +439,7 @@ def main():
     create table class_parts (cc_band TEXT, kind TEXT, part TEXT, category TEXT, tests INT, rate REAL);
     create table class_bands (cc_band TEXT, band_type TEXT, band TEXT, tests INT, fail_rate REAL);
     create table meta (key TEXT PRIMARY KEY, value TEXT);
+    create table class_cell_parts (cc_band TEXT, cell TEXT, kind TEXT, part TEXT, fails INT);
     """)
     cat_of = {pt: c for pt, c in rfr.values()}
 
@@ -474,6 +482,9 @@ def main():
     for cb, st in classes.items():
         con.execute("insert into classes values (?,?,?,?,?)", (cb, st["tests"], len(st["vehicles"]), st["fails"] / st["tests"], med(st["miles"])))
         write("class", (cb,), st)
+        con.executemany("insert into class_cell_parts values (?,?,?,?,?)",
+                        [(cb, ck, "part", pt, n) for (ck, pt), n in st["cellpart"].items()] +
+                        [(cb, ck, "category", c, n) for (ck, c), n in st["cellcat"].items()])
     con.execute("insert into meta values ('years', ?)", (",".join(years_done),))
     con.execute("insert into meta values ('built_at', datetime('now'))")
     con.commit()

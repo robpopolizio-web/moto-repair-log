@@ -8,7 +8,7 @@ const small = C[0], mid = C[2], big = C[3];
 const srcTotal = Object.values(S.recallSources).reduce((a: any, b: any) => a + b, 0) as number;
 const faqs = [
   { q: "What percentage of motorcycles fail their inspection?", a: `Across ${n(S.allTests)} roadworthiness tests from 2005 to 2025, about ${r1((S.classes.reduce((a: number, c: any) => a + c.fail * c.tests, 0) / S.allTests))} in every 100 motorcycle tests ended in a fail. It depends a lot on size: bikes up to 125 cc fail ${r1(small.fail)} in every 100, bikes over 900 cc fail ${r1(big.fail)}. Most fails are cheap items like lights, tyres and brakes. A test can fail on more than one part, so part figures add up to more than the total.` },
-  { q: "Which motorcycle brand is the most reliable?", a: `On the inspection records, compared with bikes of the same size at the same mileage, ${S.brandsBest[0].make} and ${S.brandsBest[1].make} come out best among brands with plenty of tests. ${S.brandsBest[2].make} is the best of the big modern brands, at ${r1(S.brandsBest[2].expected - S.brandsBest[2].fail)} points better than expected. Brand averages hide big differences between models, so check the model page before you buy.` },
+  { q: "Which motorcycle brand is the most reliable?", a: `On the inspection records, compared with bikes of the same size, age and mileage, ${S.brandsBest[0].make} and ${S.brandsBest[1].make} come out best among brands with plenty of tests. ${S.brandsBest[2].make} is the best of the big modern brands, at ${r1(S.brandsBest[2].expected - S.brandsBest[2].fail)} points better than expected. Brand averages hide big differences between models, so check the model page before you buy.` },
   { q: "Are small motorcycles less reliable than big ones?", a: `Small bikes fail more often: ${r1(small.fail)} in every 100 tests for bikes up to 125 cc against ${r1(big.fail)} for bikes over 900 cc. Part of that is how they're used and kept: learner bikes and commuters cover hard miles and often get less care. That's why every model on this site is compared with bikes of its own size. Judged that way, plenty of small bikes do well.` },
   { q: "Where do these motorcycle reliability statistics come from?", a: `The inspection figures come from government roadworthiness tests published as open data. Recalls and owner complaints come from national safety regulators worldwide. Every figure on this page is dated ${"November 2026"}. The [methodology page](/about/methodology/) explains each source and sum.` },
 ];
@@ -37,7 +37,7 @@ const faqs = [
         <tbody>{S.classes.map((c: any) => <tr><th scope="row">{c.label}</th><td class="r">{n(c.tests)}</td><td class="r">{n(c.vehicles)}</td><td class="r">{r1(c.fail)}</td><td class="r">{n(c.medianMiles)}</td></tr>)}</tbody>
       </table>
     </div>
-    <p>Small bikes do fewer miles but fail more. That points to how they're used and kept, not just how they're built. It's the reason every model on this site is compared with <a href="/about/methodology/#same-mileage">bikes of its size at the same mileage</a>.</p>
+    <p>Small bikes do fewer miles but fail more. That points to how they're used and kept, not just how they're built. It's the reason every model on this site is compared with <a href="/about/methodology/#same-mileage">bikes of its size, age and mileage</a>.</p>
   </section>
 
   <section id="parts" class="part-sec">
@@ -54,7 +54,7 @@ const faqs = [
 
   <section id="brands" class="part-sec">
     <h2><span class="sec-no">4</span>Motorcycle reliability by brand</h2>
-    <p class="capsule"><strong>{S.brandsBest[0].make} and {S.brandsBest[1].make} have the best records, and {S.brandsWorst[0].make} the worst</strong>, among brands with at least 50,000 inspections, comparing each with bikes of the same size at the same mileage.</p>
+    <p class="capsule"><strong>{S.brandsBest[0].make} and {S.brandsBest[1].make} have the best records, and {S.brandsWorst[0].make} the worst</strong>, among brands with at least 50,000 inspections, comparing each with bikes of the same size, age and mileage.</p>
     <div class="table-wrap">
       <table class="year-table">
         <thead><tr><th scope="col">Brand</th><th scope="col" class="r">Inspections</th><th scope="col" class="r">Failed per 100</th><th scope="col" class="r">Expected</th></tr></thead>
@@ -64,7 +64,7 @@ const faqs = [
         </tbody>
       </table>
     </div>
-    <p>"Expected" is what bikes of the same engine sizes fail at the same mileage. Classic brands like BSA and Lambretta look good partly because their bikes are cherished and lightly used.</p>
+    <p>"Expected" is what bikes of the same engine size, age and mileage fail, tested in the same years. Classic brands are compared with bikes of their own age, but survivors from that era are mostly enthusiasts' bikes.</p>
   </section>
 
   <section id="models" class="part-sec">
