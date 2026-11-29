@@ -5,7 +5,6 @@ import tail from "../home/tail.html?raw";
 import brands from "../data/brands.json";
 import types from "../data/types.json";
 import site from "../data/site.json";
-import models from "../data/models.json";
 import { md, esc, plain } from "../lib/md";
 import { n, dateText, SITE, FIXED_DESC, UPDATED } from "../lib/fmt";
 import { rankHtml } from "../lib/score";
@@ -39,35 +38,7 @@ const lookup = (id: string) => `<form class="lookup lookup-inline" role="search"
   + `<input id="q-${id}" type="search" autocomplete="off" spellcheck="false" placeholder="Brand and model, e.g. BMW R 1200 GS" aria-expanded="false" aria-autocomplete="list"></div>`
   + `<div class="results" hidden><ol role="listbox" aria-label="Matching bikes"></ol><p class="results-note"></p></div></form>`;
 
-// sample from a real model page, filled from its data so it never goes stale
-const gs: any = (models as any[]).find((m) => m.url === "/bmw/r-1200-gs/");
-const r1 = (x: number) => (Math.round(x * 10) / 10).toString();
-const gsSample = (() => {
-  if (!gs || !gs.score || !gs.mot) return "";
-  const sc = gs.score, mo = gs.mot;
-  const cats = mo.cats.slice(0, 3);
-  const top = Math.max(...cats.flatMap((c: any) => [c.m, c.g])) * 1.1;
-  const hi = mo.miles.find((b: any) => b.band.startsWith("20,000"));
-  const rec = gs.recalls.filter((r: any) => r.years).slice(0, 2);
-  const chk = (gs.copy.sections.find((x: any) => x.id === "checklist") || {}).items || [];
-  return `<aside class="sample sample-gs" aria-label="Sample from the BMW R 1200 GS page">`
-    + `<p class="sample-tag">Sample: BMW R 1200 GS page</p>`
-    + `<div class="score"><p class="score-k">Reliability score</p><div class="score-row"><p class="score-v">${sc.v}<small>/100</small></p><p class="score-band">${esc(sc.band)}</p></div>`
-    + `<div class="score-meter" aria-hidden="true"><i style="--v:${sc.v}%"></i><s></s></div>`
-    + `<p class="score-conf">${sc.conf === "high" ? "High confidence" : sc.conf === "medium" ? "Medium confidence" : "Low confidence"} · ${n(sc.tests)} inspections</p></div>`
-    + `<ul class="sample-list">`
-    + `<li><b>Most common problem</b> ${esc(cats[0].label)}: ${r1(cats[0].m)} in every 100 inspections fail on it, against ${r1(cats[0].g)} for similar bikes.</li>`
-    + (hi ? `<li><b>High mileage</b> At 20,000 to 40,000 miles, ${r1(hi.m)} in 100 fail, against ${r1(hi.g)} for similar bikes.</li>` : "")
-    + `<li><b>Recalls</b> ${gs.recalls.length} on record, including ${rec.map((r: any) => `${esc(r.part)} (${r.years[0] === r.years[1] ? r.years[0] : `${r.years[0]} to ${r.years[1]}`} bikes)`).join(" and ")}.</li>`
-    + (chk[1] ? `<li><b>Before you buy</b> ${esc(chk[1].t)}</li>` : "")
-    + `</ul>`
-    + `<div class="sample-bars" aria-hidden="true"><p class="sample-key"><span class="sw model"></span>R 1200 GS <span class="sw group"></span>Similar bikes</p>`
-    + cats.map((c: any) => `<div class="sb"><span>${esc(c.label.split(/[ ,]/)[0])}</span><i style="--v:${Math.round(100 * c.m / top)}%"></i><i class="g" style="--v:${Math.round(100 * c.g / top)}%"></i></div>`).join("")
-    + `</div><p class="sample-src">From ${n(mo.tests)} roadworthiness inspections of the R 1200 GS.</p>`
-    + `<a class="plate-link" href="/bmw/r-1200-gs/">See the full R 1200 GS page <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></aside>`;
-})();
-
-const html = body.replace("<!--LOOKUP:why-->", lookup("why")).replace("<!--LOOKUP:close-->", lookup("close")).replace("<!--GSSAMPLE-->", gsSample).replace("<!--BRANDRANK-->", brandRank).replace("<!--FAQ-->", faqHtml).replace("<!--MAKES-->", makesHtml).replace("<!--TYPES-->", typesHtml).replace("<!--RECALLS-->", recallsHtml);
+const html = body.replace("<!--LOOKUP:why-->", lookup("why")).replace("<!--LOOKUP:close-->", lookup("close")).replace("<!--BRANDRANK-->", brandRank).replace("<!--FAQ-->", faqHtml).replace("<!--MAKES-->", makesHtml).replace("<!--TYPES-->", typesHtml).replace("<!--RECALLS-->", recallsHtml);
 const jsonld = [
   { "@context": "https://schema.org", "@type": "WebSite", name: "motorcycleproblems.com", url: SITE + "/", description: FIXED_DESC, dateModified: UPDATED },
   { "@context": "https://schema.org", "@type": "Organization", name: "motorcycleproblems.com", url: SITE + "/", logo: SITE + "/favicon.svg", description: "An independent motorcycle reliability database. Not linked to any maker, dealer or insurer." },
