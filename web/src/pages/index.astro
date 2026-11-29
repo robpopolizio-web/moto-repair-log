@@ -62,7 +62,7 @@ const gsSample = (() => {
     + (chk[1] ? `<li><b>Before you buy</b> ${esc(chk[1].t)}</li>` : "")
     + `</ul>`
     + `<div class="sample-bars" aria-hidden="true"><p class="sample-key"><span class="sw model"></span>R 1200 GS <span class="sw group"></span>Similar bikes</p>`
-    + cats.map((c: any) => `<div class="sb"><span>${esc(c.label.split(" ")[0])}</span><i style="--v:${Math.round(100 * c.m / top)}%"></i><i class="g" style="--v:${Math.round(100 * c.g / top)}%"></i></div>`).join("")
+    + cats.map((c: any) => `<div class="sb"><span>${esc(c.label.split(/[ ,]/)[0])}</span><i style="--v:${Math.round(100 * c.m / top)}%"></i><i class="g" style="--v:${Math.round(100 * c.g / top)}%"></i></div>`).join("")
     + `</div><p class="sample-src">From ${n(mo.tests)} roadworthiness inspections of the R 1200 GS.</p>`
     + `<a class="plate-link" href="/bmw/r-1200-gs/">See the full R 1200 GS page <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></aside>`;
 })();

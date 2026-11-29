@@ -145,6 +145,20 @@ a{text-decoration-line:underline}
 .sec-head .sec-intro{max-width:68ch}
 /* section 2 */
 .pos-text .pos-close{color:var(--ink);font-weight:700;font-size:18px}
+/* one text width for the whole column; the sample card takes the rest, no dead gap */
+.pos{grid-template-columns:minmax(0,min(36rem,46%)) minmax(0,1fr)}
+.pos-text p,.pos-text .pos-lead{max-width:none}
+.pos-text .lookup-inline{max-width:none}
+/* a wide sample card splits in two: score and chart left, findings right */
+@media (min-width:1700px){
+  .sample-gs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"tag tag" "score list" "bars list" "src list" "link list";column-gap:48px;align-content:start}
+  .sample-gs>.sample-tag{grid-area:tag}
+  .sample-gs>.score{grid-area:score}
+  .sample-gs>.sample-list{grid-area:list;align-self:start}
+  .sample-gs>.sample-bars{grid-area:bars}
+  .sample-gs>.sample-src{grid-area:src}
+  .sample-gs>.plate-link{grid-area:link;justify-self:start;align-self:end}
+}
 .lookup-inline{margin-top:26px}
 .lookup-inline label{color:var(--ink)}
 .lookup-inline label .free{color:var(--ink-2)}
