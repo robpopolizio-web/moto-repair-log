@@ -6,6 +6,7 @@ import blog from "../../data/blog.json";
 import site from "../../data/site.json";
 import models from "../../data/models.json";
 import { plain } from "../../lib/md";
+import { SOURCES } from "../../lib/sources";
 import { n, r1, SITE, PUBLISHED, UPDATED, UPDATED_TEXT, FIXED_DESC } from "../../lib/fmt";
 import { articleNode, ref, stamp, DATASET, ORG } from "../../lib/schema";
 const S = (blog as any).stats;
@@ -30,7 +31,7 @@ const schema = {
       measurementTechnique: "Inspection failures compared with motorcycles of the same engine size, age and mileage, tested in the same years" },
   ],
 };
-const toc = [["definition", "What counts"], ["sources", "Sources"], ["inspections", "Inspections"], ["same-mileage", "Like-for-like comparison"], ["score", "Reliability score"], ["sample-size", "Sample sizes"], ["recalls", "Recalls"], ["complaints", "Complaints"], ["owners", "Owner log"], ["models", "Matching models"], ["types", "Bike types"], ["yearly", "Rankings and years"], ["comparisons", "Brand comparisons"], ["lifespan", "Lifespans"], ["costs", "Repair costs"], ["faq", "Questions"]];
+const toc = [["definition", "What counts"], ["sources", "Sources"], ["inspections", "Inspections"], ["same-mileage", "Like-for-like comparison"], ["score", "Reliability score"], ["sample-size", "Sample sizes"], ["recalls", "Recalls"], ["complaints", "Complaints"], ["owners", "Owner log"], ["models", "Matching models"], ["types", "Bike types"], ["yearly", "Rankings and years"], ["comparisons", "Brand comparisons"], ["lifespan", "Lifespans"], ["costs", "Repair costs"], ["source-list", "Sources"], ["faq", "Questions"]];
 const untyped = (models as any[]).filter((m) => !m.types.length).length;
 ---
 <Base title="How We Measure Motorcycle Reliability" description="The definition of reliability, every data source and what it measures, sample-size rules, and how each figure is calculated. See every sum." path={path} schema={schema} skipTo="#article">
@@ -60,7 +61,7 @@ const untyped = (models as any[]).filter((m) => !m.types.length).length;
             </tbody>
           </table>
         </div>
-        <p>The four are never added into one score. Each page shows them side by side, with its label.</p>
+        <p>The four are never added into one score. Each page shows them side by side, with its label. For links, see the <a href="#source-list">full list of sources</a>.</p>
       </section>
 
       <section id="inspections" class="part-sec">
@@ -182,7 +183,20 @@ const untyped = (models as any[]).filter((m) => !m.types.length).length;
         <p><strong>Published prices:</strong> these come from workshops' own price lists, and each links to its source. Estimates from articles are labelled as estimates. Prices from different countries are never averaged together.</p>
       </section>
 
-      <Faq faqs={faqs} no={16} />
+      <section id="source-list" class="part-sec">
+        <h2><span class="sec-no">16</span>Sources</h2>
+        <p>These are the sources used for the site's data, advice, prices and background checks, grouped by what they were used for. Each recall also links to its official notice, when one is available online.</p>
+        {SOURCES.map((g) => (
+          <Fragment>
+            <h3 class="sub-h">{g.title}</h3>
+            <p>{g.note}</p>
+            <ul class="rules">{g.items.map(([name, url]) => <li><a href={url} {...(url.startsWith("http") ? { rel: "noopener" } : {})}>{name}</a></li>)}</ul>
+          </Fragment>
+        ))}
+        <p>The inspection and vehicle register data contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="noopener">Open Government Licence v3.0</a>. Transport Canada's recall database is also published under an open government licence. These organisations don't endorse this site.</p>
+      </section>
+
+      <Faq faqs={faqs} no={17} />
     </article>
   </div>
 </main>

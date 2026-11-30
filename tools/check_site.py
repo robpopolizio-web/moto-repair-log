@@ -117,6 +117,19 @@ for t, ps in titles.items():
 for d, ps in descs.items():
     if len(ps) > 1: issues["duplicate description"].append((d[:60], ps[:3]))
 
+# every outside site a page links to is in the Methodology page's source list (recall notices and Reddit comments
+# count by their organisation; the privacy page only links to service providers' policies)
+def org(u):
+    h = re.sub(r"^https?://(www\.)?", "", u).split("/")[0]
+    return next((o for o in ("nhtsa", "mlit.go.jp", "tc.gc.ca", "ec.europa.eu", "reddit.com") if o in h), h)
+_src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "web", "src", "lib", "sources.ts")).read()
+listed = {org(u) for u in re.findall(r'"(https?://[^"]+)"', _src)} | {"tc.gc.ca", "nationalarchives.gov.uk"}
+for dp, _, fs in os.walk(ROOT):
+    path = dp[len(ROOT.rstrip("/")):] + "/"
+    if "index.html" in fs and path not in ("/privacy/", "/log/"):
+        for u in re.findall(r'<a [^>]*?href="(https?://[^"]+)"', open(os.path.join(dp, "index.html"), encoding="utf-8").read()):
+            if "motorcycleproblems.org" not in u and org(u) not in listed: issues["source missing from the Methodology list"].append((path, u))
+
 # FAQ questions reused across pages
 qmap = defaultdict(list)
 for path, p in pages.items():
