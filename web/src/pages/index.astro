@@ -46,5 +46,5 @@ const schema = { faqs, about: DATASET, mainEntity: ORG };
 <Base title="Motorcycle Reliability Database: What Breaks and When" description={`What often breaks on ${n((site as any).pageCount)} motorcycles, and at what mileage, from 21M+ official records. Look up your bike before you buy or fix it.`} path="/" schema={schema} ogType="website" bodyClass="" skipTo="#find">
 <main set:html={html} />
 <p slot="footer-top" class="fixed-desc">{FIXED_DESC}</p>
-<Fragment slot="scripts"><Fragment set:html={tail} /><script src="/js/bikes.js" is:inline></script><script src="/js/home.js?v=2" is:inline defer></script><script src="/js/score.js" is:inline defer></script></Fragment>
+<Fragment slot="scripts"><Fragment set:html={tail} /><script src="/js/bikes.js" is:inline defer></script><script src="/js/home.js?v=2" is:inline defer></script><script src="/js/score.js" is:inline defer></script></Fragment>
 </Base>

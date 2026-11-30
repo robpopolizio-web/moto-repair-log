@@ -13,6 +13,7 @@ import { md, plain } from "../../lib/md";
 import { n, r1, nb, dateText, SITE, UPDATED, UPDATED_TEXT } from "../../lib/fmt";
 import { articleNode, brandNode, ref, DATASET } from "../../lib/schema";
 import { override } from "../../lib/overrides";
+import { alsoCompare } from "../../lib/related";
 
 export function getStaticPaths() {
   return (models as any[]).map((m) => ({ params: { brand: m.brandSlug, model: m.slug }, props: { m } }));
@@ -24,6 +25,7 @@ const tname = Object.fromEntries((types as any[]).map((t) => [t.slug, t.name]));
 const ov = override(m.url);
 const faqs = ov?.faqs ?? c.faqs;
 const path = m.url;
+const also = alsoCompare(m.url);
 const sizeLong = m.sizeLabel ? m.sizeLabel.charAt(0).toUpperCase() + m.sizeLabel.slice(1) : "Bikes of its size";
 const verdictWord = !mo || mo.tests < 1000 ? "Too few tests to compare" : Math.abs(mo.delta) < 0.5 ? "About the same as bikes its size" : mo.delta < 0 ? `${r1(-mo.delta)} fewer per 100 than bikes its size` : `${r1(mo.delta)} more per 100 than bikes its size`;
 const partsRows = mo ? mo.cats.filter((x: any) => x.m > 0 || x.g >= 0.3).slice(0, 6).map((x: any) => ({ label: x.label, m: x.m, g: x.g })) : [];
@@ -164,6 +166,12 @@ const schema = {
             <Fragment>
               <p class="next">{m.make} models closest to the {m.short}:</p>
               <ul class="sisters on-blue">{s.siblings.map((x: any) => <li><a href={x.url}>{x.name}{x.score != null && <b aria-label={`score ${x.score}`}>{x.score}</b>}</a></li>)}</ul>
+            </Fragment>
+          )}
+          {s.kind === "verdict" && also.length > 0 && (
+            <Fragment>
+              <p class="next">Other bikes to compare:</p>
+              <ul class="sisters on-blue">{also.map((x) => <li><a href={x.url}>{x.name}{x.score != null && <b aria-label={`score ${x.score}`}>{x.score}</b>}</a></li>)}</ul>
             </Fragment>
           )}
         </section>

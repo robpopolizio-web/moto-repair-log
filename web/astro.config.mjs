@@ -12,13 +12,12 @@ export default defineConfig({
   output: "static",
   adapter: cloudflare(),
   trailingSlash: "always",
-  build: { format: "directory" },
+  // CSS goes inside each page, so no stylesheet request blocks rendering
+  build: { format: "directory", inlineStylesheets: "always" },
   integrations: [
     sitemap({
-      filter: (page) => {
-        const p = new URL(page).pathname;
-        return !noindex.has(p) && !p.startsWith("/log/");
-      },
+      filter: (page) => !noindex.has(new URL(page).pathname),
+      customPages: ["https://motorcycleproblems.org/log/"], // a static file in public/, not an Astro page
     }),
   ],
   vite: { plugins: [tailwindcss()] },

@@ -10,7 +10,9 @@ interface Props { slug: string; faqs: { q: string; a: string }[]; toc: [string, 
 const { slug, faqs, toc, bikes = [] } = Astro.props;
 const post = POSTS.find((p) => p.slug === slug)!;
 const path = `/blog/${slug}/`;
-const others = POSTS.filter((p) => p.slug !== slug).slice(0, 3);
+// the next three posts in a loop, so every post is linked from three others
+const at = POSTS.findIndex((p) => p.slug === slug);
+const others = [1, 2, 3].map((i) => POSTS[(at + i) % POSTS.length]);
 const schema = {
   crumbs: [["Blog", "/blog/"], [post.h1, path]] as [string, string][], faqs, mainEntity: ref(path, "#article"),
   nodes: [
@@ -32,7 +34,7 @@ const schema = {
       <Faq faqs={faqs} no={toc.length + 1} />
       <aside class="more-posts">
         <p class="toc-title">More from the blog</p>
-        <ul>{others.map((p) => <li><a href={`/blog/${p.slug}/`}>{p.h1}</a></li>)}</ul>
+        <ul>{others.map((p) => <li><a href={`/blog/${p.slug}/`}>{p.h1}</a></li>)}<li><a href="/blog/">All findings and guides</a></li></ul>
       </aside>
     </article>
   </div>

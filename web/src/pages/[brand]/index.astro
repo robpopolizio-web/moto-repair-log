@@ -6,6 +6,7 @@ import Figure from "../../components/Figure.astro";
 import ModelIndex from "../../components/ModelIndex.astro";
 import ScorePlate from "../../components/ScorePlate.astro";
 import ScoreRank from "../../components/ScoreRank.astro";
+import { rankedCount } from "../../lib/score";
 import YearBars from "../../components/YearBars.astro";
 import brands from "../../data/brands.json";
 import types from "../../data/types.json";
@@ -113,5 +114,5 @@ let no = 0;
     </article>
   </div>
 </main>
-<Fragment slot="scripts"><script src="/js/pages.js" is:inline defer></script><script src="/js/score.js" is:inline defer></script></Fragment>
+<Fragment slot="scripts"><script src="/js/pages.js" is:inline defer></script>{rankedCount(rankRows) >= 2 && <script src="/js/score.js" is:inline defer></script>}</Fragment>
 </Base>

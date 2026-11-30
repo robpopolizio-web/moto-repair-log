@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./fonts.css";
 @import "./base.css";
 @import "./pages.css";
 @import "./site.css";

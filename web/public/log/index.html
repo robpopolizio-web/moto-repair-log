@@ -6,6 +6,7 @@
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script src="/js/analytics.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://motorcycleproblems.org/log/","url":"https://motorcycleproblems.org/log/","name":"Moto Repair Log","inLanguage":"en","isPartOf":{"@id":"https://motorcycleproblems.org/#website"},"breadcrumb":{"@id":"https://motorcycleproblems.org/log/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://motorcycleproblems.org/log/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://motorcycleproblems.org/"},{"@type":"ListItem","position":2,"name":"Repair log","item":"https://motorcycleproblems.org/log/"}]}]}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Moto Repair Log: what actually broke, and at what mileage</title>
@@ -96,10 +97,12 @@
   .modal-box p { margin: 0 0 18px; color: var(--muted); }
   .hidden { display: none !important; }
   @media (max-width: 560px) { .when-odo { grid-template-columns: 1fr; } }
+  .crumbs { font-size: 14px; margin-bottom: 12px; color: var(--muted); }
 </style>
 </head>
 <body>
 <div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Repair log</nav>
   <header>
     <h1 id="appName">Moto Repair Log</h1>
     <p class="lede">Log which parts failed on your bike and at what mileage. Your answers help build a reliability index for every model. No account, takes a minute.</p>
