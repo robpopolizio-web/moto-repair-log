@@ -80,10 +80,6 @@ caption{caption-side:bottom;text-align:left;font-size:13px;color:var(--ink-2);pa
 .body .quote{margin:26px 0 30px;padding:18px 0 0}
 .body .quote blockquote{font-size:20px;max-width:60ch}
 
-/* ---------- ad slots ---------- */
-.ad{margin:56px 0 0;height:250px;display:grid;place-items:center;border:1px dashed var(--rule);background:var(--paper-2)}
-.ad span{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
-
 /* ---------- procedure (checklist) ---------- */
 .procedure{list-style:none;counter-reset:step;margin:26px 0 8px;padding:0;border-top:2px solid var(--ink)}
 .procedure li{counter-increment:step;border-bottom:1px solid var(--rule)}

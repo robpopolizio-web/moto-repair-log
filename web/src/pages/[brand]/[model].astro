@@ -42,7 +42,6 @@ const schema = {
     brandNode(m.brandSlug, m.make),
   ],
 };
-let adCount = 0;
 ---
 <Base title={c.title} description={c.description} path={path} noindex={m.noindex} schema={schema} skipTo="#article">
 <main id="article">
@@ -168,7 +167,6 @@ let adCount = 0;
             </Fragment>
           )}
         </section>
-        {(s.id === "common-problems" || s.id === "years") && !m.noindex && <aside class="ad" aria-label="Advertisement"><span>Advertisement</span></aside>}
         </Fragment>
       ))}
       <Faq faqs={faqs} no={c.sections.length + 1} />

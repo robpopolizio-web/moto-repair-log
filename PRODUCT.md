@@ -25,7 +25,6 @@ Visitors arrive mostly from search ("[model] problems", "[model] reliability", "
 - Every figure must be labelled by what it measures (inspection failure, owner complaint, recall, owner repair) and its source and country. NHTSA complaints are US-only, owner-submitted, safety-related; never merged with owner-log counts.
 - Primary action: model search ("check a bike before you buy"). Until model pages exist the search is a mock-up.
 - Static HTML/CSS/JS on Cloudflare Pages; no framework.
-- Revenue model: display ads on long-read model pages (landing page itself should stay clean).
 
 ## Brand Commitments
 - Name/domain: motorcycleproblems.org.
