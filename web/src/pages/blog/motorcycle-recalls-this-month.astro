@@ -16,9 +16,10 @@ const faqs = [
   { q: "How do I know if my motorcycle is affected by a recall?", a: "Check the VIN with your country's official recall checker. A dealer of the brand can check recalls filed in any country. The model pages linked above list every recall on record for each bike." },
   { q: "Why is a recall filed in one country but not another?", a: "Makers file recalls market by market. A part may come from a different supplier in different regions, or the defect may only affect bikes built for one market. So a recall filed in one country doesn't always mean bikes elsewhere are affected, and the reverse is true too. A dealer can tell you from the VIN." },
 ];
+const bikes = [...new Map(all.filter((r: any) => r.page).map((r: any) => [r.page, { url: r.page, name: r.pageName }])).values()] as { url: string; name: string }[];
 const Table = (rows: any[]) => rows;
 ---
-<BlogPost slug="motorcycle-recalls-this-month" faqs={faqs} toc={[["this-month", cur], ["last-month", prev], ["what-to-do", "What to do"]]}>
+<BlogPost slug="motorcycle-recalls-this-month" faqs={faqs} bikes={bikes} toc={[["this-month", cur], ["last-month", prev], ["what-to-do", "What to do"]]}>
   <div class="tldr"><h2>TL;DR</h2><p>{R.rows.length} motorcycle recall{R.rows.length === 1 ? " was" : "s were"} filed in {cur} and {R.prevRows.length} in {prev}, covering at least {n(units)} bikes. The parts: {parts.join(", ")}. Every recall repair is free at the brand's dealers, so check your VIN.</p></div>
 
   <section id="this-month" class="part-sec">

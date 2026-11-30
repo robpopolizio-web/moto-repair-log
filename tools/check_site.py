@@ -93,7 +93,7 @@ for path, p in pages.items():
     for k in ("og:title", "og:description", "og:image", "og:type"):
         if not p.meta.get(k): issues["missing " + k].append(path)
     if any("_error" in j for j in p.ld): issues["bad JSON-LD"].append(path)
-    faq = [j for j in p.ld if j.get("@type") == "FAQPage"]
+    faq = [j for d in p.ld for j in d.get("@graph", [d]) if j.get("@type") == "FAQPage"]
     if path != "/404/":
         if not faq: issues["no FAQPage schema"].append(path)
         else:

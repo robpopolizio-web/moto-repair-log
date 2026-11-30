@@ -11,6 +11,7 @@ import MilesChart from "../../components/MilesChart.astro";
 import types from "../../data/types.json";
 import { md, plain } from "../../lib/md";
 import { n, r1, dateText, SITE, UPDATED, UPDATED_TEXT } from "../../lib/fmt";
+import { listNode, ref } from "../../lib/schema";
 
 export function getStaticPaths() {
   return (types as any[]).map((t) => ({ params: { type: t.slug }, props: { t } }));
@@ -21,19 +22,17 @@ const nl = t.name.startsWith("Caf") ? t.name : t.name.toLowerCase();
 const rankRows = t.models.map((x: any) => ({ name: x.name, url: x.url, score: x.score, conf: x.conf, own: x.own, classic: x.classic, tests: x.tests }));
 const unranked = t.models.filter((x: any) => !x.own).length;
 const path = t.url;
-const jsonld = [
-  { "@context": "https://schema.org", "@type": "CollectionPage", name: c.h1, description: c.description, url: SITE + path, dateModified: UPDATED,
-    mainEntity: { "@type": "ItemList", numberOfItems: t.models.length, itemListOrder: "https://schema.org/ItemListOrderAscending",
-      itemListElement: t.models.slice(0, 100).map((x: any, i: number) => ({ "@type": "ListItem", position: i + 1, url: SITE + x.url, name: x.name })) } },
-  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" }, { "@type": "ListItem", position: 2, name: "Bike types", item: SITE + "/types/" },
-    { "@type": "ListItem", position: 3, name: t.name, item: SITE + path }] },
-  { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: c.faqs.map((f: any) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: plain(f.a) } })) },
-];
+const schema = {
+  type: "CollectionPage", crumbs: [["Bike types", "/types/"], [t.name, path]] as [string, string][], faqs: c.faqs, about: ref(path, "#type"), mainEntity: ref(path, "#list"),
+  nodes: [
+    { "@type": "DefinedTerm", ...ref(path, "#type"), name: t.name, url: SITE + path, ...(t.also ? { alternateName: t.also } : {}) },
+    listNode(path, t.name, t.models),
+  ],
+};
 const toc = [["reliable", "Most reliable"], ["models", "Every model, ranked"], ...(t.cats.length ? [["parts", "What breaks"]] : []), ["recalls", "Recalls"], ["faq", "Questions"]];
 let no = 0, fig = 0;
 ---
-<Base title={c.title} description={c.description} path={path} noindex={t.noindex} jsonld={jsonld} ogType="website" skipTo="#article">
+<Base title={c.title} description={c.description} path={path} noindex={t.noindex} schema={schema} ogType="website" skipTo="#article">
 <main id="article">
   <PageHead crumbs={[{ label: "Home", href: "/" }, { label: "Bike types", href: "/types/" }, { label: t.name }]} h1={c.h1}
     byline={`Updated ${UPDATED_TEXT}${t.also ? ` · Also called: ${t.also}` : ""}`}>

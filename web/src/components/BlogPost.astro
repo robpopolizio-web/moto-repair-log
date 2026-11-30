@@ -4,23 +4,22 @@ import PageHead from "./PageHead.astro";
 import Faq from "./Faq.astro";
 import { plain } from "../lib/md";
 import { SITE, UPDATED, UPDATED_TEXT } from "../lib/fmt";
+import { articleNode, listNode, ref, DATASET } from "../lib/schema";
 import { POSTS } from "../lib/posts";
-interface Props { slug: string; faqs: { q: string; a: string }[]; toc: [string, string][] }
-const { slug, faqs, toc } = Astro.props;
+interface Props { slug: string; faqs: { q: string; a: string }[]; toc: [string, string][]; bikes?: { url: string; name: string }[] }
+const { slug, faqs, toc, bikes = [] } = Astro.props;
 const post = POSTS.find((p) => p.slug === slug)!;
 const path = `/blog/${slug}/`;
 const others = POSTS.filter((p) => p.slug !== slug).slice(0, 3);
-const jsonld = [
-  { "@context": "https://schema.org", "@type": "BlogPosting", headline: post.h1, description: post.description, datePublished: post.date, dateModified: UPDATED,
-    mainEntityOfPage: SITE + path, image: SITE + "/og.png", author: { "@type": "Person", name: "Marc", url: SITE + "/about/" },
-    publisher: { "@type": "Organization", name: "motorcycleproblems.com", url: SITE } },
-  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" }, { "@type": "ListItem", position: 2, name: "Blog", item: SITE + "/blog/" },
-    { "@type": "ListItem", position: 3, name: post.h1, item: SITE + path }] },
-  { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: plain(f.a) } })) },
-];
+const schema = {
+  crumbs: [["Blog", "/blog/"], [post.h1, path]] as [string, string][], faqs, mainEntity: ref(path, "#article"),
+  nodes: [
+    articleNode(path, "BlogPosting", post.h1, post.description, { isBasedOn: DATASET, ...(bikes.length ? { mentions: bikes.map((b) => ({ "@type": "Motorcycle", ...ref(b.url, "#bike"), name: b.name, url: SITE + b.url })) } : {}) }, post.date),
+    ...(bikes.length ? [listNode(path, post.h1, bikes)] : []),
+  ],
+};
 ---
-<Base title={post.title} description={post.description} path={path} jsonld={jsonld} skipTo="#article">
+<Base title={post.title} description={post.description} path={path} schema={schema} skipTo="#article">
 <main id="article">
   <PageHead crumbs={[{ label: "Home", href: "/" }, { label: "Blog", href: "/blog/" }, { label: post.short }]} h1={post.h1} byline={`By Marc · Updated ${UPDATED_TEXT} · ${post.kicker}`} />
   <div class="doc">

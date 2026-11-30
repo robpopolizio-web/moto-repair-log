@@ -6,6 +6,7 @@ import ScoreRank from "../../components/ScoreRank.astro";
 import types from "../../data/types.json";
 import { plain } from "../../lib/md";
 import { n, r1, SITE, UPDATED, UPDATED_TEXT } from "../../lib/fmt";
+import { listNode, ref } from "../../lib/schema";
 
 const ts = (types as any[]).map((t) => ({ ...t, d: t.fail != null ? Math.round((t.fail - t.expected) * 10) / 10 : null }));
 const rated = ts.filter((t) => t.d != null && t.score && t.tests >= 20000).sort((a, b) => b.score.v - a.score.v || a.d - b.d);
@@ -22,15 +23,13 @@ const faqs = [
   { q: "Which bike type has the most recalls?", a: (() => { const r = [...ts].sort((a, b) => b.recallCount - a.recallCount)[0]; return `${r.name} have the most recalled defects on this site: ${n(r.recallCount)} across ${n(r.count)} models. That partly reflects how many models there are, so check the recall table on each model page rather than judging a whole type. Recall repairs are free, so a recall is a reason to check the VIN, not to walk away.`; })() },
 ];
 const path = "/types/";
-const jsonld = [
-  { "@context": "https://schema.org", "@type": "CollectionPage", name: "Motorcycle reliability by bike type", url: SITE + path, dateModified: UPDATED,
-    mainEntity: { "@type": "ItemList", numberOfItems: ts.length, itemListElement: ts.map((t, i) => ({ "@type": "ListItem", position: i + 1, url: SITE + t.url, name: t.name })) } },
-  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" }, { "@type": "ListItem", position: 2, name: "Bike types", item: SITE + path }] },
-  { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: plain(f.a) } })) },
-];
+const schema = {
+  type: "CollectionPage", crumbs: [["Bike types", path]] as [string, string][], faqs, mainEntity: ref(path, "#list"),
+  nodes: [listNode(path, "Motorcycle types", ts)],
+};
 const sorted = [...ts].sort((a, b) => b.count - a.count);
 ---
-<Base title="Motorcycle Reliability by Bike Type" description={`Compare reliability across ${ts.length} kinds of motorcycle, from adventure bikes to scooters. See which types score best for reliability at the same mileage.`} path={path} jsonld={jsonld} ogType="website" skipTo="#article">
+<Base title="Motorcycle Reliability by Bike Type" description={`Compare reliability across ${ts.length} kinds of motorcycle, from adventure bikes to scooters. See which types score best for reliability at the same mileage.`} path={path} schema={schema} ogType="website" skipTo="#article">
 <main id="article">
   <PageHead crumbs={[{ label: "Home", href: "/" }, { label: "Bike types" }]} h1="Motorcycle reliability: by bike type" byline={`Updated ${UPDATED_TEXT} · ${ts.length} bike types, ${n(totalModels)} model pages`} />
   <div class="doc doc-hub">

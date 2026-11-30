@@ -11,6 +11,7 @@ import brands from "../../data/brands.json";
 import types from "../../data/types.json";
 import { md, plain } from "../../lib/md";
 import { n, r1, dateText, SITE, UPDATED, UPDATED_TEXT } from "../../lib/fmt";
+import { brandNode, listNode, ref } from "../../lib/schema";
 
 export function getStaticPaths() {
   return (brands as any[]).map((b) => ({ params: { brand: b.slug }, props: { b } }));
@@ -26,16 +27,13 @@ const secs = ["Is " + b.make + " reliable?", "Every " + b.make + " model", b.mak
 const hasOwners = b.quotes.length > 0 || b.complaintGroups.length > 0;
 const toc = [["reliable", `Is ${b.make} reliable?`], ["models", "Every model"], ["recalls", "Recalls by year"], ...(hasOwners ? [["owners", "What owners report"]] : []), ["faq", "Questions"]];
 const path = b.url;
-const jsonld = [
-  { "@context": "https://schema.org", "@type": "CollectionPage", name: c.h1, description: c.description, url: SITE + path, dateModified: UPDATED,
-    mainEntity: { "@type": "ItemList", numberOfItems: b.models.length, itemListElement: rows.slice(0, 100).map((x: any, i: number) => ({ "@type": "ListItem", position: i + 1, url: SITE + x.url, name: x.name })) } },
-  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" }, { "@type": "ListItem", position: 2, name: b.make, item: SITE + path }] },
-  { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: c.faqs.map((f: any) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: plain(f.a) } })) },
-];
+const schema = {
+  type: "CollectionPage", crumbs: [[b.make, path]] as [string, string][], faqs: c.faqs, about: ref(path, "#brand"), mainEntity: ref(path, "#list"),
+  nodes: [brandNode(b.slug, b.make), listNode(path, `${b.make} models`, rows)],
+};
 let no = 0;
 ---
-<Base title={c.title} description={c.description} path={path} noindex={b.noindex} jsonld={jsonld} ogType="website" skipTo="#article">
+<Base title={c.title} description={c.description} path={path} noindex={b.noindex} schema={schema} ogType="website" skipTo="#article">
 <main id="article">
   <PageHead crumbs={[{ label: "Home", href: "/" }, { label: b.make }]} h1={c.h1} byline={`Updated ${UPDATED_TEXT}`}>
     <aside class="plate" aria-label={`${b.make} at a glance`}>

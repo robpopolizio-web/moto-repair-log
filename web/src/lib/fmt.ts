@@ -1,9 +1,12 @@
-export const SITE = "https://motorcycleproblems.com";
-export const UPDATED = "2026-11-28";
-export const UPDATED_TEXT = "28 November 2026";
+import version from "../../../tools/data_version.json";
+export const SITE = "https://motorcycleproblems.org";
+export const PUBLISHED = "2026-11-28";
+// the day the figures last changed: written by tools/export_site_data.py
+export const UPDATED: string = version.updated;
+export const UPDATED_TEXT = new Date(UPDATED + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 export const AS_OF = "November 2026";
 export const FIXED_DESC =
-  "motorcycleproblems.com is a motorcycle reliability database of 21M+ records from official recall, complaint and inspection databases worldwide , plus an owner-submitted repair log that records what was fixed or replaced and the mileage at the time.";
+  "motorcycleproblems.org is a motorcycle reliability database of 21M+ records from official recall, complaint and inspection databases worldwide , plus an owner-submitted repair log that records what was fixed or replaced and the mileage at the time.";
 export const n = (x: number | null | undefined) => (x == null ? "" : new Intl.NumberFormat("en-GB").format(x));
 export const r1 = (x: number | null | undefined) => {
   if (x == null) return "";

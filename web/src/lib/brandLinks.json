@@ -1,0 +1,294 @@
+{
+ "honda": [
+  "https://en.wikipedia.org/wiki/Honda",
+  "https://www.wikidata.org/wiki/Q9584"
+ ],
+ "yamaha": [
+  "https://en.wikipedia.org/wiki/Yamaha_Motor_Company",
+  "https://www.wikidata.org/wiki/Q158888"
+ ],
+ "kawasaki": [
+  "https://en.wikipedia.org/wiki/Kawasaki_Motors",
+  "https://www.wikidata.org/wiki/Q249033"
+ ],
+ "harley-davidson": [
+  "https://en.wikipedia.org/wiki/Harley-Davidson",
+  "https://www.wikidata.org/wiki/Q192814"
+ ],
+ "suzuki": [
+  "https://en.wikipedia.org/wiki/Suzuki",
+  "https://www.wikidata.org/wiki/Q181642"
+ ],
+ "bmw": [
+  "https://en.wikipedia.org/wiki/BMW_Motorrad",
+  "https://www.wikidata.org/wiki/Q249173"
+ ],
+ "triumph": [
+  "https://en.wikipedia.org/wiki/Triumph_Motorcycles_Ltd",
+  "https://www.wikidata.org/wiki/Q1140383"
+ ],
+ "ducati": [
+  "https://en.wikipedia.org/wiki/Ducati",
+  "https://www.wikidata.org/wiki/Q271812"
+ ],
+ "ktm": [
+  "https://en.wikipedia.org/wiki/KTM",
+  "https://www.wikidata.org/wiki/Q215657"
+ ],
+ "aprilia": [
+  "https://en.wikipedia.org/wiki/Aprilia",
+  "https://www.wikidata.org/wiki/Q622062"
+ ],
+ "piaggio": [
+  "https://en.wikipedia.org/wiki/Piaggio",
+  "https://www.wikidata.org/wiki/Q841263"
+ ],
+ "indian": [
+  "https://en.wikipedia.org/wiki/Indian_Motorcycle",
+  "https://www.wikidata.org/wiki/Q1091034"
+ ],
+ "moto-guzzi": [
+  "https://en.wikipedia.org/wiki/Moto_Guzzi",
+  "https://www.wikidata.org/wiki/Q1149018"
+ ],
+ "sym": [
+  "https://en.wikipedia.org/wiki/Sanyang_Motor",
+  "https://www.wikidata.org/wiki/Q534944"
+ ],
+ "peugeot": [
+  "https://en.wikipedia.org/wiki/Peugeot_Motocycles",
+  "https://www.wikidata.org/wiki/Q2081467"
+ ],
+ "victory": [
+  "https://en.wikipedia.org/wiki/Victory_Motorcycles",
+  "https://www.wikidata.org/wiki/Q1879651"
+ ],
+ "buell": [
+  "https://en.wikipedia.org/wiki/Buell_Motorcycle_Company",
+  "https://www.wikidata.org/wiki/Q1001749"
+ ],
+ "bsa": [
+  "https://en.wikipedia.org/wiki/BSA_motorcycles",
+  "https://www.wikidata.org/wiki/Q45319396"
+ ],
+ "husqvarna": [
+  "https://en.wikipedia.org/wiki/Husqvarna_Motorcycles",
+  "https://www.wikidata.org/wiki/Q5493297"
+ ],
+ "gilera": [
+  "https://en.wikipedia.org/wiki/Gilera",
+  "https://www.wikidata.org/wiki/Q745394"
+ ],
+ "lambretta": [
+  "https://en.wikipedia.org/wiki/Lambretta",
+  "https://www.wikidata.org/wiki/Q1412490"
+ ],
+ "kymco": [
+  "https://en.wikipedia.org/wiki/Kymco",
+  "https://www.wikidata.org/wiki/Q696338"
+ ],
+ "vespa": [
+  "https://en.wikipedia.org/wiki/Vespa",
+  "https://www.wikidata.org/wiki/Q217673"
+ ],
+ "can-am": [
+  "https://en.wikipedia.org/wiki/Can-Am_motorcycles",
+  "https://www.wikidata.org/wiki/Q2935727"
+ ],
+ "zero": [
+  "https://en.wikipedia.org/wiki/Zero_Motorcycles",
+  "https://www.wikidata.org/wiki/Q191945"
+ ],
+ "norton": [
+  "https://en.wikipedia.org/wiki/Norton_Motorcycle_Company",
+  "https://www.wikidata.org/wiki/Q1150827"
+ ],
+ "derbi": [
+  "https://en.wikipedia.org/wiki/Derbi",
+  "https://www.wikidata.org/wiki/Q1199957"
+ ],
+ "ajs": [
+  "https://en.wikipedia.org/wiki/AJS",
+  "https://www.wikidata.org/wiki/Q278301"
+ ],
+ "big-dog": [
+  "https://en.wikipedia.org/wiki/Big_Dog_Motorcycles",
+  "https://www.wikidata.org/wiki/Q3035636"
+ ],
+ "hyosung": [
+  "https://en.wikipedia.org/wiki/KR_Motors",
+  "https://www.wikidata.org/wiki/Q483190"
+ ],
+ "mz": [
+  "https://en.wikipedia.org/wiki/MZ_Motorrad-_und_Zweiradwerk",
+  "https://www.wikidata.org/wiki/Q703243"
+ ],
+ "royal-enfield": [
+  "https://en.wikipedia.org/wiki/Royal_Enfield",
+  "https://www.wikidata.org/wiki/Q2668720"
+ ],
+ "mv-agusta": [
+  "https://en.wikipedia.org/wiki/MV_Agusta",
+  "https://www.wikidata.org/wiki/Q1139995"
+ ],
+ "ccm": [
+  "https://en.wikipedia.org/wiki/Clews_Competition_Motorcycles",
+  "https://www.wikidata.org/wiki/Q1023047"
+ ],
+ "gasgas": [
+  "https://en.wikipedia.org/wiki/GasGas",
+  "https://www.wikidata.org/wiki/Q1495046"
+ ],
+ "cagiva": [
+  "https://en.wikipedia.org/wiki/Cagiva",
+  "https://www.wikidata.org/wiki/Q1025726"
+ ],
+ "velocette": [
+  "https://en.wikipedia.org/wiki/Velocette",
+  "https://www.wikidata.org/wiki/Q1150857"
+ ],
+ "benelli": [
+  "https://en.wikipedia.org/wiki/Benelli_(motorcycles)",
+  "https://www.wikidata.org/wiki/Q817107"
+ ],
+ "cfmoto": [
+  "https://en.wikipedia.org/wiki/CFMoto",
+  "https://www.wikidata.org/wiki/Q17025504"
+ ],
+ "tgb": [
+  "https://en.wikipedia.org/wiki/Taiwan_Golden_Bee",
+  "https://www.wikidata.org/wiki/Q1522507"
+ ],
+ "american-ironhorse": [
+  "https://en.wikipedia.org/wiki/American_IronHorse",
+  "https://www.wikidata.org/wiki/Q1810185"
+ ],
+ "rieju": [
+  "https://en.wikipedia.org/wiki/Rieju",
+  "https://www.wikidata.org/wiki/Q761958"
+ ],
+ "beta": [
+  "https://en.wikipedia.org/wiki/Beta_(motorcycle_manufacturer)",
+  "https://www.wikidata.org/wiki/Q830950"
+ ],
+ "italjet": [
+  "https://en.wikipedia.org/wiki/Italjet",
+  "https://www.wikidata.org/wiki/Q1424713"
+ ],
+ "arcimoto": [
+  "https://en.wikipedia.org/wiki/Arcimoto",
+  "https://www.wikidata.org/wiki/Q4787395"
+ ],
+ "baotian": [
+  "https://en.wikipedia.org/wiki/Baotian_Motorcycle_Company",
+  "https://www.wikidata.org/wiki/Q807077"
+ ],
+ "matchless": [
+  "https://en.wikipedia.org/wiki/Matchless",
+  "https://www.wikidata.org/wiki/Q1428119"
+ ],
+ "ural": [
+  "https://en.wikipedia.org/wiki/IMZ-Ural",
+  "https://www.wikidata.org/wiki/Q1543724"
+ ],
+ "lml": [
+  "https://en.wikipedia.org/wiki/Lohia_Machinery_Limited",
+  "https://www.wikidata.org/wiki/Q3820394"
+ ],
+ "lifan": [
+  "https://en.wikipedia.org/wiki/Lifan_Group",
+  "https://www.wikidata.org/wiki/Q1465351"
+ ],
+ "scomadi": [
+  "https://en.wikipedia.org/wiki/Scomadi",
+  "https://www.wikidata.org/wiki/Q18412989"
+ ],
+ "laverda": [
+  "https://en.wikipedia.org/wiki/Laverda",
+  "https://www.wikidata.org/wiki/Q1808905"
+ ],
+ "malaguti": [
+  "https://en.wikipedia.org/wiki/Malaguti",
+  "https://www.wikidata.org/wiki/Q968973"
+ ],
+ "sachs": [
+  "https://en.wikipedia.org/wiki/Sachs_Motorcycles",
+  "https://www.wikidata.org/wiki/Q317263"
+ ],
+ "vincent": [
+  "https://en.wikipedia.org/wiki/Vincent_Motorcycles",
+  "https://www.wikidata.org/wiki/Q1483061"
+ ],
+ "ariel": [
+  "https://en.wikipedia.org/wiki/Ariel_Motorcycles",
+  "https://www.wikidata.org/wiki/Q369821"
+ ],
+ "qingqi": [
+  "https://en.wikipedia.org/wiki/Jinan_Qingqi",
+  "https://www.wikidata.org/wiki/Q1686067"
+ ],
+ "polaris": [
+  "https://en.wikipedia.org/wiki/Polaris_Inc.",
+  "https://www.wikidata.org/wiki/Q1850587"
+ ],
+ "puch": [
+  "https://en.wikipedia.org/wiki/Puch",
+  "https://www.wikidata.org/wiki/Q259686"
+ ],
+ "excelsior-henderson": [
+  "https://en.wikipedia.org/wiki/Excelsior-Henderson_Motorcycle",
+  "https://www.wikidata.org/wiki/Q2020057"
+ ],
+ "sondors": [
+  "https://en.wikipedia.org/wiki/Sondors",
+  "https://www.wikidata.org/wiki/Q131459710"
+ ],
+ "husaberg": [
+  "https://en.wikipedia.org/wiki/Husaberg",
+  "https://www.wikidata.org/wiki/Q697811"
+ ],
+ "morini": [
+  "https://en.wikipedia.org/wiki/Moto_Morini",
+  "https://www.wikidata.org/wiki/Q1949745"
+ ],
+ "montesa": [
+  "https://en.wikipedia.org/wiki/Montesa_Honda",
+  "https://www.wikidata.org/wiki/Q1946170"
+ ],
+ "sherco": [
+  "https://en.wikipedia.org/wiki/Sherco",
+  "https://www.wikidata.org/wiki/Q2342323"
+ ],
+ "vmoto": [
+  "https://en.wikipedia.org/wiki/Vmoto",
+  "https://www.wikidata.org/wiki/Q104162895"
+ ],
+ "zongshen": [
+  "https://en.wikipedia.org/wiki/Zongshen",
+  "https://www.wikidata.org/wiki/Q219927"
+ ],
+ "sunbeam": [
+  "https://en.wikipedia.org/wiki/Sunbeam_Cycles",
+  "https://www.wikidata.org/wiki/Q12070287"
+ ],
+ "niu": [
+  "https://en.wikipedia.org/wiki/Niu_Technologies",
+  "https://www.wikidata.org/wiki/Q104868523"
+ ],
+ "jawa": [
+  "https://en.wikipedia.org/wiki/Jawa_Moto",
+  "https://www.wikidata.org/wiki/Q763622"
+ ],
+ "daelim": [
+  "https://en.wikipedia.org/wiki/DNA_Motors",
+  "https://www.wikidata.org/wiki/Q55736867"
+ ],
+ "livewire": [
+  "https://en.wikipedia.org/wiki/LiveWire_(company)",
+  "https://www.wikidata.org/wiki/Q107530675"
+ ],
+ "brammo": [
+  "https://en.wikipedia.org/wiki/Brammo",
+  "https://www.wikidata.org/wiki/Q4956201"
+ ]
+}

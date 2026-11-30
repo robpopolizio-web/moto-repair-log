@@ -55,6 +55,8 @@ body.page{background:var(--paper)}
 .legend .sw.worse{background:var(--ink)}
 .legend .li{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;margin-right:14px}
 .legend .li .sw{margin-left:0!important}
+/* long labels wrap on phones instead of widening the page */
+@media (max-width:760px){.legend .li{white-space:normal;max-width:100%;margin-right:0}.legend .li .sw{flex:none}}
 
 /* ---------- tables ---------- */
 .table-wrap{overflow-x:auto;margin:22px 0 26px;-webkit-overflow-scrolling:touch}

@@ -12,7 +12,7 @@ web
 3. **Riders comparing models.** Choosing between two bikes (e.g. MT-07 vs SV650) and wanting each one's repair and recall record side by side instead of forum opinions.
 
 ## Product Purpose
-motorcycleproblems.com helps riders know what is likely to go wrong with a specific bike, and when, before it costs them money. Success: a rider finds their exact model and leaves knowing what fails, at what mileage, and what to check.
+motorcycleproblems.org helps riders know what is likely to go wrong with a specific bike, and when, before it costs them money. Success: a rider finds their exact model and leaves knowing what fails, at what mileage, and what to check.
 
 ## Positioning
 Nobody else answers "what actually breaks on this bike, and at what mileage" from data. Bikes are not rated on opinion: the site combines official recall, complaint and inspection records with an owner-submitted repair log, and labels each figure by what it measures. Competitors (motodealer.co.uk network) only republish UK MOT pass rates, with merged models and no recalls or complaints.
@@ -28,7 +28,7 @@ Visitors arrive mostly from search ("[model] problems", "[model] reliability", "
 - Revenue model: display ads on long-read model pages (landing page itself should stay clean).
 
 ## Brand Commitments
-- Name/domain: motorcycleproblems.com.
+- Name/domain: motorcycleproblems.org.
 - Voice: plain, factual, no hype, no opinion ratings. Never use em dashes in copy (owner preference).
 
 ## Evidence on Hand

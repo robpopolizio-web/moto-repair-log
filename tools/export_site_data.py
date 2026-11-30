@@ -399,7 +399,7 @@ def model_record(row):
                 groups[g] += 1
         miles = sorted(m for (_, _, m, *_r) in cids if m and 0 < m < 300000)
         byyear = Counter(y for (_, y, *_r) in cids if y)
-        comp = {"n": len(cids), "groups": groups.most_common(6), "medianMiles": int(statistics.median(miles)) if len(miles) >= 5 else None,
+        comp = {"n": len(cids), "groups": sorted(groups.items(), key=lambda x: (-x[1], x[0]))[:6], "medianMiles": int(statistics.median(miles)) if len(miles) >= 5 else None,
                 "withMiles": len(miles), "crashes": sum(1 for c in cids if c[3]), "fires": sum(1 for c in cids if c[4]),
                 "injuries": sum(1 for c in cids if c[5]), "years": sorted(byyear.items()),
                 "family": usm[0][1] if usm else None, "make": usm[0][0] if usm else None}
@@ -506,6 +506,18 @@ def cluster_recalls(raw):
     return out
 
 
+def data_version(models, brands, types):
+    """Record the day the figures last changed (copy edits don't count)."""
+    import datetime, hashlib
+    facts = [[{k: v for k, v in x.items() if k != "copy"} for x in rows] for rows in (models, brands, types)]
+    facts = json.loads(json.dumps(facts))  # same shape as the saved files, so the hash is stable
+    digest = hashlib.sha256(json.dumps(facts, sort_keys=True).encode()).hexdigest()
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data_version.json")
+    old = json.load(open(p)) if os.path.exists(p) else {}
+    if old.get("hash") != digest:
+        json.dump({"updated": datetime.date.today().isoformat(), "hash": digest}, open(p, "w"), indent=1)
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     models = []
@@ -543,6 +555,7 @@ def main():
     json.dump(brands, open(os.path.join(OUT, "brands.json"), "w"), separators=(",", ":"))
     json.dump(types, open(os.path.join(OUT, "types.json"), "w"), separators=(",", ":"))
     json.dump(site, open(os.path.join(OUT, "site.json"), "w"), separators=(",", ":"))
+    data_version(models, brands, types)
     print("models", len(models), "brands", len(brands), "types", len(types))
 
 

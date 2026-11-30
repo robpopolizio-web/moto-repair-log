@@ -1,5 +1,5 @@
 ---
-name: motorcycleproblems.com
+name: motorcycleproblems.org
 description: A factory workshop manual for every motorcycle. Blueprint blue cover, paper sheets, black ink, amber only for warnings.
 colors:
   blueprint-blue: "#1d45a8"
@@ -123,7 +123,7 @@ components:
     padding: "24px 24px 20px"
 ---
 
-# Design System: motorcycleproblems.com
+# Design System: motorcycleproblems.org
 
 ## Overview
 

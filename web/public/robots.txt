@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://motorcycleproblems.com/sitemap-index.xml
+Sitemap: https://motorcycleproblems.org/sitemap-index.xml

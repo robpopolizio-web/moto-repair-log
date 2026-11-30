@@ -1,0 +1,62 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import Faq from "../components/Faq.astro";
+import { ORG } from "../lib/schema";
+// Keep this page in step with what the site does: public/js/analytics.js, /contact/, /log/ and apps-script/Code.gs.
+const LAST_CHANGED = "30 November 2026";
+const path = "/privacy/";
+const faqs = [
+  { q: "Do I need an account to use the site?", a: "No. Every page is free to read without signing up. The repair log doesn't need an account either. It uses a random code saved in your browser to find your entries again." },
+  { q: "Will my repair log entry be published?", a: "Your notes and photos aren't shown on the site. Your repair can be counted in the totals on a model page, such as how many owners reported a part. Those totals don't include your name or email, and the form doesn't ask for either." },
+  { q: "How do I delete something I sent?", a: "You can delete a repair log entry from your log, using the same browser you added it with. If you've cleared that browser, send me the bike, the mileage and the rough date through the [contact form](/contact/). Use the same form to ask me to delete a message you sent." },
+  { q: "How do I stop Google Analytics from counting my visit?", a: "Block or delete cookies in your browser settings, or use a content blocker. Google also offers a [browser add-on](https://tools.google.com/dlpage/gaoptout) that turns Analytics off on every site. The pages work the same without it." },
+];
+const toc = [["collect", "What's collected"], ["analytics", "Analytics and cookies"], ["forms", "Forms"], ["services", "Other companies"], ["choices", "Your choices"], ["faq", "Questions"]];
+---
+<Base title="Privacy Policy" description="What motorcycleproblems.org collects when you visit, send a message or log a repair, who handles it, and how to have it deleted. Read the details." path={path} schema={{ crumbs: [["Privacy", path]], faqs, about: ORG }} ogType="website" skipTo="#article">
+<main id="article">
+  <PageHead crumbs={[{ label: "Home", href: "/" }, { label: "Privacy" }]} h1="Privacy policy" byline={`Last changed ${LAST_CHANGED}`} />
+  <div class="doc">
+    <nav class="toc-rail" aria-label="On this page"><p class="toc-title">On this page</p><ol>{toc.map(([id, l], i) => <li><a href={`#${id}`}><b>{i + 1}</b>{l}</a></li>)}</ol></nav>
+    <article class="body">
+      <section id="collect" class="part-sec">
+        <h2><span class="sec-no">1</span>What's collected</h2>
+        <p class="capsule">The site collects visit statistics, plus anything you choose to send through the contact form or the repair log. I don't sell personal data, and ad tracking is turned off.</p>
+        <p>I'm Marc. I run motorcycleproblems.org and decide how this information is used. For any privacy question or request, use the <a href="/contact/">contact form</a>.</p>
+      </section>
+      <section id="analytics" class="part-sec">
+        <h2><span class="sec-no">2</span>Analytics and cookies</h2>
+        <p>I use Google Analytics to see which pages people read and how they find the site. It records things like the page address, the page or site you came from, your approximate location, your browser and device, and actions such as scrolling, clicking a link to another site or starting a form. It isn't set up to collect what you type into the forms.</p>
+        <p><strong>In most countries</strong>, Analytics sets cookies whose names start with "_ga" to tell one browser from another. They last up to two years unless you delete them.</p>
+        <p><strong>In European countries where permission is needed first</strong>, including all of the European Economic Area and Switzerland, Analytics cookies are turned off. Google Analytics still loads and receives limited signals without cookies, such as the page visited and basic browser details.</p>
+        <p>Google's advertising features and ad personalisation are turned off for Analytics in every country. You can read <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses information from sites that use its services</a>.</p>
+      </section>
+      <section id="forms" class="part-sec">
+        <h2><span class="sec-no">3</span>What you send through the forms</h2>
+        <p><strong>Contact form:</strong> I receive your topic and message, the time you sent it, and your name, email and page address if you add them. I use them to read your message, reply and fix errors.</p>
+        <p><strong><a href="/log/">Repair log</a>:</strong> I receive the bike, its mileage, the parts that failed, any notes and photos, the time you added them, a random code that links your entries, and a tag for the link you came from, if it had one. Photos are made smaller in your browser before they're sent, which also removes location data stored in the file. Please leave faces, number plates and personal details out of your photos and notes.</p>
+        <p>Your browser saves the random code, and details the form needs, in its local storage. Clear it and you lose the link to your entries, but the entries themselves aren't deleted.</p>
+        <p>Messages and entries are stored in a private Google Sheet, and photos in a private Google Drive folder. I use repair entries to work out the figures on model pages, as the <a href="/about/methodology/">methodology page</a> explains. Messages and entries have no fixed deletion date. You can ask me to delete yours at any time.</p>
+        <p>Some repair reports come from public Reddit posts. Where I quote an owner, I link to the original post. If you wrote one and want it removed, <a href="/contact/">tell me</a>.</p>
+      </section>
+      <section id="services" class="part-sec">
+        <h2><span class="sec-no">4</span>Other companies involved</h2>
+        <p>These companies process information, such as your IP address, to provide their part of the site. They may do so outside your country:</p>
+        <ul>
+          <li><strong>Cloudflare</strong> hosts the site, delivers its pages and protects it. Read <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare's privacy policy</a>.</li>
+          <li><strong>Google</strong> provides Analytics, the fonts on the pages, and the form handling and storage. Read <a href="https://policies.google.com/privacy" rel="noopener">Google's privacy policy</a>.</li>
+        </ul>
+        <p>Links to other sites, such as official recall notices and Reddit, take you to pages with their own privacy policies. No ad network runs on this site today. If that changes, I'll update this page first.</p>
+      </section>
+      <section id="choices" class="part-sec">
+        <h2><span class="sec-no">5</span>Your choices</h2>
+        <p>You can ask for a copy of the personal information you sent, or ask me to correct or delete it. Depending on where you live, you may also have the right to object to how it's used, or to limit that use. Send your request through the <a href="/contact/">contact form</a>, with enough detail for me to find your message or entry, and an email address so I can reply.</p>
+        <p>You can also complain to the data protection authority where you live. Where the law requires a legal reason, I handle messages and repair entries because I have a legitimate interest in answering people and keeping the reliability figures accurate. I use visit statistics because I have a legitimate interest in understanding how the site is used. Where the law requires consent for Analytics cookies, they stay off.</p>
+        <p>If this policy changes, I'll update this page and the date at the top.</p>
+      </section>
+      <Faq faqs={faqs} no={6} />
+    </article>
+  </div>
+</main>
+</Base>

@@ -5,6 +5,7 @@ import Faq from "../../components/Faq.astro";
 import { POSTS } from "../../lib/posts";
 import { plain } from "../../lib/md";
 import { SITE, UPDATED, UPDATED_TEXT } from "../../lib/fmt";
+import { ref, ORG } from "../../lib/schema";
 const posts = [...POSTS].sort((a, b) => b.date.localeCompare(a.date));
 const faqs = [
   { q: "How often is the blog updated?", a: "The recall roundup is updated every month, as new recalls are filed. The statistics and mileage posts are refreshed when new inspection data comes out, which is once a year. Each post shows the date it was last updated. Model pages update on the same schedule." },
@@ -12,14 +13,13 @@ const faqs = [
   { q: "Can I quote these figures in an article or forum post?", a: "Yes, please do, with a link back to the page you took them from. Each figure is dated, so quote the date too. If you spot an error, the [contact page](/contact/) is the place to report it, and I'll correct it." },
   { q: "Will there be posts about specific models?", a: "Every model already has its own page, with its common problems, recalls, mileage record and a checklist before you buy. The blog covers what cuts across models: recalls, seasons, mileage and how to read the numbers. Search for your bike from the [home page](/)." },
 ];
-const jsonld = [
-  { "@context": "https://schema.org", "@type": "Blog", name: "Motorcycle reliability: findings and guides", url: SITE + "/blog/", dateModified: UPDATED,
-    blogPost: posts.map((p) => ({ "@type": "BlogPosting", headline: p.h1, url: `${SITE}/blog/${p.slug}/`, datePublished: p.date })) },
-  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" }, { "@type": "ListItem", position: 2, name: "Blog", item: SITE + "/blog/" }] },
-  { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: plain(f.a) } })) },
-];
+const schema = {
+  type: "CollectionPage", crumbs: [["Blog", "/blog/"]] as [string, string][], faqs, mainEntity: ref("/blog/", "#blog"),
+  nodes: [{ "@type": "Blog", ...ref("/blog/", "#blog"), name: "Motorcycle reliability: findings and guides", url: SITE + "/blog/", publisher: ORG,
+    blogPost: posts.map((p) => ({ "@type": "BlogPosting", ...ref(`/blog/${p.slug}/`, "#article"), headline: p.h1, url: `${SITE}/blog/${p.slug}/`, datePublished: p.date })) }],
+};
 ---
-<Base title="Motorcycle Reliability Findings and Guides" description="Findings from the database, seasonal guides and the monthly recall roundup, each tied back to model pages. Read the latest." path="/blog/" jsonld={jsonld} ogType="website" skipTo="#article">
+<Base title="Motorcycle Reliability Findings and Guides" description="Findings from the database, seasonal guides and the monthly recall roundup, each tied back to model pages. Read the latest." path="/blog/" schema={schema} ogType="website" skipTo="#article">
 <main id="article">
   <PageHead crumbs={[{ label: "Home", href: "/" }, { label: "Blog" }]} h1="Motorcycle reliability: findings and guides" byline={`Updated ${UPDATED_TEXT} · ${posts.length} posts`} />
   <div class="doc doc-hub">

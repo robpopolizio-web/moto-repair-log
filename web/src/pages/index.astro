@@ -7,6 +7,7 @@ import types from "../data/types.json";
 import site from "../data/site.json";
 import { md, esc, plain } from "../lib/md";
 import { n, dateText, SITE, FIXED_DESC, UPDATED } from "../lib/fmt";
+import { DATASET, ORG } from "../lib/schema";
 import { rankHtml } from "../lib/score";
 
 const faqs = [
@@ -39,14 +40,9 @@ const lookup = (id: string) => `<form class="lookup lookup-inline" role="search"
   + `<div class="results" hidden><ol role="listbox" aria-label="Matching bikes"></ol><p class="results-note"></p></div></form>`;
 
 const html = body.replace("<!--LOOKUP:why-->", lookup("why")).replace("<!--LOOKUP:close-->", lookup("close")).replace("<!--BRANDRANK-->", brandRank).replace("<!--FAQ-->", faqHtml).replace("<!--MAKES-->", makesHtml).replace("<!--TYPES-->", typesHtml).replace("<!--RECALLS-->", recallsHtml);
-const jsonld = [
-  { "@context": "https://schema.org", "@type": "WebSite", name: "motorcycleproblems.com", url: SITE + "/", description: FIXED_DESC, dateModified: UPDATED },
-  { "@context": "https://schema.org", "@type": "Organization", name: "motorcycleproblems.com", url: SITE + "/", logo: SITE + "/favicon.svg", description: "An independent motorcycle reliability database. Not linked to any maker, dealer or insurer." },
-  { "@context": "https://schema.org", "@type": "Dataset", name: "Motorcycle reliability records", description: FIXED_DESC, url: SITE + "/about/methodology/", creator: { "@type": "Organization", name: "motorcycleproblems.com" }, temporalCoverage: "2005/2026", isAccessibleForFree: true },
-  { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: plain(f.a) } })) },
-];
+const schema = { faqs, about: DATASET, mainEntity: ORG };
 ---
-<Base title="Motorcycle Reliability Database: What Breaks and When" description={`What often breaks on ${n((site as any).pageCount)} motorcycles, and at what mileage, from 21M+ official records. Look up your bike before you buy or fix it.`} path="/" jsonld={jsonld} ogType="website" bodyClass="" skipTo="#find">
+<Base title="Motorcycle Reliability Database: What Breaks and When" description={`What often breaks on ${n((site as any).pageCount)} motorcycles, and at what mileage, from 21M+ official records. Look up your bike before you buy or fix it.`} path="/" schema={schema} ogType="website" bodyClass="" skipTo="#find">
 <main set:html={html} />
 <p slot="footer-top" class="fixed-desc">{FIXED_DESC}</p>
 <Fragment slot="scripts"><Fragment set:html={tail} /><script src="/js/bikes.js" is:inline></script><script src="/js/home.js" is:inline defer></script><script src="/js/score.js" is:inline defer></script></Fragment>

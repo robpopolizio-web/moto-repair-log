@@ -8,7 +8,7 @@ import { readFileSync } from "node:fs";
 const noindex = new Set(JSON.parse(readFileSync(new URL("./src/data/noindex.json", import.meta.url), "utf8")));
 
 export default defineConfig({
-  site: "https://motorcycleproblems.com",
+  site: "https://motorcycleproblems.org",
   output: "static",
   adapter: cloudflare(),
   trailingSlash: "always",

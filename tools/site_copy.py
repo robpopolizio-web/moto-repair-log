@@ -114,7 +114,7 @@ def model_title(m, name, comp=None):
     "Is the ..." pushes the name back, so it's used only when brand and model still end within
     the first 40 characters; otherwise the page takes the first template."""
     n = record_count(m, comp)
-    t1 = f"{name} Common Problems by Mileage" + (f" ({fmt(n)} Owner{'s' if n != 1 else ''})" if n else "") + " & Recalls"
+    t1 = f"{name} Common Problems by Mileage" + (f" ({fmt(n)} Record{'s' if n != 1 else ''})" if n else "") + " & Recalls"
     t2 = f"Is the {name} Reliable? Common Problems by Mileage & Recalls"
     if h(m["url"] + "title", 2) == 1 and len("Is the " + name) <= 40:
         return t2

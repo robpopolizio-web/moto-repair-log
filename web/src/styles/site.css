@@ -143,12 +143,17 @@ a{text-decoration-line:underline}
 /* section intros sit under their heading, not beside it */
 .sec-head{grid-template-columns:minmax(0,1fr);align-items:start;gap:16px}
 .sec-head .sec-intro{max-width:68ch}
+/* small phones: the headline's longest word must fit, or it widens the whole page */
+@media (max-width:1100px){.cover{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:420px){.cover h1{font-size:min(2.4rem,9.2vw)}}
 /* section 2 */
 .pos-text .pos-close{color:var(--ink);font-weight:700;font-size:18px}
 /* one text width for the whole column; the sample card takes the rest, no dead gap */
-.pos{grid-template-columns:minmax(0,min(36rem,46%)) minmax(0,1fr)}
+@media (min-width:1101px){.pos{grid-template-columns:minmax(0,min(36rem,46%)) minmax(0,1fr)}}
 .pos-text p,.pos-text .pos-lead{max-width:none}
 .pos-text .lookup-inline{max-width:none}
+/* section 3 uses the same columns as section 2: text fills its column, the sample card takes the rest */
+@media (min-width:1001px){.find{grid-template-columns:minmax(0,min(36rem,46%)) minmax(0,1fr)}.finds p{max-width:none}}
 /* the brand ranking sits beside the text in section 2 */
 .pos .brand-rank{margin:0;max-width:none}
 /* text link call to action on a light background */

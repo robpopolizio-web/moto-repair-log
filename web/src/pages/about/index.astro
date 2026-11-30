@@ -4,19 +4,16 @@ import PageHead from "../../components/PageHead.astro";
 import Faq from "../../components/Faq.astro";
 import { plain } from "../../lib/md";
 import { SITE, UPDATED, UPDATED_TEXT, FIXED_DESC } from "../../lib/fmt";
+import { MARC, ORG } from "../../lib/schema";
 const faqs = [
-  { q: "Who runs motorcycleproblems.com?", a: "I do: one rider who has ridden for 20 years and builds things online. I'm not a mechanic, a dealer or a journalist. The site isn't linked to any maker, dealer or insurer. Everything on it comes from public records and riders' own repair reports." },
+  { q: "Who runs motorcycleproblems.org?", a: "I do: one rider who has ridden for 20 years and builds things online. I'm not a mechanic, a dealer or a journalist. The site isn't linked to any maker, dealer or insurer. Everything on it comes from public records and riders' own repair reports." },
   { q: "How is the site paid for?", a: "By display advertising on the model pages. There are no affiliate links, no sponsored rankings and no lead forms, so nobody pays to look better or worse. If that ever changes, it'll say so on this page." },
   { q: "Do you rate how motorcycles ride?", a: "No. This site only measures what breaks: what failed, on which model, and at what mileage. Ride, comfort and looks are matters of taste, and reviews cover them well. Repair cost and servicing aren't covered either." },
   { q: "Can I help?", a: "Yes. The most useful thing is to [log a repair](/log/): what was fixed or replaced, and the mileage. If you spot a figure that looks wrong, [tell me](/contact/) and I'll check it against the source. Sharing a model page with someone buying a bike helps too." },
 ];
-const jsonld = [
-  { "@context": "https://schema.org", "@type": "AboutPage", name: "About this database", url: SITE + "/about/", dateModified: UPDATED, description: FIXED_DESC },
-  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" }, { "@type": "ListItem", position: 2, name: "About", item: SITE + "/about/" }] },
-  { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: plain(f.a) } })) },
-];
+const schema = { type: "AboutPage", crumbs: [["About", "/about/"]] as [string, string][], faqs, about: ORG, mainEntity: MARC };
 ---
-<Base title="About the Motorcycle Reliability Database" description="Who runs the site, how the data is collected, what is excluded, and how it is funded. Read why it exists." path="/about/" jsonld={jsonld} skipTo="#article">
+<Base title="About the Motorcycle Reliability Database" description="Who runs the site, how the data is collected, what is excluded, and how it is funded. Read why it exists." path="/about/" schema={schema} skipTo="#article">
 <main id="article">
   <PageHead crumbs={[{ label: "Home", href: "/" }, { label: "About" }]} h1="About this database" byline={`By Marc · Updated ${UPDATED_TEXT}`} />
   <div class="doc">

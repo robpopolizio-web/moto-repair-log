@@ -6,7 +6,8 @@ import blog from "../../data/blog.json";
 import site from "../../data/site.json";
 import models from "../../data/models.json";
 import { plain } from "../../lib/md";
-import { n, r1, SITE, UPDATED, UPDATED_TEXT } from "../../lib/fmt";
+import { n, r1, SITE, PUBLISHED, UPDATED, UPDATED_TEXT, FIXED_DESC } from "../../lib/fmt";
+import { articleNode, ref, DATASET, ORG } from "../../lib/schema";
 const S = (blog as any).stats;
 const mid = S.classes.find((c: any) => c.band === "501-900 cc");
 const scored = (models as any[]).filter((m) => m.score);
@@ -19,14 +20,19 @@ const faqs = [
   { q: "How often is the data updated?", a: `Recalls and owner complaints are refreshed as the agencies publish them. Inspection data comes out in yearly batches. Every page shows the date it was updated; this one was last updated on ${UPDATED_TEXT}. If you spot an error, please [report it](/contact/).` },
 ];
 const path = "/about/methodology/";
-const jsonld = [
-  { "@context": "https://schema.org", "@type": "TechArticle", headline: "How I measure motorcycle reliability", description: "The definition of reliability, every data source and what it measures, sample-size rules, and how each figure is calculated.", url: SITE + path, datePublished: UPDATED, dateModified: UPDATED, author: { "@type": "Person", name: "Marc", url: SITE + "/about/" }, publisher: { "@type": "Organization", name: "motorcycleproblems.com", url: SITE } },
-  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" }, { "@type": "ListItem", position: 2, name: "About", item: SITE + "/about/" }, { "@type": "ListItem", position: 3, name: "Methodology", item: SITE + path }] },
-  { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: plain(f.a) } })) },
-];
+const schema = {
+  crumbs: [["About", "/about/"], ["Methodology", path]] as [string, string][], faqs, about: DATASET, mainEntity: ref(path, "#article"),
+  nodes: [
+    articleNode(path, "TechArticle", "How I measure motorcycle reliability", "The definition of reliability, every data source and what it measures, sample-size rules, and how each figure is calculated.", { about: DATASET }),
+    { "@type": "Dataset", ...DATASET, name: "Motorcycle reliability records", description: FIXED_DESC, url: SITE + path, creator: ORG, publisher: ORG,
+      datePublished: PUBLISHED, dateModified: UPDATED, temporalCoverage: "2005/2026", isAccessibleForFree: true,
+      variableMeasured: ["Roadworthiness inspection failures", "Safety recalls", "Owner complaints", "Owner-reported repairs"],
+      measurementTechnique: "Inspection failures compared with motorcycles of the same engine size, age and mileage, tested in the same years" },
+  ],
+};
 const toc = [["definition", "What counts"], ["sources", "Sources"], ["inspections", "Inspections"], ["same-mileage", "Like-for-like comparison"], ["score", "Reliability score"], ["sample-size", "Sample sizes"], ["recalls", "Recalls"], ["complaints", "Complaints"], ["owners", "Owner log"], ["models", "Matching models"], ["types", "Bike types"], ["faq", "Questions"]];
 ---
-<Base title="How We Measure Motorcycle Reliability" description="The definition of reliability, every data source and what it measures, sample-size rules, and how each figure is calculated. See every sum." path={path} jsonld={jsonld} skipTo="#article">
+<Base title="How We Measure Motorcycle Reliability" description="The definition of reliability, every data source and what it measures, sample-size rules, and how each figure is calculated. See every sum." path={path} schema={schema} skipTo="#article">
 <main id="article">
   <PageHead crumbs={[{ label: "Home", href: "/" }, { label: "About", href: "/about/" }, { label: "Methodology" }]} h1="How I measure motorcycle reliability" byline={`By Marc · Updated ${UPDATED_TEXT}`} />
   <div class="doc">
