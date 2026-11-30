@@ -238,6 +238,12 @@ def hub(ctx, years):
             + " ".join(f"From {low(s['label']).replace('over 900 cc', 'above 900 cc')}, it's the {link(s['rows'][0])} ({s['rows'][0]['score']})." if not s["label"].startswith("Over")
                        else f"Over 900 cc, it's the {link(s['rows'][0])} ({s['rows'][0]['score']})." for s in sizes[1:]))
     mid = [m for m in big if m["cc"] <= 500][:1][0]
+    # No lifespans for single models: some pages hold a few older bikes recorded under a similar name, which
+    # made models launched around 2007 look as if they last 22 years. Sizes and brands are big enough to absorb that.
+    B = ctx.life_big
+    life_cap = (f"**Half of motorcycles over 125 cc are off the road by about {round(B['half'])} years old, and {B['at20']}% are still in use at 20.** "
+                f"The typical last recorded mileage is {fmt(B['miles'])}, but 1 in 10 had passed {fmt(B['top'])}. "
+                "That isn't how long the engine lasts, because bikes also leave the road after crashes, theft, export or storage.")
     faqs = [
         {"q": "What are the five most reliable motorcycles?", "a":
          f"The top five are {sc(rows[:5])}. The numbers are reliability scores out of 100, where 50 is average. "
@@ -246,7 +252,7 @@ def hub(ctx, years):
          f"Among newer bikes, it's the {link(newr[0])}, with a score of {newr[0]['score']}. Next are {sc(newr[1:3])}. "
          "Brand-new models can't be scored yet, because bikes usually aren't inspected until they're three years old. For those, check the model's recalls and how earlier versions have done."},
         {"q": "Which motorcycle lasts the longest?", "a":
-         "The records don't show when bikes are scrapped, so I can't say which lasts longest. "
+         f"Bigger bikes stay on the road longest: half of those over 900 cc are still in use at {ctx.life_sizes[-1][1]['half']:g} years old. I don't have reliable lifespans for single models. "
          f"The {link(high[0])} has the best record past 20,000 miles, compared with similar bikes: {high[0]['fail']} in every 100 inspections fail, against {high[0]['exp']}. "
          f"I also have {fmt(high[0]['over60'])} inspections of it at 60,000 miles or more. How well a bike has been looked after matters more as the miles build up."},
         {"q": "What is the most reliable motorcycle under 500 cc?", "a":
@@ -266,12 +272,14 @@ def hub(ctx, years):
         "title": h1 + ": Ranked By Records", "h1": h1, "url": HUB,
         "description": f"See the most reliable motorcycles in {{YEAR}}, ranked from official inspections and recalls. Compare newer bikes, sizes, types and past years.",
         "capsule": cap, "paras": paras, "rows": rows, "newer": newr, "newerCapsule": ncap, "sizes": sizes, "sizesCapsule": scap, "types": types,
+        "lifeCapsule": life_cap, "lifeBikes": ctx.life_bikes,
+        "life": [dict(label=lab, **lf) for (lab, _, _), (_, lf) in zip(pd.SIZES, ctx.life_sizes)],
         "high": high, "highCapsule": hcap, "low": lows, "steady": steady, "faqs": faqs,
         "years": [{"year": p["year"], "url": p["url"], "top": p["rows"][:3], "brand": p["brands"][0], "n": len(p["rows"])} for p in years[::-1]],
         "h2": {"top": title_case("what is the most reliable motorcycle in {YEAR}?"),
                "newer": title_case("the most reliable newer motorcycles to buy in {YEAR}"),
                "sizes": "The Most Reliable Motorcycles By Engine Size", "types": "The Most Reliable Motorcycle Of Each Type",
-               "high": "The Best Motorcycles For High Mileage", "years": "Reliability Scores For Every Year",
+               "high": "The Best Motorcycles For High Mileage", "life": "How Long Do Motorcycles Last?", "years": "Reliability Scores For Every Year",
                "low": "The Least Reliable Motorcycles", "faq": "Frequently Asked Questions"},
     }
 
@@ -311,6 +319,15 @@ def brand_page(ctx, compare):
     js, os_ = pd.group_score(jall), pd.group_score(rest)
     high = sorted([r for r in rows if r["high"] and r["high"]["tests"] >= 5000], key=lambda r: r["high"]["ratio"])[:8]
     bigm = [r for r in rows if r["tests"] >= 200000]
+    life = []
+    for r in rows:
+        lf = ctx.brand_life(r["name"]) if r["tests"] >= 10000 else None
+        if lf:
+            life.append(dict(name=r["name"], url=r["url"], **lf))
+    life.sort(key=lambda x: (-x["half"], x["name"]))
+    life_cap = (f"**{life[0]['name']} motorcycles stay on the road longest: half of those over 125 cc are still in use at {life[0]['half']:g} years old.** "
+                f"Next are {join_and([x['name'] + ' (' + format(x['half'], 'g') + ')' for x in life[1:4]])}. For all brands together, it's {ctx.life_big['half']:g}. "
+                "This isn't engine life: crashes, theft, export, storage and the kinds of bike each brand sells all affect it.")
     cap = (f"**The most reliable motorcycle brand in {{YEAR}} is {top[0]['name']}**, with a score of {top[0]['score']} out of 100, followed by {b_(top[1:])}. "
            f"That's out of {len(rows)} motorcycle brands with enough inspections to compare, where 50 is average.")
     paras = []
@@ -346,7 +363,7 @@ def brand_page(ctx, compare):
          f"Not as a rule. The four big Japanese brands average {js}, and the other ranked brands average {os_}, where 50 is average. "
          f"Among European brands, BMW scores {ctx.brand['BMW']['score']['v']}, Triumph {ctx.brand['Triumph']['score']['v']} and Ducati {ctx.brand['Ducati']['score']['v']}, so the brand and model matter more than the region."},
         {"q": "Which motorcycle brand lasts the longest?", "a":
-         f"The records don't show when bikes are scrapped, so I can't say for certain. Past 20,000 miles, {high[0]['name']} has the fewest failures compared with similar bikes. "
+         f"{life[0]['name']} motorcycles stay on the road longest: half of those over 125 cc are still in use at {life[0]['half']:g} years old. Past 20,000 miles, {high[0]['name']} has the fewest failures compared with similar bikes. "
          "Bikes with very high mileage have often been well looked after, so a bike's service history matters as much as its badge."},
         {"q": "What are the least reliable motorcycle brands?", "a":
          f"The lowest-scoring brands are {b_(lows[:4])}. Small brands need at least 5,000 inspections to be ranked. "
@@ -359,10 +376,10 @@ def brand_page(ctx, compare):
     return {
         "title": h1 + ": Ranked By Records", "h1": h1, "url": BRANDS,
         "description": f"See the most reliable motorcycle brands in {{YEAR}}: {len(rows)} brands ranked by inspections, recalls and high mileage, plus scooters.",
-        "capsule": cap, "paras": paras, "rows": rows, "scooters": scooters, "japanCapsule": jcap, "highRows": high, "highCapsule": hcap, "low": lows, "lowCapsule": lcap,
+        "capsule": cap, "paras": paras, "rows": rows, "scooters": scooters, "japanCapsule": jcap, "highRows": high, "highCapsule": hcap, "life": life, "lifeCapsule": life_cap, "low": lows, "lowCapsule": lcap,
         "compare": [{"url": p["url"], "name": f"{p['a']} vs {p['b']}"} for p in compare["pages"]], "faqs": faqs,
         "h2": {"top": title_case("what is the most reliable motorcycle brand in {YEAR}?"), "table": "How The Brands Compare", "scooters": "The Most Reliable Scooter Brands",
-               "japan": "Are Japanese Motorcycles The Most Reliable?", "high": "The Best Motorcycle Brands For High Mileage",
+               "japan": "Are Japanese Motorcycles The Most Reliable?", "high": "The Best Motorcycle Brands For High Mileage", "life": "How Long Each Brand Stays On The Road",
                "low": "The Least Reliable Motorcycle Brands", "compare": "Compare Two Motorcycle Brands", "faq": "Frequently Asked Questions"},
     }
 

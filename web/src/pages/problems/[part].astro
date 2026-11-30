@@ -16,7 +16,7 @@ export function getStaticPaths() {
 const { p } = Astro.props as { p: any };
 const path = p.url;
 const top = Math.max(...p.signs.map((s: any) => s.pct));
-const toc = [["signs", "Signs and causes"], ["owners", "What owners report"], ...(p.tests ? [["tests", "Worst in inspections"]] : []), ["bikes", "Most complaints"], ["recalls", "Recalls"], ["used", "Check a used bike"], ["faq", "Questions"]];
+const toc = [["signs", "Signs and causes"], ["owners", "What owners report"], ...(p.tests ? [["tests", "Worst in inspections"]] : []), ["bikes", "Most complaints"], ["recalls", "Recalls"], ["cost", "Repair cost"], ["used", "Check a used bike"], ["faq", "Questions"]];
 const schema = {
   crumbs: [["Common problems", "/problems/"], [p.name, path]] as [string, string][], faqs: p.faqs, mainEntity: ref(path, "#article"), published: PUBLISHED_2,
   nodes: [articleNode(path, "Article", p.h1, p.description, { isBasedOn: DATASET }, PUBLISHED_2)],
@@ -102,6 +102,13 @@ let no = 0, fig = 0;
         </Figure>
         <h3 class="sub-h">Latest Recalls</h3>
         <RecallTable rows={p.recalls} />
+      </section>
+
+      <section id="cost" class="part-sec">
+        <h2><span class="sec-no">{++no}</span>{p.h2.cost}</h2>
+        <p class="capsule" set:html={md(p.costCapsule)} />
+        <ul class="hm-list">{p.costNotes.map((x: string) => <li set:html={md(x)} />)}</ul>
+        <p>Older prices aren't adjusted for inflation. See <a href="/problems/#costs">more repair costs and their sources</a>.</p>
       </section>
 
       <section id="used" class="part-sec">

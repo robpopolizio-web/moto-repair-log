@@ -11,6 +11,7 @@ import complaint_topics as ct
 import reliability_score as rs
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LIFE_DB = os.path.join(ROOT, "data", "mot", "lifespans.sqlite")
 YEARS_DB = os.path.join(ROOT, "data", "mot", "mot_years.sqlite")
 
 # ---------------------------------------------------------------- which models can be ranked
@@ -23,12 +24,14 @@ GENERIC = re.compile(r"unspecified|unknown|all versions", re.I)     # a mix of m
 MIN_RANK = 500          # inspections of its own a bike needs to be named or ranked
 STEPS = ["40,000 to 60,000", "60,000 to 80,000", "80,000 to 100,000", "100,000 and over"]
 STEP_FROM = {s: int(s.split()[0].replace(",", "")) for s in STEPS}
+MIN_LEFT = 300          # bikes that left the road, before a lifespan is shown
 MIN_STEP = 300          # inspections a high-mileage step needs before it's shown
 SIZES = [("125 cc and under", 0, 125), ("126 to 500 cc", 126, 500), ("501 to 900 cc", 501, 900), ("Over 900 cc", 901, 99999)]
 
 
 # One page for two different bikes, which the inspection records mostly list just as "Cota": kept out of the rankings
-MISLABELLED = {"/montesa/cota-4rt-315r/"}
+# The Tiger 110 page also holds the Daytona T595, Trident T150 and Trophy.
+MISLABELLED = {"/montesa/cota-4rt-315r/", "/triumph/tiger-110-t110/"}
 
 
 def is_motorcycle(m):
@@ -86,6 +89,7 @@ class Ctx:
         self._complaints(nh)
         self._owner_log(cat)
         self._years(keys_of)
+        self._lifespans(keys_of)
 
     # ------------------------------------------------------------ complaints
     def _complaints(self, nh):
@@ -165,6 +169,73 @@ class Ctx:
         con.close()
         # 2005 only holds part of a year, so the year pages start in 2006
         self.years = sorted(y for y, v in self.year_info.items() if v["tests"] > 500000)
+
+    # ------------------------------------------------------------ how long bikes stay on the road (lifespans.py)
+    def _lifespans(self, keys_of):
+        con = sqlite3.connect(f"file:{LIFE_DB}?mode=ro", uri=True)
+        self.life_step = int(con.execute("select value from meta where key='step'").fetchone()[0])
+        self.life_bikes = int(con.execute("select value from meta where key='bikes'").fetchone()[0])
+        url_of = {}
+        for u, ks in keys_of.items():
+            for k in ks:
+                url_of.setdefault(tuple(k), u)
+        self.l_age = defaultdict(lambda: defaultdict(lambda: [0, 0]))     # url or size -> age -> followed, left
+        self.l_miles = defaultdict(lambda: defaultdict(int))              # url or size -> (age, step) -> left
+        for mk, key, size, a, f, l in con.execute("select make,model_key,size,age,followed,left_road from ages"):
+            for k in (url_of.get((mk, key)), "size:" + size):
+                if k:
+                    v = self.l_age[k][a]
+                    v[0] += f; v[1] += l
+        for mk, key, size, a, s, n in con.execute("select make,model_key,size,age,step,left_road from miles"):
+            for k in (url_of.get((mk, key)), "size:" + size):
+                if k:
+                    self.l_miles[k][(a, s)] += n
+        con.close()
+        self.life_sizes = [(s, self.life(["size:" + s])) for s in ("up to 125 cc", "126-500 cc", "501-900 cc", "over 900 cc")]
+        self.life_big = self.life(["size:" + s for s, _ in self.life_sizes[1:]])
+
+    def life(self, keys):
+        """Life table from 3 years old: age when half have left, share left at 20, last mileage (half, and top 10%)."""
+        ages, miles = defaultdict(lambda: [0, 0]), defaultdict(int)
+        for k in keys:
+            for a, (f, l) in self.l_age.get(k, {}).items():
+                ages[a][0] += f; ages[a][1] += l
+            for x, n in self.l_miles.get(k, {}).items():
+                miles[x] += n
+        s, half, at20, d = 1.0, None, None, {}
+        for a in range(3, 39):
+            f, l = ages[a]
+            if f < 100:
+                break
+            d[a] = s * l / f
+            nxt = s - d[a]
+            if half is None and nxt <= 0.5:
+                half = a + (s - 0.5) / (s - nxt)
+            s = nxt
+            if a == 19:
+                at20 = s
+        if half is None or sum(ages[a][1] for a in d) < MIN_LEFT:
+            return None
+        per = defaultdict(int)
+        for (a, _), n in miles.items():
+            per[a] += n
+        w = defaultdict(float)
+        for (a, st), n in miles.items():
+            if a in d:
+                w[st] += d[a] * n / per[a]
+        total = sum(w.values())
+
+        def q(p):
+            run = 0.0
+            for st in sorted(w):
+                if run + w[st] >= p * total:
+                    return int(round((st + (p * total - run) / w[st]) * self.life_step, -3))
+                run += w[st]
+        return {"half": round(half, 1), "at20": None if at20 is None else round(100 * at20), "miles": q(0.5), "top": q(0.9)}
+
+    def brand_life(self, make, scooters=False):
+        return self.life([m["url"] for m in self.of_brand[make]
+                          if scooters or (full_size(m) and not set(m["types"]) & NOT_MOTORCYCLE and (m["types"] or not UNTYPED_SCOOTER.search(m["name"])))])
 
     @staticmethod
     def total(dicts, key):

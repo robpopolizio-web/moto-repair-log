@@ -21,6 +21,7 @@ import random
 from collections import Counter
 
 import compare_pages as cp
+import costs
 import page_data as pd
 import problem_pages as pp
 import rankings as rk
@@ -44,7 +45,6 @@ PARTS = {
     "electrics": ("electrical", "the electrics", {"wiring", "switches", "instruments"} | pp.TOPIC["battery"]["parts"], "battery"),
     "engine": ("engine", "the engine", {"engine", "engine software", "engine oil system", "cooling system"}, None),
 }
-COST_Q = {"BMW", "Harley-Davidson"}        # people ask about running costs, and there's no cost data
 
 
 # ======================= title test =======================
@@ -375,11 +375,16 @@ def faqs(b, ctx, compare, x):
             "A bike's own condition and service history also matter more than its score.")
     if x["hi"] and not x["est"]:
         h0, h1 = x["hi"][0], x["hi"][-1]
-        a = ("There's no reliable average, because the records don't show when bikes are scrapped. "
-             f"Past 20,000 miles, {make} {pl} have {versus(h0['ratio'])}. ")
-        if len(x["hi"]) > 1:
-            a += f"I have {fmt(h1['tests'])} inspections at {at(h1['label'])}, and {r1(100 - h1['fail'])} in every 100 had no failures other than wear items. "
-        a += "Bikes that reach high mileage have often been well looked after, so check the service history."
+        lf = ctx.brand_life(make, x["scoot"])
+        if lf:
+            a = (f"Half of {make} {pl}{'' if x['scoot'] else ' over 125 cc'} are off the road by {lf['half']:g} years old"
+                 + ("" if x["scoot"] else f", against {ctx.life_big['half']:g} for all brands") + ". "
+                 + (f"At 20 years old, {lf['at20']}% are still in use. " if lf["at20"] is not None else "")
+                 + f"The typical last recorded mileage is {fmt(lf['miles'])}, and 1 in 10 had passed {fmt(lf['top'])}. "
+                 f"That isn't engine life, because it includes crashes, theft, export and storage ([how I work it out]({METHOD}#lifespan)).")
+        else:
+            a = ("There aren't enough records to say how long they last on average. "
+                 f"Past 20,000 miles, {make} {pl} have {versus(h0['ratio'])}. Check the service history, because well-kept bikes last longer.")
         add(f"How long do {make} {pl} last?", a)
     if make in RIVAL:
         r = rival_answer(b, ctx, compare, RIVAL[make])
@@ -403,11 +408,9 @@ def faqs(b, ctx, compare, x):
             f"Across the ten brands listed, rates ran from {min(cp.CR.values())}% to {max(cp.CR.values())}%. "
             "It covered about 12,300 motorcycles bought new between 2008 and 2014, and didn't define a failure. "
             f"My score uses inspections and recalls instead, so the two can disagree. Read {cp.CR_LINK}.")
-    if make in COST_Q:
-        add(f"Are {make} {pl} expensive to maintain?",
-            "I can't say, because I don't have reliable servicing or repair costs. "
-            "The records show how often bikes fail, not what it costs to fix them. "
-            "Before you buy, ask a dealer and an independent mechanic for prices for that model's main services.")
+    cost = costs.brand_answer(make)
+    if cost:
+        add(f"Are {make} {pl} expensive to maintain?", cost)
     if len(x["recs"]) >= 3:
         mr = sorted(ctx.of_brand[make], key=lambda m: (-len(m["recalls"]), m["url"]))[0]
         yrs = sorted(b["recallYears"], key=lambda y: (-y[1], y[0]))
@@ -477,4 +480,4 @@ def faqs(b, ctx, compare, x):
             "Start with the [bike type pages](/types/), which rank similar bikes from every brand. "
             "Then check the model's own page, because a brand's average can hide big differences between its bikes. "
             f"If a {make} model isn't ranked, it doesn't have enough inspections yet.")
-    return out[:9]
+    return out[:10]

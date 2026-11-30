@@ -1908,7 +1908,7 @@ Harley-Davidson,Sportster (XL),/harley-davidson/sportster-xl/,Cruiser,,rule
 Harley-Davidson,FXR Super Glide,/harley-davidson/fxr-super-glide/,Cruiser,,rule
 Harley-Davidson,Rocker C,/harley-davidson/rocker-c/,Cruiser,,rule
 Harley-Davidson,Dyna (unspecified),/harley-davidson/dyna-unspecified/,Cruiser,,rule
-Harley-Davidson,1340 Evolution (unspecified),/harley-davidson/1340-evolution-unspecified/,Cruiser,,rule
+Harley-Davidson,1340 Evolution (unspecified),/harley-davidson/1340-evolution-unspecified/,,,mixed or unclear (left blank)
 Harley-Davidson,MT350 (military),/harley-davidson/mt350-military/,Dual sport,,rule
 Harley-Davidson,Springer Softail,/harley-davidson/springer-softail/,Cruiser,,rule
 Harley-Davidson,Low Rider (FXRS),/harley-davidson/low-rider-fxrs/,Cruiser,,rule
@@ -1921,7 +1921,7 @@ Harley-Davidson,Dyna Super Glide T-Sport,/harley-davidson/dyna-super-glide-t-spo
 Harley-Davidson,Touring (unspecified),/harley-davidson/touring-unspecified/,Touring,,rule
 Harley-Davidson,Sportster 1000 (XLH),/harley-davidson/sportster-1000-xlh/,Cruiser,,rule
 Harley-Davidson,Dyna Low Rider S,/harley-davidson/dyna-low-rider-s/,Cruiser,,rule
-Harley-Davidson,Tour Glide Classic,/harley-davidson/tour-glide-classic/,Cruiser,,rule
+Harley-Davidson,Tour Glide Classic,/harley-davidson/tour-glide-classic/,Touring,,checked by hand
 Harley-Davidson,CVO Fat Boy,/harley-davidson/cvo-fat-boy/,Cruiser,,rule
 Harley-Davidson,Road King Special,/harley-davidson/road-king-special/,Touring,,rule
 Harley-Davidson,Dyna Street Bob (FXDB),/harley-davidson/dyna-street-bob-fxdb/,Cruiser,,rule
@@ -1931,7 +1931,7 @@ Harley-Davidson,Sportster Roadster 1000 (XLS),/harley-davidson/sportster-roadste
 Harley-Davidson,Sportster 1000,/harley-davidson/sportster-1000/,Cruiser,,rule
 Harley-Davidson,MT500 (military),/harley-davidson/mt500-military/,Dual sport,,rule
 Harley-Davidson,FXR Sport Glide,/harley-davidson/fxr-sport-glide/,Cruiser,,rule
-Harley-Davidson,Eagle (unspecified),/harley-davidson/eagle-unspecified/,Cruiser,,rule
+Harley-Davidson,Eagle (unspecified),/harley-davidson/eagle-unspecified/,,,mixed or unclear (left blank)
 Harley-Davidson,Sportster XLCH 1000,/harley-davidson/sportster-xlch-1000/,Cruiser,,rule
 Suzuki,GSX-S1000,/suzuki/gsx-s1000/,Naked,,rule
 Suzuki,DR-Z400SM,/suzuki/dr-z400sm/,Supermoto,,rule
@@ -1940,20 +1940,20 @@ Suzuki,GSX-S125,/suzuki/gsx-s125/,Naked,,rule
 Suzuki,GSX-R125,/suzuki/gsx-r125/,Supersport,,rule
 Suzuki,Boulevard C109R,/suzuki/boulevard-c109r/,Cruiser,,rule
 Suzuki,DR-Z400E,/suzuki/dr-z400e/,Dual sport,,rule
-BMW,R 1100,/bmw/r-1100/,Naked,,rule
-BMW,R 80,/bmw/r-80/,Naked,,rule
-BMW,R 100,/bmw/r-100/,Naked,,rule
-BMW,K 100,/bmw/k-100/,Sport touring,,rule
-BMW,K 75,/bmw/k-75/,Sport touring,,rule
-BMW,R 850,/bmw/r-850/,Naked,,rule
-BMW,R 65,/bmw/r-65/,Naked,,rule
-BMW,R 75,/bmw/r-75/,Naked,,rule
-BMW,R 60,/bmw/r-60/,Naked,,rule
+BMW,R 1100,/bmw/r-1100/,,,mixed or unclear (left blank)
+BMW,R 80,/bmw/r-80/,,,mixed or unclear (left blank)
+BMW,R 100,/bmw/r-100/,,,mixed or unclear (left blank)
+BMW,K 100,/bmw/k-100/,,,mixed or unclear (left blank)
+BMW,K 75,/bmw/k-75/,,,mixed or unclear (left blank)
+BMW,R 850,/bmw/r-850/,,,mixed or unclear (left blank)
+BMW,R 65,/bmw/r-65/,Classic,,checked by hand
+BMW,R 75,/bmw/r-75/,Classic,,checked by hand
+BMW,R 60,/bmw/r-60/,Classic,,checked by hand
 BMW,F 800 R,/bmw/f-800-r/,Naked,,rule
 BMW,R 100 RS,/bmw/r-100-rs/,Sport touring,,rule
-BMW,R 45,/bmw/r-45/,Naked,,rule
+BMW,R 45,/bmw/r-45/,Classic,,checked by hand
 BMW,C 600 Sport,/bmw/c-600-sport/,Scooter,,rule
-BMW,R 90 S,/bmw/r-90-s/,Naked,,rule
+BMW,R 90 S,/bmw/r-90-s/,Classic,,checked by hand
 BMW,R 100 R,/bmw/r-100-r/,Naked,,rule
 BMW,C 400,/bmw/c-400/,Scooter,,rule
 BMW,K 1300 R,/bmw/k-1300-r/,Naked,,rule
@@ -1965,7 +1965,7 @@ Triumph,Bonneville T140,/triumph/bonneville-t140/,Classic,,rule
 Triumph,Twenty-One (3TA),/triumph/twenty-one-3ta/,Classic,,rule
 Triumph,Bonneville T140V,/triumph/bonneville-t140v/,Classic,,rule
 Triumph,Speed Twin (5TA),/triumph/speed-twin-5ta/,Classic,,rule
-Triumph,Bonneville T120R,/triumph/bonneville-t120r/,Modern classic,,rule
+Triumph,Bonneville T120R,/triumph/bonneville-t120r/,Classic,,checked by hand
 Triumph,Tiger 100SS (T100SS),/triumph/tiger-100ss-t100ss/,Classic,,rule
 Triumph,Thunderbird (6T),/triumph/thunderbird-6t/,Classic,,rule
 Triumph,Bonneville T140E,/triumph/bonneville-t140e/,Classic,,rule
@@ -2045,24 +2045,24 @@ Indian,FTR 1200,/indian/ftr-1200/,Flat tracker,,rule
 Indian,Pursuit Dark Horse,/indian/pursuit-dark-horse/,Bagger,Touring,rule
 Indian,Challenger Limited,/indian/challenger-limited/,Bagger,Touring,rule
 Indian,Pursuit Limited,/indian/pursuit-limited/,Bagger,Touring,rule
-Indian,Dark Horse (unspecified),/indian/dark-horse-unspecified/,Bagger,Touring,rule
-Moto Guzzi,Le Mans 850,/moto-guzzi/le-mans-850/,Café racer,,rule
+Indian,Dark Horse (unspecified),/indian/dark-horse-unspecified/,,,mixed or unclear (left blank)
+Moto Guzzi,Le Mans 850,/moto-guzzi/le-mans-850/,Café racer,Classic,checked by hand
 Moto Guzzi,Le Mans 1000,/moto-guzzi/le-mans-1000/,Café racer,,rule
-Lexmoto,XTR 125,/lexmoto/xtr-125/,Naked,,rule
+Lexmoto,XTR 125,/lexmoto/xtr-125/,,,mixed or unclear (left blank)
 Lexmoto,WY 125,/lexmoto/wy-125/,Scooter,,rule
-Lexmoto,ZN 125,/lexmoto/zn-125/,Scooter,,rule
+Lexmoto,ZN 125,/lexmoto/zn-125/,,,mixed or unclear (left blank)
 SYM,Jet 50,/sym/jet-50/,Moped (50 cc),Scooter,rule
 SYM,Jet 4 125,/sym/jet-4-125/,Scooter,,rule
 SYM,Jet 14,/sym/jet-14/,Scooter,,rule
 SYM,Mio 50,/sym/mio-50/,Moped (50 cc),Scooter,rule
 SYM,Jet 4 50,/sym/jet-4-50/,Moped (50 cc),Scooter,rule
-SYM,Husky 125,/sym/husky-125/,Naked,,rule
+SYM,Husky 125,/sym/husky-125/,Cruiser,,checked by hand
 SYM,Mio 100,/sym/mio-100/,Scooter,,rule
 BSA,Gold Star 500,/bsa/gold-star-500/,Classic,,rule
 BSA,Rocket 3,/bsa/rocket-3/,Classic,,rule
 BSA,Gold Star 650,/bsa/gold-star-650/,Classic,,rule
-Kymco,Zing 125,/kymco/zing-125/,Naked,,rule
-Kymco,Hipster 125,/kymco/hipster-125/,Naked,,rule
+Kymco,Zing 125,/kymco/zing-125/,Cruiser,,checked by hand
+Kymco,Hipster 125,/kymco/hipster-125/,Cruiser,,checked by hand
 Vespa,GTS Sei Giorni,/vespa/gts-sei-giorni/,Scooter,,rule
 Vespa,125 (unspecified),/vespa/125-unspecified/,Scooter,,rule
 Vespa,150 Super,/vespa/150-super/,Scooter,,rule
@@ -2073,13 +2073,30 @@ Hyosung,Cruise 125,/hyosung/cruise-125/,Cruiser,,rule
 Royal Enfield,Bullet 500,/royal-enfield/bullet-500/,Modern classic,,rule
 Royal Enfield,Continental GT 535,/royal-enfield/continental-gt-535/,Café racer,Modern classic,rule
 CCM,644 Dual,/ccm/644-dual/,Dual sport,,rule
-Sinnis,JS125,/sinnis/js125/,Naked,,rule
+Sinnis,JS125,/sinnis/js125/,,,mixed or unclear (left blank)
 Rieju,RS2 125,/rieju/rs2-125/,Supersport,,rule
 Scomadi,Turismo Technica 125,/scomadi/turismo-technica-125/,Scooter,,rule
 Scomadi,Turismo Technica 200,/scomadi/turismo-technica-200/,Scooter,,rule
-Qingqi,QM125,/qingqi/qm125/,Naked,,rule
+Qingqi,QM125,/qingqi/qm125/,,,mixed or unclear (left blank)
 Polaris,Victory (unspecified),/polaris/victory-unspecified/,Cruiser,,rule
 Morini,3½ (350),/morini/3-350/,Classic,,rule
 Vmoto,CPA,/vmoto/cpa/,Scooter,Electric,rule
 Niu,NQi,/niu/nqi/,Scooter,Electric,rule
 Chunfeng,Scooter,/chunfeng/scooter/,Scooter,,rule
+Harley-Davidson,Electra Glide Sport,/harley-davidson/electra-glide-sport/,Touring,,checked by hand
+Moto Guzzi,850 T (unspecified),/moto-guzzi/850-t-unspecified/,Classic,,checked by hand
+Triumph,Tiger 90 (T90),/triumph/tiger-90-t90/,Classic,,checked by hand
+Triumph,Trident T160,/triumph/trident-t160/,Classic,,checked by hand
+Triumph,Tiger Cub (T20),/triumph/tiger-cub-t20/,Classic,,checked by hand
+Harley-Davidson,Softail (unspecified),/harley-davidson/softail-unspecified/,Cruiser,,checked by hand
+Harley-Davidson,Street Rod (VRSCR),/harley-davidson/street-rod-vrscr/,Muscle,,checked by hand
+Kawasaki,ER-6f,/kawasaki/er-6f/,Supersport,,checked by hand
+KTM,990 SMT,/ktm/990-smt/,Supermoto,Sport touring,checked by hand
+Cagiva,Gran Canyon 900,/cagiva/gran-canyon-900/,Adventure,,checked by hand
+Royal Enfield,Interceptor 650,/royal-enfield/interceptor-650/,Modern classic,,checked by hand
+Ducati,SportClassic,/ducati/sportclassic/,Modern classic,,checked by hand
+Yamaha,WR125,/yamaha/wr125/,Dual sport,Supermoto,checked by hand
+KTM,EXC (unspecified),/ktm/exc-unspecified/,Dirt bike,,checked by hand
+KTM,EXC-F (unspecified),/ktm/exc-f-unspecified/,Dirt bike,,checked by hand
+KTM,SX (unspecified),/ktm/sx-unspecified/,Dirt bike,,checked by hand
+KTM,LC8 Supermoto (unspecified),/ktm/lc8-supermoto-unspecified/,Supermoto,,checked by hand

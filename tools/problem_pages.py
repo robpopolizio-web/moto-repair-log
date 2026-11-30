@@ -14,6 +14,7 @@ from collections import Counter
 from statistics import quantiles
 
 import complaint_topics as ct
+import costs
 import page_data as pd
 from site_copy import METHOD, agg_miles, fmt, join_and, low, r1, recall_index, title_case
 
@@ -283,6 +284,9 @@ def page(k, ctx, recalls):
         if len(reps) >= 20 and len(sm) >= 8:
             out["ownersNotes"].insert(1, f"**Logged repairs:** owners have logged {len(reps)} battery and charging repairs, including {pn['stator']} stators. "
                                          f"The stators with a recorded mileage were replaced between {fmt(sm[0])} and {fmt(sm[-1])} miles, so there's no set lifespan.")
+    out["costCapsule"], out["costNotes"] = costs.part_section(k)
+    out["h2"]["cost"] = {"brakes": "How Much Do Motorcycle Brake Repairs Cost?", "fuel": "How Much Does A Motorcycle Fuel Pump Cost To Replace?",
+                         "battery": "How Much Does A Motorcycle Stator Cost To Replace?", "clutch": "How Much Does A Motorcycle Clutch Cost To Replace?"}[k]
     out["faqs"] = faqs(k, out, ctx)
     desc = {"clutch": f"Find out why a motorcycle clutch slips or drags and what to check first. Plus {fmt(n)} owner complaints and {len(rec)} recalls.",
             "fuel": f"Find out what causes fuel leaks, pump faults and stalling, and what to check first. Plus {fmt(n)} owner complaints and {len(rec)} recalls.",
@@ -434,7 +438,11 @@ def hub(ctx, pages, recalls):
         "miles": miles, "milesCapsule": mcap, "total": ctx.complaints_total, "recallCount": len(recalls),
         "cards": [{"url": p["url"], "name": p["name"], "adj": p["adj"], "n": p["complaints"], "recalls": p["recallCount"], "sign": p["signs"][0]["label"],
                    "pct": p["signs"][0]["pct"]} for p in pages],
-        "h2": {"top": "What Are The Most Common Motorcycle Problems?", "parts": "Motorcycle Problems By Part",
+        "costCapsule": "**A routine motorcycle repair often costs tens or hundreds, but some parts cost thousands.** " + costs.SURVEY,
+        "shop": [{"job": j, "prices": [{"text": t, "name": costs.SRC[s][0], "url": costs.SRC[s][1]} for t, s in ps]} for j, ps in costs.SHOP],
+        "bills": [{"job": lab, **x} for lab, x in (("BMW ABS unit", costs.bills("abs", "BMW")), ("Harley-Davidson ABS unit", costs.bills("abs", "Harley-Davidson")),
+                                                    ("Fuel pump", costs.bills("pump")), ("Stator", costs.bills("stator"))) if x],
+        "h2": {"cost": "How Much Do Motorcycle Repairs Cost?", "top": "What Are The Most Common Motorcycle Problems?", "parts": "Motorcycle Problems By Part",
                "miles": "At What Mileage Do Motorcycles Start To Have Problems?", "faq": "Frequently Asked Questions"},
         "faqs": [
             {"q": "What fails most often on a motorcycle?", "a":

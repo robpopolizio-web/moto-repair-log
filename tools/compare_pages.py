@@ -270,6 +270,7 @@ def build_pair(a, b, weight, ctx):
 
     # ---------- questions
     faqs = []
+    fa, fb = ctx.brand_life(a), ctx.brand_life(b)
     if both:
         l2 = both[-1]
         n2 = (ia[l2]["tests"], ib[l2]["tests"])
@@ -277,9 +278,11 @@ def build_pair(a, b, weight, ctx):
         better = None if abs(x["ratio"] - y["ratio"]) < 0.05 else (a if x["ratio"] < y["ratio"] else b)
         far = "100,000 miles or more" if l2.startswith("100") else f"{l2} miles" if l2 != "20,000 and over" else "more than 20,000 miles"
         faqs.append({"q": f"Which lasts longer, {a} or {b}?", "a":
-                     "I can't say, because the records don't show when bikes are scrapped. "
-                     + (f"They do show that {better} motorcycles hold up better past 20,000 miles, compared with similar bikes. " if better
-                        else "They do show that both brands hold up about equally well past 20,000 miles, compared with similar bikes. ")
+                     (("They last about as long as each other. " if abs(fa["half"] - fb["half"]) < 1 else f"{a if fa['half'] > fb['half'] else b} bikes stay on the road longer. ")
+                      + f"Half of {a} motorcycles over 125 cc are off the road by {fa['half']:g} years old, against {fb['half']:g} for {b}, for any reason, including crashes and theft. "
+                      if fa and fb else "There aren't enough records to say how long each brand's bikes last. ")
+                     + (f"The records also show that {better} motorcycles hold up better past 20,000 miles, compared with similar bikes. " if better
+                        else "The records also show that both brands hold up about equally well past 20,000 miles, compared with similar bikes. ")
                      + f"Both get a long way: I have {fmt(n2[0])} {a} inspections and {fmt(n2[1])} {b} inspections at {far}. "
                      "Check a bike's service history, whatever the badge."})
     names = lambda ts: join_and([low(t["label"]) for t in ts[:4]])
@@ -293,7 +296,7 @@ def build_pair(a, b, weight, ctx):
         ans = f"On reliability, the types you can compare are too close to call: {a} and {b} score {join_and([str(t['a']) + ' and ' + str(t['b']) + ' for ' + low(t['label']) for t in types])}. "
     faqs.append({"q": f"Is it better to buy {an(a)} or {an(b)}?", "a":
                  ans + f"The highest scores are {best['a'][0]['score']} for the {link(best['a'][0])} and {best['b'][0]['score']} for the {link(best['b'][0])}. "
-                 "Ride both, and ask about servicing costs, which the records don't cover."})
+                 "Ride both, and compare servicing prices near you."})
     if len(riv) >= 3:
         more = sorted(riv, key=lambda x: abs(x["a"]["score"] - x["b"]["score"]))
         faqs.append({"q": f"Which {a} and {b} models are closest rivals?", "a":
@@ -359,7 +362,7 @@ def build(ctx):
              f"When their scores are less than {CLOSE} points apart. A gap that small is too close to matter when you choose a bike. "
              "In that case, compare the models you're considering and check each bike's service history."},
             {"q": "Do the brand comparisons include running costs?", "a":
-             "No, because I don't have reliable repair or servicing costs. "
+             "No. I have some [repair prices](/problems/#costs), but not enough to compare every pair fairly. "
              "A brand can be reliable and still cost more to service. "
              "Before you buy, ask a local dealer or mechanic for prices for the model's main services."},
         ]}

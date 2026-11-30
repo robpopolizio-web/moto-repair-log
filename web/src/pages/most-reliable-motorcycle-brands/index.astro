@@ -13,7 +13,7 @@ import { listNode, ref } from "../../lib/schema";
 const year = String(new Date().getUTCFullYear());
 const c = JSON.parse(JSON.stringify((rankings as any).brands).replaceAll("{YEAR}", year));
 const path = c.url;
-const toc = [["top", "Most reliable"], ["table", "Brands compared"], ["japanese", "Japanese brands"], ["high-mileage", "High mileage"], ["low", "Lowest scores"], ...(c.scooters.length > 1 ? [["scooters", "Scooter brands"]] : []), ["compare", "Compare two"], ["faq", "Questions"]];
+const toc = [["top", "Most reliable"], ["table", "Brands compared"], ["japanese", "Japanese brands"], ["high-mileage", "High mileage"], ["lifespan", "How long they last"], ["low", "Lowest scores"], ...(c.scooters.length > 1 ? [["scooters", "Scooter brands"]] : []), ["compare", "Compare two"], ["faq", "Questions"]];
 const schema = {
   type: "CollectionPage", crumbs: [["Most reliable motorcycle brands", path]] as [string, string][], faqs: c.faqs, mainEntity: ref(path, "#list"), published: PUBLISHED_2,
   nodes: [listNode(path, c.h1, c.rows, true)],
@@ -68,6 +68,18 @@ let no = 0;
             <caption>Failures per 100 inspections past 20,000 miles, leaving out wear items. Similar bikes are the same size, age and mileage, inspected in the same year.</caption>
             <thead><tr><th scope="col">Brand</th><th scope="col" class="r">Failed per 100</th><th scope="col" class="r">Similar bikes</th><th scope="col" class="r">Difference</th></tr></thead>
             <tbody>{c.highRows.map((x: any) => <tr><td><a href={x.url}>{x.name}</a></td><td class="r"><b>{r1(x.high.fail)}</b></td><td class="r">{r1(x.high.exp)}</td><td class="r">{pct(x.high.ratio) < 5 ? "About the same" : `${pct(x.high.ratio)}% ${x.high.ratio < 1 ? "fewer" : "more"}`}</td></tr>)}</tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="lifespan" class="part-sec">
+        <h2><span class="sec-no">{++no}</span>{c.h2.life}</h2>
+        <p class="capsule" set:html={md(c.lifeCapsule)} />
+        <div class="table-wrap wide">
+          <table class="index-table">
+            <caption>Motorcycles over 125 cc, counting from 3 years old. <a href="/about/methodology/#lifespan">How lifespans are worked out</a>.</caption>
+            <thead><tr><th scope="col">Brand</th><th scope="col" class="r">Half are gone by</th><th scope="col" class="r">Still in use at 20</th><th scope="col" class="r">Typical last mileage</th></tr></thead>
+            <tbody>{c.life.map((x: any) => <tr><td><a href={x.url}>{x.name}</a></td><td class="r"><b>{x.half} years</b></td><td class="r">{x.at20 != null ? `${x.at20}%` : ""}</td><td class="r">{n(x.miles)}</td></tr>)}</tbody>
           </table>
         </div>
       </section>

@@ -15,7 +15,7 @@ const year = String(new Date().getUTCFullYear());
 const c = JSON.parse(JSON.stringify((rankings as any).hub).replaceAll("{YEAR}", year));
 const path = c.url;
 const first = c.years[c.years.length - 1].year, last = c.years[0].year;
-const toc = [["top", "Most reliable"], ["newer", "Newer bikes"], ["sizes", "By engine size"], ["types", "By bike type"], ["high-mileage", "High mileage"], ["years", "Every year"], ["low", "Lowest scores"], ["faq", "Questions"]];
+const toc = [["top", "Most reliable"], ["newer", "Newer bikes"], ["sizes", "By engine size"], ["types", "By bike type"], ["high-mileage", "High mileage"], ["lifespan", "How long they last"], ["years", "Every year"], ["low", "Lowest scores"], ["faq", "Questions"]];
 const schema = {
   type: "CollectionPage", crumbs: [["Most reliable motorcycles", path]] as [string, string][], faqs: c.faqs, mainEntity: ref(path, "#list"), published: PUBLISHED_2,
   nodes: [listNode(path, c.h1, c.rows, true)],
@@ -73,6 +73,19 @@ let no = 0;
             <tbody>{c.high.map((x: any) => <tr><td><a href={x.url}>{x.name}</a></td><td class="r"><b>{x.fail}</b></td><td class="r">{x.exp}</td><td class="r">{n(x.hiTests)}</td></tr>)}</tbody>
           </table>
         </div>
+      </section>
+
+      <section id="lifespan" class="part-sec">
+        <h2><span class="sec-no">{++no}</span>{c.h2.life}</h2>
+        <p class="capsule" set:html={md(c.lifeCapsule)} />
+        <div class="table-wrap wide">
+          <table class="index-table">
+            <caption>Worked out from inspection records (2005 to 2025) covering {n(c.lifeBikes)} bikes, counting from 3 years old. A bike counts as gone after 6 years without an inspection.</caption>
+            <thead><tr><th scope="col">Engine size</th><th scope="col" class="r">Half are gone by</th><th scope="col" class="r">Still in use at 20</th><th scope="col" class="r">Typical last mileage</th><th scope="col" class="r">1 in 10 passed</th></tr></thead>
+            <tbody>{c.life.map((x: any) => <tr><td>{x.label}</td><td class="r"><b>{x.half} years</b></td><td class="r">{x.at20}%</td><td class="r">{n(x.miles)}</td><td class="r">{n(x.top)}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <p>About 12% of bikes that go 6 years without an inspection come back later, so real lifespans are probably a little longer. See <a href="/about/methodology/#lifespan">how lifespans are worked out</a>.</p>
       </section>
 
       <section id="years" class="part-sec">

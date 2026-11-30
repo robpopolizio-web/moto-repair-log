@@ -16,7 +16,7 @@ const schema = {
   nodes: [listNode(path, "Motorcycle problems by part", c.cards.map((x: any) => ({ url: x.url, name: x.name })))],
 };
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-const toc = [["top", "Most common"], ["parts", "By part"], ["miles", "By mileage"], ["faq", "Questions"]];
+const toc = [["top", "Most common"], ["parts", "By part"], ["miles", "By mileage"], ["costs", "Repair costs"], ["faq", "Questions"]];
 ---
 <Base title={c.title} description={c.description} path={path} schema={schema} ogType="website" bodyClass="page type-page" skipTo="#article">
 <main id="article">
@@ -72,7 +72,26 @@ const toc = [["top", "Most common"], ["parts", "By part"], ["miles", "By mileage
         <p>To see how one bike does at each mileage, <a href="/#find">search for it</a>. You can also see <a href="/most-reliable-motorcycles/#high-mileage">the best motorcycles for high mileage</a>.</p>
       </section>
 
-      <Faq faqs={c.faqs} no={4} title={c.h2.faq} />
+      <section id="costs" class="part-sec">
+        <h2><span class="sec-no">4</span>{c.h2.cost}</h2>
+        <p class="capsule" set:html={md(c.costCapsule)} />
+        <div class="table-wrap wide">
+          <table class="index-table">
+            <caption>What owners said they paid or were quoted, in dollars, including labour. I read each bill or quote in their complaints. They go back to 2005 or so and aren't adjusted for inflation.</caption>
+            <thead><tr><th scope="col">Replacing or repairing</th><th scope="col" class="r">Typical</th><th scope="col" class="r">Range</th><th scope="col" class="r">Owners</th></tr></thead>
+            <tbody>{c.bills.map((x: any) => <tr><td>{x.job}</td><td class="r"><b>${n(x.median)}</b></td><td class="r">${n(x.low)} to ${n(x.high)}</td><td class="r">{x.n}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <div class="table-wrap wide">
+          <table class="index-table">
+            <caption>Prices from workshops' own lists, checked in November 2026. They're in each workshop's own currency. What's included varies, so check the list before you compare.</caption>
+            <thead><tr><th scope="col">Job</th><th scope="col">Price</th></tr></thead>
+            <tbody>{c.shop.map((x: any) => <tr><td>{x.job}</td><td>{x.prices.map((p: any, i: number) => <Fragment>{i > 0 && "; "}{p.text} (<a href={p.url} rel="noopener">{p.name}</a>)</Fragment>)}</td></tr>)}</tbody>
+          </table>
+        </div>
+      </section>
+
+      <Faq faqs={c.faqs} no={5} title={c.h2.faq} />
       <p class="sources-line">Compare these problems between brands on the <a href="/compare/">brand comparison pages</a>, or read <a href="/about/methodology/">how the records are counted</a>.</p>
     </article>
   </div>

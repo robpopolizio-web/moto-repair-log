@@ -30,7 +30,7 @@ const schema = {
       measurementTechnique: "Inspection failures compared with motorcycles of the same engine size, age and mileage, tested in the same years" },
   ],
 };
-const toc = [["definition", "What counts"], ["sources", "Sources"], ["inspections", "Inspections"], ["same-mileage", "Like-for-like comparison"], ["score", "Reliability score"], ["sample-size", "Sample sizes"], ["recalls", "Recalls"], ["complaints", "Complaints"], ["owners", "Owner log"], ["models", "Matching models"], ["types", "Bike types"], ["yearly", "Rankings and years"], ["comparisons", "Brand comparisons"], ["faq", "Questions"]];
+const toc = [["definition", "What counts"], ["sources", "Sources"], ["inspections", "Inspections"], ["same-mileage", "Like-for-like comparison"], ["score", "Reliability score"], ["sample-size", "Sample sizes"], ["recalls", "Recalls"], ["complaints", "Complaints"], ["owners", "Owner log"], ["models", "Matching models"], ["types", "Bike types"], ["yearly", "Rankings and years"], ["comparisons", "Brand comparisons"], ["lifespan", "Lifespans"], ["costs", "Repair costs"], ["faq", "Questions"]];
 const untyped = (models as any[]).filter((m) => !m.types.length).length;
 ---
 <Base title="How We Measure Motorcycle Reliability" description="The definition of reliability, every data source and what it measures, sample-size rules, and how each figure is calculated. See every sum." path={path} schema={schema} skipTo="#article">
@@ -153,7 +153,7 @@ const untyped = (models as any[]).filter((m) => !m.types.length).length;
         <p><strong>A yearly score only uses inspections from that calendar year.</strong> It leaves out routine upkeep, and compares each bike with others of the same engine size, age and mileage inspected in the same year. 50 is the typical motorcycle with at least 1,000 inspections that year. Thin records lean on the brand, as they do in the main score, and a bike needs 500 inspections that year to be ranked. Recalls and the separate high-mileage part aren't counted, so a yearly score can differ from the main one.</p>
         <p><strong>Small changes from one year to the next may just be chance.</strong> The bikes being inspected also change every year. Test rules changed in 2012 and 2018, so failure rates before and after those changes can't be compared. 2005 isn't included, because its records only cover part of the year.</p>
         <p><strong>Each year page also follows the bikes first registered that year</strong> through every inspection since. A model needs at least 300 of those inspections, and at least 15 models must qualify for the list to appear. Small samples are pulled toward the result for similar bikes before they're ranked.</p>
-        <p><strong>High mileage is also shown in steps</strong>: 40,000 to 60,000 miles, 60,000 to 80,000, 80,000 to 100,000, and 100,000 and over. A step needs at least 300 inspections to be shown. Readings of 200,000 miles or more are left out, because many are typing errors. The records don't show when a bike is scrapped, so they can't give an average lifespan. Bikes that reach high mileage have often been well looked after.</p>
+        <p><strong>High mileage is also shown in steps</strong>: 40,000 to 60,000 miles, 60,000 to 80,000, 80,000 to 100,000, and 100,000 and over. A step needs at least 300 inspections to be shown. Readings of 200,000 miles or more are left out, because many are typing errors. These steps don't show how long bikes last, which is <a href="#lifespan">worked out separately</a>. Bikes that reach high mileage have often been well looked after.</p>
       </section>
 
       <section id="comparisons" class="part-sec">
@@ -168,7 +168,21 @@ const untyped = (models as any[]).filter((m) => !m.types.length).length;
         <p><strong>The comparisons don't cover repair costs</strong>, comfort or how a bike rides.</p>
       </section>
 
-      <Faq faqs={faqs} no={14} />
+      <section id="lifespan" class="part-sec">
+        <h2><span class="sec-no">14</span>How lifespans are worked out</h2>
+        <p><strong>Each bike has the same anonymous ID in every year's inspections</strong>, so I can follow it from its first inspection on record to its last. At each age, I divide the bikes that left the road by the bikes still being followed. Together, those rates show the age when half are gone. The results start at 3 years old, when inspections usually begin, and stop at 38, because older bikes can be exempt.</p>
+        <p><strong>A bike counts as gone after 6 years without an inspection.</strong> About 12% of bikes away that long come back later, so real lifespans are probably a little longer. That's also why the results only count bikes that left by 2019.</p>
+        <p><strong>This isn't how long an engine lasts.</strong> Bikes leave the road when they're worn out, but also when they're crashed, stolen, exported or put into storage. Mileage is the last reading before a bike left, weighted by how many leave at each age. A lifespan is only shown when at least 300 bikes have left the road. I don't show lifespans for single models, because a few older bikes recorded under a similar name can distort them.</p>
+        <p><strong>I checked it against the official vehicle register.</strong> For all sizes together, half of bikes are no longer taxed for the road by 10.7 years old, against 12 in the inspections. Bikes stored off the road can stay on the register for decades, so counting them too makes lifespans look much longer.</p>
+      </section>
+
+      <section id="costs" class="part-sec">
+        <h2><span class="sec-no">15</span>Where repair costs come from</h2>
+        <p><strong>Owners' bills:</strong> I read each amount in the owner complaints myself. I only use a full price for one job, including labour. That rules out parts on their own, crash damage, towing, fines, bike prices and duplicate complaints. A job needs at least five bills or quotes. The samples are small, the prices aren't adjusted for inflation, and owners who complain may have paid more than usual.</p>
+        <p><strong>Published prices:</strong> these come from workshops' own price lists, and each links to its source. Estimates from articles are labelled as estimates. Prices from different countries are never averaged together.</p>
+      </section>
+
+      <Faq faqs={faqs} no={16} />
     </article>
   </div>
 </main>
