@@ -1,0 +1,14 @@
+---
+// How a group of bikes does as the miles build, against bikes of the same size, age and mileage.
+import { n, r1 } from "../lib/fmt";
+interface Row { label: string; tests: number; fail: number; exp: number }
+interface Props { rows: Row[]; caption: string }
+const { rows, caption } = Astro.props;
+---
+<div class="table-wrap wide">
+  <table class="index-table">
+    <caption>{caption}</caption>
+    <thead><tr><th scope="col">Miles</th><th scope="col" class="r">Inspections</th><th scope="col" class="r">Failed per 100</th><th scope="col" class="r">Similar bikes</th></tr></thead>
+    <tbody>{rows.map((h) => <tr><td>{h.label}</td><td class="r">{n(h.tests)}</td><td class="r"><b>{r1(h.fail)}</b></td><td class="r">{r1(h.exp)}</td></tr>)}</tbody>
+  </table>
+</div>

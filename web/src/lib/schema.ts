@@ -53,6 +53,7 @@ export interface PageSchema {
   about?: object;
   mainEntity?: object;
   nodes?: object[];
+  published?: string;   // for pages added after launch
 }
 
 export function buildGraph(path: string, title: string, description: string, p: PageSchema) {
@@ -61,7 +62,7 @@ export function buildGraph(path: string, title: string, description: string, p: 
     "@context": "https://schema.org",
     "@graph": [
       { "@type": p.type ?? "WebPage", ...ref(path), url: abs(path), name: title, description, inLanguage: "en",
-        isPartOf: WEBSITE, publisher: ORG, datePublished: stamp(PUBLISHED), dateModified: stamp(UPDATED),
+        isPartOf: WEBSITE, publisher: ORG, datePublished: stamp(p.published ?? PUBLISHED), dateModified: stamp(UPDATED),
         ...(crumbs.length ? { breadcrumb: ref(path, "#breadcrumb") } : {}),
         ...(p.about ? { about: p.about } : {}), ...(p.mainEntity ? { mainEntity: p.mainEntity } : {}) },
       ...(p.nodes ?? []),

@@ -1,0 +1,116 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHead from "../../components/PageHead.astro";
+import Faq from "../../components/Faq.astro";
+import MiniRanks from "../../components/MiniRanks.astro";
+import ScoreRank from "../../components/ScoreRank.astro";
+import rankings from "../../data/rankings.json";
+import { md } from "../../lib/md";
+import { n, r1, PUBLISHED_2, UPDATED_TEXT } from "../../lib/fmt";
+import { listNode, ref } from "../../lib/schema";
+
+export function getStaticPaths() {
+  return (rankings as any).years.map((y: any) => ({ params: { year: String(y.year) }, props: { y } }));
+}
+const { y } = Astro.props as { y: any };
+const path = y.url;
+const hub = (rankings as any).hub.url;
+const toc = [["top", "Most reliable"], ...(y.held.length ? [["held", `${y.year} bikes since`]] : []), ["sizes", "By engine size"], ["brands", "Brands"], ["fails", "What failed"], ["low", "Lowest scores"], ["faq", "Questions"]];
+const schema = {
+  type: "CollectionPage", crumbs: [["Most reliable motorcycles", hub], [String(y.year), path]] as [string, string][], faqs: y.faqs, mainEntity: ref(path, "#list"), published: PUBLISHED_2,
+  nodes: [listNode(path, y.h1, y.rows, true)],
+};
+let no = 0;
+---
+<Base title={y.title} description={y.description} path={path} schema={schema} ogType="website" bodyClass="page type-page" skipTo="#article">
+<main id="article">
+  <PageHead crumbs={[{ label: "Home", href: "/" }, { label: "Most reliable motorcycles", href: hub }, { label: String(y.year) }]} h1={y.h1} byline={`Updated ${UPDATED_TEXT} · ${n(y.tests)} inspections in ${y.year}`}>
+    <aside class="plate" aria-label={`${y.year} at a glance`}>
+      <p class="plate-model"><span class="nb">{y.year}</span></p>
+      <dl>
+        <div><dt>Highest score</dt><dd>{y.rows[0].name} ({y.rows[0].score})</dd></div>
+        <div><dt>Top brand</dt><dd>{y.brands[0].name} ({y.brands[0].score})</dd></div>
+        <div><dt>Motorcycles ranked</dt><dd class="num">{n(y.rows.length)}</dd></div>
+        <div><dt>Failed, all bikes</dt><dd>{r1(y.failRate)} in every 100</dd></div>
+        {y.miles && <div><dt>Typical mileage</dt><dd class="num">{n(Math.round(y.miles / 100) * 100)} miles</dd></div>}
+      </dl>
+    </aside>
+  </PageHead>
+  <div class="doc doc-hub">
+    <nav class="toc-rail" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ol>{toc.map(([id, l], i) => <li><a href={`#${id}`}><b>{i + 1}</b>{l}</a></li>)}</ol>
+    </nav>
+    <article class="body">
+      <section id="top" class="part-sec">
+        <h2><span class="sec-no">{++no}</span>{y.h2.top}</h2>
+        <p class="capsule" set:html={md(y.capsule)} />
+        <ScoreRank rows={y.rows} no={1} id="ranking" title={`Motorcycles ranked by their ${y.year} reliability score`} label={`Motorcycles ranked by their ${y.year} reliability score, best first`} unit="motorcycles" limit={20}
+          source={`Roadworthiness inspections carried out in ${y.year}, leaving out wear items. Motorcycles over 125 cc with at least 500 inspections that year. Recalls and high mileage count toward the main score, but not this one.`} />
+        {y.paras.map((p: string) => <p set:html={md(p)} />)}
+        <p>Compare with the {[y.prev, y.next].filter(Boolean).map((x: number, i: number) => <Fragment>{i > 0 && " and "}<a href={`${hub}${x}/`}>{x} ranking</a></Fragment>)}{y.prev && y.next ? ". Those scores are worked out the same way." : ". Its scores are worked out the same way."}</p>
+      </section>
+
+      {y.held.length > 0 && (
+        <section id="held" class="part-sec">
+          <h2><span class="sec-no">{++no}</span>{y.h2.held}</h2>
+          <p class="capsule" set:html={md(y.heldCapsule)} />
+          <div class="table-wrap wide">
+            <table class="index-table">
+              <caption>Bikes first registered in {y.year}: failures per 100 inspections since then, leaving out wear items, with the best record against similar bikes first.</caption>
+              <thead><tr><th scope="col">Motorcycle</th><th scope="col" class="r">Failed per 100</th><th scope="col" class="r">Similar bikes</th><th scope="col" class="r">Inspections</th></tr></thead>
+              <tbody>{y.held.map((x: any) => <tr><td><a href={x.url}>{x.name}</a></td><td class="r"><b>{r1(x.fail)}</b></td><td class="r">{r1(x.exp)}</td><td class="r">{n(x.tests)}</td></tr>)}</tbody>
+            </table>
+          </div>
+          {y.heldLow.length > 0 && <p><strong>Check these more carefully:</strong> compared with similar bikes, the worst records belong to {y.heldLow.map((x: any, i: number) => <Fragment>{i > 0 && (i === y.heldLow.length - 1 ? " and " : ", ")}the <a href={x.url}>{x.name}</a> ({r1(x.fail)} against {r1(x.exp)})</Fragment>)}.</p>}
+        </section>
+      )}
+
+      <section id="sizes" class="part-sec">
+        <h2><span class="sec-no">{++no}</span>{y.h2.sizes}</h2>
+        <p>These are the highest {y.year} scores in each engine size. Every bike is compared with others of its size, so a small bike's score doesn't suffer just because small bikes fail inspections more often.</p>
+        <MiniRanks groups={y.sizes.map((s: any) => ({ title: s.label, rows: s.rows }))} />
+      </section>
+
+      <section id="brands" class="part-sec">
+        <h2><span class="sec-no">{++no}</span>{y.h2.brands}</h2>
+        <p class="capsule" set:html={md(y.brandsCapsule)} />
+        <div class="table-wrap wide">
+          <table class="index-table">
+            <caption>Average {y.year} score for each brand's motorcycles over 125 cc. Models with more inspections count for more.</caption>
+            <thead><tr><th scope="col">Brand</th><th scope="col" class="r">{y.year} score</th><th scope="col" class="r">Models</th><th scope="col" class="r">Inspections</th></tr></thead>
+            <tbody>{y.brands.map((x: any) => <tr><td><a href={x.url}>{x.name}</a></td><td class="r sc"><b>{x.score}</b></td><td class="r">{x.models}</td><td class="r">{n(x.tests)}</td></tr>)}</tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="fails" class="part-sec">
+        <h2><span class="sec-no">{++no}</span>{y.h2.fails}</h2>
+        <p class="capsule" set:html={md(y.failCapsule)} />
+        <div class="table-wrap wide">
+          <table class="index-table">
+            <caption>Failures per 100 motorcycle and scooter inspections in {y.year}, including wear items. A bike can fail in more than one area.</caption>
+            <thead><tr><th scope="col">Area</th><th scope="col" class="r">Failed per 100</th></tr></thead>
+            <tbody>{y.cats.map((x: any) => <tr><td>{x.label}</td><td class="r"><b>{r1(x.rate)}</b></td></tr>)}</tbody>
+          </table>
+        </div>
+        <p>To find out what causes these faults and what to check, see <a href="/problems/">common motorcycle problems</a>.</p>
+      </section>
+
+      <section id="low" class="part-sec">
+        <h2><span class="sec-no">{++no}</span>{y.h2.low}</h2>
+        <MiniRanks groups={[{ title: `Lowest ${y.year} scores, over 125 cc`, rows: y.low }]} />
+      </section>
+
+      <Faq faqs={y.faqs} no={++no} title={y.h2.faq} />
+      <nav class="year-nav" aria-label="Other years">
+        {y.prev ? <a href={`${hub}${y.prev}/`}>← {y.prev} ranking</a> : <span></span>}
+        <a href={`${hub}#years`}>All years</a>
+        {y.next ? <a href={`${hub}${y.next}/`}>{y.next} ranking →</a> : <span></span>}
+      </nav>
+      <p class="sources-line">For all years together, see the <a href={hub}>most reliable motorcycles</a>. The methodology page explains <a href="/about/methodology/#yearly">how yearly scores work</a>.</p>
+    </article>
+  </div>
+</main>
+<Fragment slot="scripts"><script src="/js/pages.js?v=2" is:inline defer></script><script src="/js/score.js" is:inline defer></script></Fragment>
+</Base>

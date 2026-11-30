@@ -2,7 +2,7 @@
 import { esc } from "./md";
 import { n } from "./fmt";
 
-export interface RankRow { name: string; url: string; score: number | null; conf?: string | null; own?: boolean; classic?: boolean; tests?: number }
+export interface RankRow { name: string; url: string; score: number | null; conf?: string | null; own?: boolean; classic?: boolean; tests?: number; s?: string; types?: string[] }
 
 export const METHOD_URL = "/about/methodology/#score";
 
@@ -17,7 +17,7 @@ export function rankHtml(rows: RankRow[], opts: { label: string; limit?: number;
   const li = (r: RankRow, i: number) => {
     const lo = r.conf === "low";
     const tip = `${r.score} out of 100 · ${confText(r.conf)}${r.tests ? ` · ${n(r.tests)} inspections` : ""}${r.classic ? " · Classic" : ""}`;
-    return `<li><a class="sr-row" href="${esc(r.url)}" data-tip="${esc(tip)}">`
+    return `<li${r.s != null ? ` data-s="${esc(r.s)}" data-types="${esc((r.types ?? []).join(" "))}"` : ""}><a class="sr-row" href="${esc(r.url)}" data-tip="${esc(tip)}">`
       + `<span class="sr-no">${i + 1}</span>`
       + `<span class="sr-name">${esc(r.name)}${r.classic ? ` <span class="sr-tag">Classic</span>` : ""}</span>`
       + `<span class="sr-track" aria-hidden="true"><i class="${lo ? "lo" : ""}" style="--v:${r.score}%"></i></span>`

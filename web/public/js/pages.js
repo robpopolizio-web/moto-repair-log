@@ -67,31 +67,32 @@ if($("fig-parts")){
 }
 if($("fig-miles")){milesChart($("fig-miles"),[7.6,11.3,15.8,21.3,24.0],[7.2,9.4,12.0,16.1,19.7])}
 
-/* model index tables (brand and type pages): rows are in the HTML; this adds filter, chips, sort and "show all" */
-document.querySelectorAll("[data-index]").forEach(function(wrap){
-  var table=wrap.querySelector("table"),tb=table.querySelector("tbody"),rows=[].slice.call(tb.rows);
-  var q=wrap.querySelector("input[type=search]"),chips=wrap.querySelector(".chips"),more=wrap.querySelector(".more-btn"),count=wrap.querySelector(".index-count");
-  var LIMIT=+wrap.dataset.limit||25,all=false,type="",sortK=null,dir=1;
-  if(chips){chips.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){type=b.dataset.type;chips.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});draw()})})}
-  function key(r,k){var v=r.dataset[k];if(k==="m")return v;return v===""||v==null?null:+v}
+/* brand pages: search and bike type filters for the ranking. Every model is already in the HTML,
+   so without JavaScript the lists and their "show all" buttons still work. */
+document.querySelectorAll("[data-ranksearch]").forEach(function(wrap){
+  var q=wrap.querySelector("input[type=search]"),chips=wrap.querySelectorAll(".chips button"),cta=wrap.querySelector("[data-searchall]");
+  var items=[].slice.call(wrap.querySelectorAll("li[data-s]")),folds=[].slice.call(wrap.querySelectorAll("details"));
+  var count=wrap.querySelector(".index-count"),gaps=wrap.querySelectorAll("[data-nomatch]"),type="",was=null;
+  function pick(t){type=t;chips.forEach(function(b){b.setAttribute("aria-pressed",b.dataset.type===t?"true":"false")})}
   function draw(){
-    var text=q?q.value.toLowerCase().replace(/[^a-z0-9]/g,""):"";
-    var vis=rows.filter(function(r){return(!type||(" "+r.dataset.types+" ").indexOf(" "+type+" ")>=0)&&(!text||r.dataset.s.indexOf(text)>=0)});
-    if(sortK){vis.sort(function(a,b){var va=key(a,sortK),vb=key(b,sortK);if(sortK==="m")return dir*String(va).localeCompare(String(vb));if(va==null&&vb==null)return 0;if(va==null)return 1;if(vb==null)return -1;return dir*(va-vb)})}
-    var show=all||text?vis:vis.slice(0,LIMIT);
-    rows.forEach(function(r){r.hidden=true});
-    show.forEach(function(r){r.hidden=false;tb.appendChild(r)});
-    if(count)count.textContent="Showing "+show.length+" of "+vis.length+" models";
-    if(more){more.hidden=show.length>=vis.length;more.textContent="Show all "+vis.length+" models"}
+    var text=q.value.toLowerCase().replace(/[^a-z0-9]/g,""),on=!!(text||type),n=0;
+    items.forEach(function(li){
+      var ok=(!type||(" "+li.dataset.types+" ").indexOf(" "+type+" ")>=0)&&(!text||li.dataset.s.indexOf(text)>=0);
+      li.hidden=!ok;if(ok)n++;
+    });
+    if(on&&!was)was=folds.map(function(d){return d.open});
+    folds.forEach(function(d,i){if(on){d.open=true;d.hidden=!d.querySelector("li[data-s]:not([hidden])")}else{d.hidden=false;if(was)d.open=was[i]}});
+    if(!on)was=null;
+    count.textContent=on?"Showing "+n+" of "+items.length+" models":items.length+" models";
+    gaps.forEach(function(g){g.hidden=n>0});
   }
-  table.querySelectorAll("thead th[data-sort]").forEach(function(th){
-    var b=document.createElement("button");b.type="button";b.textContent=th.textContent;th.textContent="";th.appendChild(b);
-    b.addEventListener("click",function(){var k=th.dataset.sort;if(sortK===k)dir=-dir;else{sortK=k;dir=(k==="m"||k==="d")?1:-1}
-      table.querySelectorAll("thead th[data-sort]").forEach(function(o){o.setAttribute("aria-sort",o===th?(dir===1?"ascending":"descending"):"none")});draw()});
+  chips.forEach(function(b){b.addEventListener("click",function(){pick(b.dataset.type);draw()})});
+  q.addEventListener("input",draw);
+  if(cta)cta.addEventListener("click",function(e){
+    e.preventDefault();q.value="";pick("");draw();
+    folds.forEach(function(d){d.open=true});
+    q.focus({preventScroll:true});
+    wrap.querySelector(".index-tools").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"center"});
   });
-  if(q)q.addEventListener("input",draw);
-  if(more)more.addEventListener("click",function(){all=true;draw()});
-  wrap.classList.add("js");
-  draw();
 });
 })();

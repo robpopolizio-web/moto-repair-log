@@ -195,3 +195,44 @@ a{text-decoration-line:underline}
 .type-page .unranked{margin:0 0 28px}
 .type-page .hm-list{margin:0 0 22px;padding-left:1.2em;list-style:disc}
 .type-page .hm-list li{margin:0 0 8px}
+
+/* brand rankings: search and filters above the list, button below it */
+.rank-search [hidden]{display:none!important}
+.rank-search .index-tools{margin:18px 0 10px;scroll-margin-top:90px}
+.rank-search .index-count{flex:1 0 100%;margin:0!important;font-size:14px!important;color:var(--ink-2)}
+.rank-search .no-match{margin:18px 0!important}
+.rank-cta{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin:22px 0 34px}
+.rank-cta p{margin:0!important}
+a.more-btn{display:inline-block;text-decoration:none}
+.body a.more-btn,.body a.more-btn:hover{color:#fff}
+
+/* small ranked cards: engine sizes, best and worst models */
+.mini-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:26px 34px;margin:22px 0 34px}
+.mini h3{margin:0 0 8px;font-size:17px}
+.mini ol{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
+.mini li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:9px 0;border-bottom:1px solid var(--rule)}
+.mini li a{font-weight:650;text-decoration:none}
+.mini li a:hover{color:var(--blue);text-decoration:underline}
+.mini li b{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* comparison tables: the higher score is bold */
+.vs-table td.win{font-weight:850;color:var(--blue)}
+.vs-table td small{display:block;font-size:12.5px;font-weight:400;color:var(--ink-2)}
+.year-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin:8px 0 26px}
+.year-nav a{font-weight:700}
+
+/* part problem pages */
+.symptoms td:first-child{font-weight:650}
+.warn{margin:18px 0 26px!important;padding:14px 16px;background:#fff;border:2px solid var(--amber)}
+.sign-list{list-style:none;margin:18px 0 26px;padding:0}
+.sign-list li{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,38%) 3.4em;gap:14px;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule)}
+.sign-list .bar{position:relative;height:10px;background:rgba(18,20,24,.08)}
+.sign-list .bar i{position:absolute;left:0;top:0;bottom:0;width:var(--v);background:var(--blue)}
+.sign-list b{text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:700px){
+  .sign-list li{grid-template-columns:minmax(0,1fr) 3.4em}
+  .sign-list .bar{grid-column:1/-1;grid-row:2}
+}
+
+/* space between a number column and the text column after it */
+.index-table td.r+td:not(.r),.index-table th.r+th:not(.r){padding-left:26px}

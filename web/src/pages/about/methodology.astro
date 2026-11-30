@@ -30,7 +30,8 @@ const schema = {
       measurementTechnique: "Inspection failures compared with motorcycles of the same engine size, age and mileage, tested in the same years" },
   ],
 };
-const toc = [["definition", "What counts"], ["sources", "Sources"], ["inspections", "Inspections"], ["same-mileage", "Like-for-like comparison"], ["score", "Reliability score"], ["sample-size", "Sample sizes"], ["recalls", "Recalls"], ["complaints", "Complaints"], ["owners", "Owner log"], ["models", "Matching models"], ["types", "Bike types"], ["faq", "Questions"]];
+const toc = [["definition", "What counts"], ["sources", "Sources"], ["inspections", "Inspections"], ["same-mileage", "Like-for-like comparison"], ["score", "Reliability score"], ["sample-size", "Sample sizes"], ["recalls", "Recalls"], ["complaints", "Complaints"], ["owners", "Owner log"], ["models", "Matching models"], ["types", "Bike types"], ["yearly", "Rankings and years"], ["comparisons", "Brand comparisons"], ["faq", "Questions"]];
+const untyped = (models as any[]).filter((m) => !m.types.length).length;
 ---
 <Base title="How We Measure Motorcycle Reliability" description="The definition of reliability, every data source and what it measures, sample-size rules, and how each figure is calculated. See every sum." path={path} schema={schema} skipTo="#article">
 <main id="article">
@@ -124,6 +125,11 @@ const toc = [["definition", "What counts"], ["sources", "Sources"], ["inspection
       <section id="complaints" class="part-sec">
         <h2><span class="sec-no">8</span>How owner complaints are used</h2>
         <p>Owners can report a safety problem to their safety regulator. Nobody checks these reports, so I use them as early warnings and always label them "reported". Personal details like the VIN, city or dealer are never copied.</p>
+        <p><strong>Each complaint counts once</strong> on a model, brand or bike type page, even if it matches several versions of a bike. The number of owner reports or records on a brand page is its complaints plus the repairs its owners have logged.</p>
+        <h3 class="sub-h" id="complaint-topics">How complaints are sorted by part</h3>
+        <p>Most pages use the categories owners choose when they report a problem. The <a href="/problems/">part problem pages</a> are stricter. A program reads each complaint and counts it only if the text says the part itself failed, so "I pulled in the clutch" doesn't count as a clutch problem. It also leaves out different parts with similar names, such as the starter clutch and the brake light. Electric bikes are left out of the battery guide, because their main battery does a different job.</p>
+        <p><strong>It isn't perfect.</strong> I read random samples of 40 complaints for each part by hand, and at least 37 in every 40 were sorted correctly. The labels for what went wrong had a lighter check, so treat those percentages as approximate.</p>
+        <p><strong>Bikes are ranked by the share of their own complaints that are about the part</strong>, not by how many they have. A bike needs at least 10 complaints, with at least 4 about the part, and a share at least twice the average. Small numbers are pulled toward the average: I add 20 complaints at the average rate before ranking. The percentages shown are the bike's real figures. None of this is a failure rate, because nobody reports the bikes that had no problem.</p>
       </section>
 
       <section id="owners" class="part-sec">
@@ -138,12 +144,33 @@ const toc = [["definition", "What counts"], ["sources", "Sources"], ["inspection
 
       <section id="types" class="part-sec">
         <h2><span class="sec-no">11</span>How bike types are assigned</h2>
-        <p>Each model gets one or two of {(site as any).typeCount} <a href="/types/">bike types</a>, from how it's sold and what it's built for. A model that fits two groups, like a bagger that is also a touring bike, appears on both pages.</p>
+        <p>Each model gets one or two of {(site as any).typeCount} <a href="/types/">bike types</a>, from how it's sold and what it's built for. A model that fits two groups appears on both pages. The exception is baggers, which have their own page and aren't on the touring page. {n(untyped)} models don't have a type yet, so they aren't on the type pages. The main and yearly rankings still include the motorcycles among them.</p>
       </section>
 
-      <Faq faqs={faqs} no={12} />
+      <section id="yearly" class="part-sec">
+        <h2><span class="sec-no">12</span>How the rankings and yearly scores work</h2>
+        <p><strong>The <a href="/most-reliable-motorcycles/">main ranking</a> uses the reliability score.</strong> To be ranked, a motorcycle needs to be over 125 cc, have fewer than half its inspections on bikes built before 1990, and have at least 500 inspections of its own. Motorcycles of 125 cc and under have their own list. Scooters, step-throughs, three-wheelers, sidecar outfits and records that mix several models are left out. A "newer" bike is one with at least half its inspections on bikes first registered in 2016 or later.</p>
+        <p><strong>A yearly score only uses inspections from that calendar year.</strong> It leaves out routine upkeep, and compares each bike with others of the same engine size, age and mileage inspected in the same year. 50 is the typical motorcycle with at least 1,000 inspections that year. Thin records lean on the brand, as they do in the main score, and a bike needs 500 inspections that year to be ranked. Recalls and the separate high-mileage part aren't counted, so a yearly score can differ from the main one.</p>
+        <p><strong>Small changes from one year to the next may just be chance.</strong> The bikes being inspected also change every year. Test rules changed in 2012 and 2018, so failure rates before and after those changes can't be compared. 2005 isn't included, because its records only cover part of the year.</p>
+        <p><strong>Each year page also follows the bikes first registered that year</strong> through every inspection since. A model needs at least 300 of those inspections, and at least 15 models must qualify for the list to appear. Small samples are pulled toward the result for similar bikes before they're ranked.</p>
+        <p><strong>High mileage is also shown in steps</strong>: 40,000 to 60,000 miles, 60,000 to 80,000, 80,000 to 100,000, and 100,000 and over. A step needs at least 300 inspections to be shown. Readings of 200,000 miles or more are left out, because many are typing errors. The records don't show when a bike is scrapped, so they can't give an average lifespan. Bikes that reach high mileage have often been well looked after.</p>
+      </section>
+
+      <section id="comparisons" class="part-sec">
+        <h2><span class="sec-no">13</span>How brands are compared</h2>
+        <p><strong>Brands build different kinds of bike, so a brand's overall score isn't enough.</strong> The <a href="/compare/">brand comparisons</a> only cover motorcycles over 125 cc built mostly since 1990, using the same rule as the rankings. They look at them in three ways:</p>
+        <ul class="rules">
+          <li><strong>All of them:</strong> the average score, where models with more inspections count for more.</li>
+          <li><strong>The same types of bike:</strong> a type is compared when each brand has at least two scored models of it. Each type counts equally in the overall average.</li>
+          <li><strong>Rival models:</strong> up to six pairs of the same type, with engines within 15% of each other. Their average first registration years must be no more than six years apart. The pairs with the most inspections come first, and each model is used once.</li>
+        </ul>
+        <p><strong>A gap of less than 3 points is too close to call.</strong> When at least two types can be compared, the verdict is based on those types. Otherwise it's based on all of each brand's bikes. If the same types favour one brand and all bikes favour the other, the page says it depends. I only compare popular brands that people often search for together, and only when the records have enough similar bikes from both.</p>
+        <p><strong>The comparisons don't cover repair costs</strong>, comfort or how a bike rides.</p>
+      </section>
+
+      <Faq faqs={faqs} no={14} />
     </article>
   </div>
 </main>
-<script slot="scripts" src="/js/pages.js" is:inline defer></script>
+<script slot="scripts" src="/js/pages.js?v=2" is:inline defer></script>
 </Base>

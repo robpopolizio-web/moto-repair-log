@@ -208,6 +208,9 @@ for r in q(nh, "select source,campaign,date,year,description,url,units from worl
     WORLD[(r[0], r[1])].append(r[2:])
 
 
+KEYS_OF, CIDS_OF = {}, {}        # for page_data: inspection keys and complaint ids behind each page
+
+
 def model_record(row):
     url = row["url"]
     ids = [int(x) for x in row["bike_ids"].split()]
@@ -221,6 +224,7 @@ def model_record(row):
     keys = {}
     for bid, mk, key, tests, rule in q(cat, f"select bike_id,make,model_key,tests,rule from bike_mot where bike_id in ({','.join(map(str, ids))})"):
         keys[(mk, key)] = tests
+    KEYS_OF[url] = list(keys)
     mrows = []
     for (mk, key) in keys:
         r = MOT_MODELS.get((mk, key))
@@ -392,6 +396,9 @@ def model_record(row):
             if not y0 and yr and fy_all and ly_all and not (fy_all - 2 <= yr <= ly_all + 6):
                 continue
             cids.append((cid, yr, miles, crash, fire, inj))
+    # a page can cover several catalogue bikes that point at the same complaints: count each one once
+    cids = list({c[0]: c for c in cids}.values())
+    CIDS_OF[url] = {c[0] for c in cids}
     if cids:
         groups = Counter()
         for (cid, *_rest) in cids:
@@ -540,21 +547,35 @@ def main():
     types = site_copy.build_types(models, ARCH_ROWS)
     import reliability_score
     reliability_score.attach(models, brands, types)
+    # brands, types and the blog: count each complaint once, even when it's on several model pages
+    import brand_pages, compare_pages, page_data, problem_pages, rankings
+    ctx = page_data.Ctx(models, brands, types, KEYS_OF, CIDS_OF, nh, cat, CGROUPS)
+    for b in brands:
+        ids = ctx.ids(ctx.of_brand[b["make"]])
+        b["complaints"], b["complaintGroups"] = len(ids), [list(g) for g in ctx.groups(ids)[:5]]
+    for t in types:
+        t["complaintGroups"] = [list(g) for g in ctx.groups(ctx.ids([m for m in models if page_data.in_type(m, t["slug"])]))[:4]]
     site = site_copy.build_site(models, brands, types, nh, cat)
+    compare = compare_pages.build(ctx)
+    problems = problem_pages.build(ctx)
+    ranks = rankings.build(ctx, compare)
+    test = brand_pages.title_test(ctx)
     for m in models:
         m["copy"] = site_copy.model_copy(m, by_url, brands, types)
     for b in brands:
-        b["copy"] = site_copy.brand_copy(b, by_url, types)
+        b["copy"] = brand_pages.brand_copy(b, ctx, compare, test)
     for t in types:
         t["copy"] = site_copy.type_copy(t, by_url, types)
     import blog_data
-    json.dump(blog_data.build(models, brands, types, mot, nh, cat), open(os.path.join(OUT, "blog.json"), "w"), separators=(",", ":"))
+    json.dump(blog_data.build(models, brands, types, mot, nh, cat, ctx.groups(set(ctx.info))), open(os.path.join(OUT, "blog.json"), "w"), separators=(",", ":"))
     noindex = [m["url"] for m in models if m["noindex"]] + [b["url"] for b in brands if b["noindex"]] + [t["url"] for t in types if t["noindex"]]
     json.dump(noindex, open(os.path.join(OUT, "noindex.json"), "w"))
     json.dump(models, open(os.path.join(OUT, "models.json"), "w"), separators=(",", ":"))
     json.dump(brands, open(os.path.join(OUT, "brands.json"), "w"), separators=(",", ":"))
     json.dump(types, open(os.path.join(OUT, "types.json"), "w"), separators=(",", ":"))
     json.dump(site, open(os.path.join(OUT, "site.json"), "w"), separators=(",", ":"))
+    for name, data in (("compare", compare), ("problems", problems), ("rankings", ranks)):
+        json.dump(data, open(os.path.join(OUT, f"{name}.json"), "w"), separators=(",", ":"))
     data_version(models, brands, types)
     print("models", len(models), "brands", len(brands), "types", len(types))
 

@@ -1,0 +1,142 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHead from "../../components/PageHead.astro";
+import Faq from "../../components/Faq.astro";
+import MiniRanks from "../../components/MiniRanks.astro";
+import compare from "../../data/compare.json";
+import { md } from "../../lib/md";
+import { n, r1, PUBLISHED_2, UPDATED_TEXT } from "../../lib/fmt";
+import { articleNode, brandNode, ref, DATASET } from "../../lib/schema";
+
+export function getStaticPaths() {
+  return (compare as any).pages.map((p: any) => ({ params: { pair: p.slug }, props: { p } }));
+}
+const { p } = Astro.props as { p: any };
+const { a, b, scores: s } = p;
+const path = p.url;
+const win = (x: number, y: number) => (x - y >= 3 ? "r win" : "r");
+const lows = p.worst.a.length + p.worst.b.length > 0;
+const toc = [["verdict", "Which is more reliable?"], ["types", "By type and size"], ...(p.milesCapsule ? [["high-mileage", "High mileage"]] : []), ["problems", "Common problems"], ["recalls", "Recalls"], ...(p.rivals.length ? [["rivals", "Rival models"]] : []), ["models", "Best and lowest"], ["faq", "Questions"]];
+const about = [ref(p.aUrl, "#brand"), ref(p.bUrl, "#brand")];
+const schema = {
+  crumbs: [["Brand comparisons", "/compare/"], [`${a} vs ${b}`, path]] as [string, string][], faqs: p.faqs, about, mainEntity: ref(path, "#article"), published: PUBLISHED_2,
+  nodes: [articleNode(path, "Article", p.h1, p.description, { about, isBasedOn: DATASET }, PUBLISHED_2), brandNode(p.aSlug, a), brandNode(p.bSlug, b)],
+};
+let no = 0;
+---
+<Base title={p.title} description={p.description} path={path} schema={schema} bodyClass="page type-page" skipTo="#article">
+<main id="article">
+  <PageHead crumbs={[{ label: "Home", href: "/" }, { label: "Brand comparisons", href: "/compare/" }, { label: `${a} vs ${b}` }]} h1={p.h1} byline={`By Marc · Updated ${UPDATED_TEXT}`}>
+    <aside class="plate" aria-label={`${a} vs ${b} at a glance`}>
+      <dl>
+        {s.matched && <div><dt>Same types of bike</dt><dd>{a} {s.ma}, {b} {s.mb}</dd></div>}
+        <div><dt>All over 125 cc</dt><dd>{a} {s.a}, {b} {s.b}</dd></div>
+        <div><dt>Models compared</dt><dd class="num">{s.modelsA} and {s.modelsB}</dd></div>
+        <div><dt>Inspections</dt><dd class="num">{n(s.testsA)} and {n(s.testsB)}</dd></div>
+      </dl>
+    </aside>
+  </PageHead>
+  <div class="doc doc-hub">
+    <nav class="toc-rail" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ol>{toc.map(([id, l], i) => <li><a href={`#${id}`}><b>{i + 1}</b>{l}</a></li>)}</ol>
+    </nav>
+    <article class="body">
+      <section id="verdict" class="part-sec">
+        <h2><span class="sec-no">{++no}</span>Which Is More Reliable, {a} Or {b}?</h2>
+        <p class="capsule" set:html={md(p.capsule)} />
+        <div class="table-wrap wide">
+          <table class="index-table vs-table">
+            <caption>Motorcycles over 125 cc built mostly since 1990. Blue: ahead by 3 points or more.</caption>
+            <thead><tr><th scope="col">Score</th><th scope="col" class="r"><a href={p.aUrl}>{a}</a></th><th scope="col" class="r"><a href={p.bUrl}>{b}</a></th></tr></thead>
+            <tbody>
+              {s.matched && <tr><td>Same types of bike</td><td class={win(s.ma, s.mb)}>{s.ma}</td><td class={win(s.mb, s.ma)}>{s.mb}</td></tr>}
+              <tr><td>All over 125 cc</td><td class={win(s.a, s.b)}>{s.a}</td><td class={win(s.b, s.a)}>{s.b}</td></tr>
+              {s.inspA != null && s.inspB != null && <tr><td>All inspections, against similar bikes</td><td class={win(s.inspA, s.inspB)}>{s.inspA}</td><td class={win(s.inspB, s.inspA)}>{s.inspB}</td></tr>}
+              {s.milesA != null && s.milesB != null && <tr><td>High mileage, against similar bikes</td><td class={win(s.milesA, s.milesB)}>{s.milesA}</td><td class={win(s.milesB, s.milesA)}>{s.milesB}</td></tr>}
+              {s.recA != null && s.recB != null && <tr><td>Recalls, against similar bikes</td><td class={win(s.recA, s.recB)}>{s.recA}</td><td class={win(s.recB, s.recA)}>{s.recB}</td></tr>}
+            </tbody>
+          </table>
+        </div>
+        {p.paras.map((x: string) => <p set:html={md(x)} />)}
+      </section>
+
+      <section id="types" class="part-sec">
+        <h2><span class="sec-no">{++no}</span>{a} vs {b} By Bike Type And Size</h2>
+        <div class="table-wrap wide">
+          <table class="index-table vs-table">
+            <caption>Average scores, with the number of models behind each.</caption>
+            <thead><tr><th scope="col">Type or size</th><th scope="col" class="r">{a}</th><th scope="col" class="r">{b}</th></tr></thead>
+            <tbody>
+              {p.types.map((t: any) => <tr><td><a href={`/types/${t.slug}/`}>{t.label}</a></td><td class={win(t.a, t.b)}>{t.a}<small>{t.na} models</small></td><td class={win(t.b, t.a)}>{t.b}<small>{t.nb} models</small></td></tr>)}
+              {p.sizes.map((t: any) => <tr><td>{t.label}</td><td class={win(t.a, t.b)}>{t.a}<small>{t.na} models</small></td><td class={win(t.b, t.a)}>{t.b}<small>{t.nb} models</small></td></tr>)}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {p.milesCapsule && (
+        <section id="high-mileage" class="part-sec">
+          <h2><span class="sec-no">{++no}</span>Which Holds Up Better At High Mileage, {a} Or {b}?</h2>
+          <p class="capsule" set:html={md(p.milesCapsule)} />
+          <div class="table-wrap wide">
+            <table class="index-table vs-table">
+              <caption>Failures per 100 inspections, without wear items.</caption>
+              <thead><tr><th scope="col">Miles</th><th scope="col" class="r">{a}</th><th scope="col" class="r">{b}</th></tr></thead>
+              <tbody>{p.miles.map((x: any) => <tr><td>{x.label}</td>{[x.a, x.b].map((v: any) => <td class="r">{v ? <Fragment>{r1(v.fail)}<small>similar bikes {r1(v.exp)}</small></Fragment> : "Too few"}</td>)}</tr>)}</tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
+      <section id="problems" class="part-sec">
+        <h2><span class="sec-no">{++no}</span>Common Problems: {a} vs {b}</h2>
+        <p class="capsule" set:html={md(p.problemsCapsule)} />
+        <div class="table-wrap wide">
+          <table class="index-table vs-table">
+            <caption>Failures per 100 inspections, including wear items. Compare each brand with its own similar bikes.</caption>
+            <thead><tr><th scope="col">Area</th><th scope="col" class="r">{a}</th><th scope="col" class="r">{b}</th></tr></thead>
+            <tbody>{p.cats.map((x: any) => <tr><td>{x.label}</td><td class="r">{r1(x.a)}<small>similar bikes {r1(x.ag)}</small></td><td class="r">{r1(x.b)}<small>similar bikes {r1(x.bg)}</small></td></tr>)}</tbody>
+          </table>
+        </div>
+        {p.owners.map((x: string) => <p set:html={md(x)} />)}
+      </section>
+
+      <section id="recalls" class="part-sec">
+        <h2><span class="sec-no">{++no}</span>{a} vs {b} Recalls</h2>
+        <p class="capsule" set:html={md(p.recallsCapsule)} />
+        <p>Latest recalls: <a href={`${p.aUrl}#recalls`}>{a}</a>, <a href={`${p.bUrl}#recalls`}>{b}</a>.</p>
+      </section>
+
+      {p.rivals.length > 0 && (
+        <section id="rivals" class="part-sec">
+          <h2><span class="sec-no">{++no}</span>{a} vs {b} Rival Models</h2>
+          <p class="capsule" set:html={md(p.rivalsCapsule)} />
+          <div class="table-wrap wide">
+            <table class="index-table vs-table">
+              <caption>Same type, similar size and sold at around the same time.</caption>
+              <thead><tr><th scope="col">{a}</th><th scope="col" class="r">Score</th><th scope="col">{b}</th><th scope="col" class="r">Score</th><th scope="col">Type</th></tr></thead>
+              <tbody>{p.rivals.map((x: any) => <tr><td><a href={x.a.url}>{x.a.short}</a></td><td class={win(x.a.score, x.b.score)}>{x.a.score}</td><td><a href={x.b.url}>{x.b.short}</a></td><td class={win(x.b.score, x.a.score)}>{x.b.score}</td><td>{x.type}</td></tr>)}</tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
+      <section id="models" class="part-sec">
+        <h2><span class="sec-no">{++no}</span>The Highest And Lowest-Scoring {a} And {b} Models</h2>
+        <MiniRanks groups={[
+          { title: `${a}: highest`, rows: p.best.a.map((x: any) => ({ ...x, name: x.short })) }, { title: `${b}: highest`, rows: p.best.b.map((x: any) => ({ ...x, name: x.short })) },
+          ...(lows ? [{ title: `${a}: lowest`, rows: p.worst.a.map((x: any) => ({ ...x, name: x.short })) }, { title: `${b}: lowest`, rows: p.worst.b.map((x: any) => ({ ...x, name: x.short })) }].filter((g) => g.rows.length) : []),
+        ]} />
+        <p>All models: <a href={`${p.aUrl}#models`}>{a}</a>, <a href={`${p.bUrl}#models`}>{b}</a>.</p>
+      </section>
+
+      <Faq faqs={p.faqs} no={++no} title="Frequently Asked Questions" />
+      <h2 class="sub-h">More Comparisons</h2>
+      <ul class="sisters">{p.more.map((x: any) => <li><a href={x.url}>{x.name}</a></li>)}<li><a href="/compare/">All comparisons</a></li></ul>
+      <p class="sources-line">See how every brand ranks on the <a href="/most-reliable-motorcycle-brands/">brand ranking</a>, or read <a href="/about/methodology/#comparisons">how brands are compared</a>. For symptoms and what to check, see <a href="/problems/">common problems</a>.</p>
+    </article>
+  </div>
+</main>
+<script slot="scripts" src="/js/pages.js?v=2" is:inline defer></script>
+</Base>

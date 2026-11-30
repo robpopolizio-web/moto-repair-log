@@ -2,10 +2,11 @@
 interface Crumb { label: string; href?: string }
 interface Props { crumbs: Crumb[]; h1: string; byline: string }
 const { crumbs, h1, byline } = Astro.props;
-// model titles: "Brand Model Common Problems ..." or "Is the Brand Model Reliable? Common Problems ...":
+// model titles: "Brand Model Common Problems ..." or "Is the Brand Model Reliable? Common Problems ...",
+// brand titles: "Are Brand Motorcycles Reliable? What N Records Say ...":
 // the bike's name (or the question) stays white, the rest goes in the lighter tone
 const cut = h1.indexOf(" Common Problems");
-const q = h1.startsWith("Is the ") ? h1.indexOf("Reliable?") : -1;
+const q = /^(Is the|Are) /.test(h1) ? h1.indexOf("Reliable?") : -1;
 const i = q > 0 ? q + 9 : cut > 0 ? cut : h1.indexOf(": ") > 0 ? h1.indexOf(": ") + 1 : -1;
 const a = i > 0 ? h1.slice(0, i) : h1;
 const b = i > 0 ? h1.slice(i).replace(/^:?\s+/, "") : "";

@@ -1,0 +1,17 @@
+---
+// Latest recalls: date, bikes, part and a link to the official notice.
+import { dateText } from "../lib/fmt";
+interface Props { rows: any[]; name?: "short" | "name"; max?: number }
+const { rows, name = "name", max = 3 } = Astro.props;
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+---
+<div class="table-wrap">
+  <table class="register wide">
+    <thead><tr><th scope="col">Filed</th><th scope="col">Bikes</th><th scope="col">Part</th><th scope="col">Notice</th></tr></thead>
+    <tbody>
+      {rows.map((r: any) => (
+        <tr><td class="num">{dateText(r.date)}</td><td>{r.models.slice(0, max).map((x: any, i: number) => <Fragment>{i > 0 && ", "}<a href={x.url}>{x[name]}</a></Fragment>)}</td><td>{cap(r.part)}</td><td>{r.notices.slice(0, 2).map((x: any) => x.url ? <a class="ref" href={x.url} rel="noopener">{x.label}</a> : <span class="ref">{x.label}</span>)}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>

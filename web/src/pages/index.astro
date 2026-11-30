@@ -5,6 +5,9 @@ import tail from "../home/tail.html?raw";
 import brands from "../data/brands.json";
 import types from "../data/types.json";
 import site from "../data/site.json";
+import rankings from "../data/rankings.json";
+import compare from "../data/compare.json";
+import problems from "../data/problems.json";
 import { md, esc, plain } from "../lib/md";
 import { n, dateText, SITE, FIXED_DESC, UPDATED } from "../lib/fmt";
 import { DATASET, ORG } from "../lib/schema";
@@ -31,7 +34,10 @@ const brandRank = `<figure class="figure wide brand-rank"><figcaption><span clas
   + `<span class="fig-s">Each brand's score is the average of its models' scores, weighted by how many of each were inspected. 50 is average.</span></figcaption>`
   + `<div class="legend"><span class="li"><span class="sw better"></span>Score from its own records</span>${rankable.some((b) => b.score.conf === "low") ? `<span class="li"><span class="sw lo"></span>Low confidence (under 5,000 inspections)</span>` : ""}</div>`
   + rankHtml(rankable.map((b) => ({ name: b.make, url: b.url, score: b.score.v, conf: b.score.conf, own: true, classic: b.score.classic, tests: b.score.tests })), { label: "Most reliable motorcycle brands, best first", limit: 15, unit: "brands" })
-  + `<p class="sr-note"><span class="sr-tag">Classic</span> Mostly bikes built before 1990, compared with bikes of their own age. Survivors from that era are mostly enthusiasts' bikes. <a href="/about/methodology/#score">How the score works</a>.</p></figure>`;
+  + `<p class="sr-note"><span class="sr-tag">Classic</span> Mostly bikes built before 1990, compared with bikes of their own age. Survivors from that era are mostly enthusiasts' bikes. This list also includes scooter brands and brands with fewer records. The <a href="/most-reliable-motorcycle-brands/">full brand ranking</a> covers motorcycle brands with more data. <a href="/about/methodology/#score">How the score works</a>.</p></figure>`;
+const guides: [string, string, number][] = [["/most-reliable-motorcycles/", "Most reliable motorcycles", (rankings as any).hub.rows.length], ["/most-reliable-motorcycles/#years", "Rankings by year", (rankings as any).years.length],
+  ["/most-reliable-motorcycle-brands/", "Most reliable brands", (rankings as any).brands.rows.length], ["/compare/", "Brand comparisons", (compare as any).pages.length], ["/problems/", "Common problems by part", (problems as any).pages.length]];
+const guidesHtml = `<ol class="toc">${guides.map(([u, l, k]) => `<li><a href="${u}"><span class="mk">${l}</span><span class="ld" aria-hidden="true"></span><span class="ct">${n(k)}</span></a></li>`).join("")}</ol>`;
 // extra copies of the bike lookup (the script runs every form.lookup on the page)
 const lookup = (id: string, cta = "", hint = "Brand and model, e.g. BMW R 1200 GS") => `<form class="lookup lookup-inline${cta ? " has-cta" : ""}" role="search" onsubmit="return false">`
   + `<label for="q-${id}">Look up your bike <span class="free">Free. No sign-up.</span></label>`
@@ -40,7 +46,7 @@ const lookup = (id: string, cta = "", hint = "Brand and model, e.g. BMW R 1200 G
   + (cta ? `<button class="lookup-go" type="submit">${cta}</button></div>` : "")
   + `<div class="results" hidden><ol role="listbox" aria-label="Matching bikes"></ol><p class="results-note"></p></div></form>`;
 
-const html = body.replace("<!--LOOKUP:why-->", lookup("why")).replace("<!--LOOKUP:find-->", lookup("find", "See what breaks", "Brand and model")).replace("<!--LOOKUP:close-->", lookup("close")).replace("<!--BRANDRANK-->", brandRank).replace("<!--FAQ-->", faqHtml).replace("<!--MAKES-->", makesHtml).replace("<!--TYPES-->", typesHtml).replace("<!--RECALLS-->", recallsHtml);
+const html = body.replace("<!--LOOKUP:why-->", lookup("why")).replace("<!--LOOKUP:find-->", lookup("find", "See what breaks", "Brand and model")).replace("<!--LOOKUP:close-->", lookup("close")).replace("<!--BRANDRANK-->", brandRank).replace("<!--FAQ-->", faqHtml).replace("<!--GUIDES-->", guidesHtml).replace("<!--MAKES-->", makesHtml).replace("<!--TYPES-->", typesHtml).replace("<!--RECALLS-->", recallsHtml);
 const schema = { faqs, about: DATASET, mainEntity: ORG };
 ---
 <Base title="Motorcycle Reliability Database: What Breaks and When" description={`What often breaks on ${n((site as any).pageCount)} motorcycles, and at what mileage, from 21M+ official records. Look up your bike before you buy or fix it.`} path="/" schema={schema} ogType="website" bodyClass="" skipTo="#find">

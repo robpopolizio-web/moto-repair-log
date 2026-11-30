@@ -1,6 +1,7 @@
 import version from "../../../tools/data_version.json";
 export const SITE = "https://motorcycleproblems.org";
 export const PUBLISHED = "2026-11-28";
+export const PUBLISHED_2 = "2026-11-30";   // ranking, problem and comparison pages
 // the day the figures last changed: written by tools/export_site_data.py
 export const UPDATED: string = version.updated;
 export const UPDATED_TEXT = new Date(UPDATED + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });

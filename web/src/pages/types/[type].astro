@@ -129,9 +129,9 @@ let no = 0, fig = 0;
       </section>
 
       <Faq faqs={c.faqs} no={++no} title={c.h2.faq} />
-      <p class="sources-line">Bike types are assigned by model. <a href="/types/">See every bike type</a> or read <a href="/about/methodology/#types">how types are assigned</a>.</p>
+      <p class="sources-line">Bike types are assigned by model. <a href="/types/">See every bike type</a> and the <a href="/most-reliable-motorcycles/">most reliable motorcycles</a> of any type, or read <a href="/about/methodology/#types">how types are assigned</a>.</p>
     </article>
   </div>
 </main>
-<Fragment slot="scripts"><script src="/js/pages.js" is:inline defer></script>{rankedCount(rankRows) >= 2 && <script src="/js/score.js" is:inline defer></script>}</Fragment>
+<Fragment slot="scripts"><script src="/js/pages.js?v=2" is:inline defer></script>{rankedCount(rankRows) >= 2 && <script src="/js/score.js" is:inline defer></script>}</Fragment>
 </Base>

@@ -78,10 +78,15 @@ for path, p in pages.items():
     titles[t].append(path); descs[d].append(path)
     # model pages follow the owner's title templates (brand and model within the first 40 characters,
     # longer overall); every other page keeps the 60-character limit
-    is_model = path.count("/") == 3 and not path.startswith(("/types/", "/blog/", "/about/"))
+    # brand pages follow the owner's template too: "Are X Motorcycles Reliable? What N ... Say & Common Problems|Issues"
+    is_model = path.count("/") == 3 and not path.startswith(("/types/", "/blog/", "/about/", "/compare/", "/problems/", "/most-reliable-"))
+    is_brand = t.startswith("Are ") and path.count("/") == 2
     if is_model:
         nm = t[7:].split(" Reliable?")[0] if t.startswith("Is the ") else t.split(" Common Problems")[0]
         if t.find(nm) + len(nm) > 40 and len(nm) <= 40: issues["model name past 40 characters in title"].append((path, t))
+    elif is_brand:
+        if not re.fullmatch(r"Are .+ (Motorcycles|Scooters) Reliable\? What (The|[\d,]+( Owner)?) (Records|Reports) Say & Common (Problems|Issues)", t):
+            issues["brand title doesn't match the template"].append((path, t))
     elif len(t) > 60: issues["title over 60"].append((path, len(t)))
     if not d or len(d) > 160: issues["description missing or over 160"].append((path, len(d)))
     if p.heads.count(1) != 1: issues["H1 count not 1"].append((path, p.heads.count(1)))
@@ -127,12 +132,15 @@ groups = defaultdict(list)
 for path in S:
     parts = path.strip("/").split("/")
     groups[parts[0]].append(path)
+    if len(parts) == 1: groups["top level"].append(path)      # brand pages are checked against each other too
 random.seed(7)
 allp = list(S)
 worst = []
 for path, a in S.items():
     if not a: continue
-    cands = set(groups[path.strip("/").split("/")[0]]) | set(random.sample(allp, min(60, len(allp))))
+    seg = path.strip("/").split("/")
+    cands = set(groups[seg[0]]) | set(random.sample(allp, min(60, len(allp))))
+    if len(seg) == 1: cands |= set(groups["top level"])
     best, other = 0.0, None
     for o in cands:
         if o == path or not S[o]: continue

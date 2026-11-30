@@ -1,0 +1,81 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHead from "../../components/PageHead.astro";
+import Faq from "../../components/Faq.astro";
+import Figure from "../../components/Figure.astro";
+import MilesChart from "../../components/MilesChart.astro";
+import problems from "../../data/problems.json";
+import { md } from "../../lib/md";
+import { n, r1, PUBLISHED_2, UPDATED_TEXT } from "../../lib/fmt";
+import { listNode, ref } from "../../lib/schema";
+
+const c = (problems as any).hub;
+const path = "/problems/";
+const schema = {
+  type: "CollectionPage", crumbs: [["Common problems", path]] as [string, string][], faqs: c.faqs, mainEntity: ref(path, "#list"), published: PUBLISHED_2,
+  nodes: [listNode(path, "Motorcycle problems by part", c.cards.map((x: any) => ({ url: x.url, name: x.name })))],
+};
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const toc = [["top", "Most common"], ["parts", "By part"], ["miles", "By mileage"], ["faq", "Questions"]];
+---
+<Base title={c.title} description={c.description} path={path} schema={schema} ogType="website" bodyClass="page type-page" skipTo="#article">
+<main id="article">
+  <PageHead crumbs={[{ label: "Home", href: "/" }, { label: "Common problems" }]} h1={c.h1} byline={`Updated ${UPDATED_TEXT}`} />
+  <div class="doc doc-hub">
+    <nav class="toc-rail" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ol>{toc.map(([id, l], i) => <li><a href={`#${id}`}><b>{i + 1}</b>{l}</a></li>)}</ol>
+    </nav>
+    <article class="body">
+      <section id="top" class="part-sec">
+        <h2><span class="sec-no">1</span>{c.h2.top}</h2>
+        <p class="capsule" set:html={md(c.capsule)} />
+        <div class="table-wrap wide">
+          <table class="index-table">
+            <caption>Failures per 100 inspections, from {n(c.testsN)} motorcycle and scooter inspections (2005 to 2025), including wear items. A bike can fail in more than one area.</caption>
+            <thead><tr><th scope="col">In inspections</th><th scope="col" class="r">Failed per 100</th></tr></thead>
+            <tbody>{c.tests.map((x: any) => <tr><td>{x.label}</td><td class="r"><b>{r1(x.rate)}</b></td></tr>)}</tbody>
+          </table>
+        </div>
+        <div class="table-wrap wide">
+          <table class="index-table">
+            <caption>The categories owners chose for {n(c.total)} complaints to safety regulators. A complaint can have more than one.</caption>
+            <thead><tr><th scope="col">In owner complaints</th><th scope="col" class="r">Complaints</th><th scope="col" class="r">Share</th></tr></thead>
+            <tbody>{c.owners.map((x: any) => <tr><td>{cap(x.label)}</td><td class="r">{n(x.n)}</td><td class="r"><b>{x.pct}%</b></td></tr>)}</tbody>
+          </table>
+        </div>
+        <p>{c.ownersNote}</p>
+        <div class="table-wrap wide">
+          <table class="index-table">
+            <caption>Separate recalled defects out of {n(c.recallCount)}, with related parts grouped together. The same defect recalled in several countries counts once.</caption>
+            <thead><tr><th scope="col">In recalls</th><th scope="col" class="r">Recalled defects</th></tr></thead>
+            <tbody>{c.recallParts.map((x: any) => <tr><td>{x.label}</td><td class="r"><b>{n(x.n)}</b></td></tr>)}</tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="parts" class="part-sec">
+        <h2><span class="sec-no">2</span>{c.h2.parts}</h2>
+        <p>Each guide covers the symptoms, likely causes and what to check first. It also shows what owners report, which bikes stand out, and recalls.</p>
+        <ul class="type-grid">
+          {c.cards.map((x: any) => <li><a href={x.url}><strong>{x.adj} Problems</strong><span>{n(x.n)} owner complaints, {n(x.recalls)} recalled defects</span></a></li>)}
+        </ul>
+      </section>
+
+      <section id="miles" class="part-sec">
+        <h2><span class="sec-no">3</span>{c.h2.miles}</h2>
+        <p class="capsule" set:html={md(c.milesCapsule)} />
+        <Figure id="miles-fig" no={1} title="Failed inspections by mileage" sub="Failed inspections per 100, by miles on the clock, including wear items"
+          source="Roadworthiness inspections (2005 to 2025) of models with at least 1,000 inspections." legend={[{ cls: "model", label: "All bikes" }]}>
+          <MilesChart bands={c.miles.map((b: any) => ({ band: b.band, m: b.m, g: null }))} label="Failed inspections per 100, by miles on the clock" />
+        </Figure>
+        <p>To see how one bike does at each mileage, <a href="/#find">search for it</a>. You can also see <a href="/most-reliable-motorcycles/#high-mileage">the best motorcycles for high mileage</a>.</p>
+      </section>
+
+      <Faq faqs={c.faqs} no={4} title={c.h2.faq} />
+      <p class="sources-line">Compare these problems between brands on the <a href="/compare/">brand comparison pages</a>, or read <a href="/about/methodology/">how the records are counted</a>.</p>
+    </article>
+  </div>
+</main>
+<script slot="scripts" src="/js/pages.js?v=2" is:inline defer></script>
+</Base>

@@ -8,3 +8,6 @@ src/data/brands.json
 src/data/types.json
 src/data/site.json
 src/data/blog.json
+src/data/compare.json
+src/data/problems.json
+src/data/rankings.json

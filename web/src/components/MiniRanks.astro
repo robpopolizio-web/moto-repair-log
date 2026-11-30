@@ -1,0 +1,13 @@
+---
+// Short ranked lists side by side, such as the best bikes in each engine size.
+interface Props { groups: { title: string; rows: { name: string; url: string; score: number | string }[] }[] }
+const { groups } = Astro.props;
+---
+<div class="mini-grid">
+  {groups.map((g) => (
+    <div class="mini">
+      <h3>{g.title}</h3>
+      <ol>{g.rows.map((r) => <li><a href={r.url}>{r.name}</a><b>{r.score}</b></li>)}</ol>
+    </div>
+  ))}
+</div>

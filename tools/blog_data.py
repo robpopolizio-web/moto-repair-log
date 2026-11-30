@@ -10,7 +10,7 @@ CAT = {"Electrical & lights": "Lights and electrics", "Brakes & ABS": "Brakes", 
        "Frame & bodywork": "Frame and bodywork", "Fuel system": "Fuel system", "Clutch & gearbox": "Clutch and gearbox"}
 
 
-def build(models, brands, types, mot, nh, cat):
+def build(models, brands, types, mot, nh, cat, comp_groups):
     import export_site_data as E
     out = {}
     # ---------- statistics
@@ -35,17 +35,12 @@ def build(models, brands, types, mot, nh, cat):
     bsort = sorted(brated, key=lambda b: b["fail"] - b["expected"])
     src = dict(nh.execute("select source,count(distinct campaign) from world_recalls group by 1").fetchall())
     src["NHTSA"] = nh.execute("select count(distinct campaign) from recalls").fetchone()[0]
-    comp_groups = Counter()
-    for m in models:
-        if m["complaints"]:
-            for g, k in m["complaints"]["groups"]:
-                comp_groups[g] += k
     out["stats"] = {
         "classes": classes, "best": [pick(m) for m in best], "worst": [pick(m) for m in worst],
         "brandsBest": [{"url": b["url"], "make": b["make"], "fail": b["fail"], "expected": b["expected"], "tests": b["tests"]} for b in bsort[:6]],
         "brandsWorst": [{"url": b["url"], "make": b["make"], "fail": b["fail"], "expected": b["expected"], "tests": b["tests"]} for b in bsort[-6:][::-1]],
         "recallSources": src, "complaints": nh.execute("select count(*) from complaints").fetchone()[0],
-        "complaintGroups": comp_groups.most_common(8),
+        "complaintGroups": comp_groups[:8],          # every complaint counted once, not added up page by page
         "allTests": sum(c["tests"] for c in classes), "allVehicles": sum(c["vehicles"] for c in classes),
         "ownerBikes": cat.execute("select count(distinct url||owner) from owner_entries").fetchone()[0],
         "ownerRepairs": cat.execute("select count(*) from owner_entries where type='repair'").fetchone()[0],

@@ -1,0 +1,45 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHead from "../../components/PageHead.astro";
+import Faq from "../../components/Faq.astro";
+import compare from "../../data/compare.json";
+import { md } from "../../lib/md";
+import { PUBLISHED_2, UPDATED_TEXT } from "../../lib/fmt";
+import { listNode, ref } from "../../lib/schema";
+
+const c = (compare as any).hub, pages = (compare as any).pages as any[];
+const path = "/compare/";
+const schema = {
+  type: "CollectionPage", crumbs: [["Brand comparisons", path]] as [string, string][], faqs: c.faqs, mainEntity: ref(path, "#list"), published: PUBLISHED_2,
+  nodes: [listNode(path, c.h1, pages.map((p) => ({ url: p.url, name: `${p.a} vs ${p.b}` })))],
+};
+const verdict = (p: any) => (p.scores.mixed ? "It depends" : !p.scores.lead ? "Too close to call" : p.scores.lead === "a" ? p.a : p.b);
+---
+<Base title={c.title} description={c.description} path={path} schema={schema} ogType="website" bodyClass="page type-page" skipTo="#article">
+<main id="article">
+  <PageHead crumbs={[{ label: "Home", href: "/" }, { label: "Brand comparisons" }]} h1={c.h1} byline={`Updated ${UPDATED_TEXT} · ${pages.length} comparisons`} />
+  <div class="doc doc-hub">
+    <nav class="toc-rail" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ol><li><a href="#pairs"><b>1</b>All comparisons</a></li><li><a href="#faq"><b>2</b>Questions</a></li></ol>
+    </nav>
+    <article class="body">
+      <section id="pairs" class="part-sec">
+        <h2><span class="sec-no">1</span>Compare Motorcycle Brands</h2>
+        <p class="capsule" set:html={md(c.capsule)} />
+        <div class="table-wrap wide">
+          <table class="index-table">
+            <caption>Scores are out of 100, where 50 is average. "Same types" averages the bike types where both brands have at least two scored models. "All over 125 cc" covers each brand's motorcycles over 125 cc built mostly since 1990. The scores are in the order the brands are named.</caption>
+            <thead><tr><th scope="col">Comparison</th><th scope="col">More reliable</th><th scope="col" class="r">Same types</th><th scope="col" class="r">All over 125 cc</th></tr></thead>
+            <tbody>{pages.map((p) => <tr><td><a href={p.url}>{p.a} vs {p.b}</a></td><td>{verdict(p)}</td><td class="r">{p.scores.matched ? `${p.scores.ma} and ${p.scores.mb}` : "Too few types"}</td><td class="r">{p.scores.a} and {p.scores.b}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <p>For every brand with enough data, see the <a href="/most-reliable-motorcycle-brands/">brand ranking</a>. To compare individual bikes, start with the <a href="/types/">bike type pages</a>.</p>
+      </section>
+      <Faq faqs={c.faqs} no={2} title="Frequently Asked Questions" />
+      <p class="sources-line">See the <a href="/most-reliable-motorcycles/">most reliable motorcycles</a> from every brand, or read <a href="/about/methodology/#comparisons">how brands are compared</a>.</p>
+    </article>
+  </div>
+</main>
+<script slot="scripts" src="/js/pages.js?v=2" is:inline defer></script>
+</Base>

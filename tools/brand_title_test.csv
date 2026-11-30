@@ -1,0 +1,48 @@
+url,brand,group,block,owner_word,ending
+/honda/,Honda,owner,1,Records,Issues
+/yamaha/,Yamaha,owner,1,Reports,Problems
+/suzuki/,Suzuki,owner,1,Records,Problems
+/kawasaki/,Kawasaki,owner,1,Reports,Issues
+/triumph/,Triumph,owner,2,Reports,Problems
+/bmw/,BMW,owner,2,Records,Issues
+/harley-davidson/,Harley-Davidson,owner,2,Records,Problems
+/ducati/,Ducati,owner,2,Reports,Issues
+/aprilia/,Aprilia,owner,3,Reports,Problems
+/ktm/,KTM,owner,3,Records,Problems
+/buell/,Buell,owner,3,Reports,Issues
+/indian/,Indian,owner,3,Records,Issues
+/victory/,Victory,owner,4,Records,Problems
+/can-am/,Can-Am,owner,4,Reports,Issues
+/piaggio/,Piaggio,other,5,,Issues
+/peugeot/,Peugeot,other,5,,Problems
+/lambretta/,Lambretta,other,6,,Problems
+/gilera/,Gilera,other,6,,Issues
+/sym/,SYM,other,7,,Problems
+/moto-guzzi/,Moto Guzzi,other,7,,Issues
+/royal-enfield/,Royal Enfield,other,8,,Issues
+/lexmoto/,Lexmoto,other,8,,Problems
+/bsa/,BSA,other,9,,Problems
+/kymco/,Kymco,other,9,,Issues
+/norton/,Norton,other,10,,Problems
+/vespa/,Vespa,other,10,,Issues
+/ajs/,AJS,other,11,,Problems
+/derbi/,Derbi,other,11,,Issues
+/hyosung/,Hyosung,other,12,,Problems
+/husqvarna/,Husqvarna,other,12,,Issues
+/keeway/,Keeway,other,13,,Issues
+/mv-agusta/,MV Agusta,other,13,,Problems
+/cagiva/,Cagiva,other,14,,Problems
+/mz/,MZ,other,14,,Issues
+/benelli/,Benelli,other,15,,Issues
+/velocette/,Velocette,other,15,,Problems
+/gasgas/,GasGas,other,16,,Issues
+/tgb/,TGB,other,16,,Problems
+/matchless/,Matchless,other,17,,Issues
+/beta/,Beta,other,17,,Problems
+/italjet/,Italjet,other,18,,Issues
+/ural/,Ural,other,18,,Problems
+/zero/,Zero,other,19,,Issues
+/big-dog/,Big Dog,other,19,,Problems
+/american-ironhorse/,American IronHorse,other,20,,Issues
+/arcimoto/,Arcimoto,other,20,,Problems
+/cfmoto/,CFMoto,other,21,,Problems

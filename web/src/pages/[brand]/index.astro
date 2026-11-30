@@ -3,15 +3,17 @@ import Base from "../../layouts/Base.astro";
 import PageHead from "../../components/PageHead.astro";
 import Faq from "../../components/Faq.astro";
 import Figure from "../../components/Figure.astro";
-import ModelIndex from "../../components/ModelIndex.astro";
+import HighTable from "../../components/HighTable.astro";
+import PartsChart from "../../components/PartsChart.astro";
+import RecallTable from "../../components/RecallTable.astro";
 import ScorePlate from "../../components/ScorePlate.astro";
 import ScoreRank from "../../components/ScoreRank.astro";
 import { rankedCount } from "../../lib/score";
 import YearBars from "../../components/YearBars.astro";
 import brands from "../../data/brands.json";
 import types from "../../data/types.json";
-import { md, plain } from "../../lib/md";
-import { n, r1, dateText, SITE, UPDATED, UPDATED_TEXT } from "../../lib/fmt";
+import { md } from "../../lib/md";
+import { n, UPDATED_TEXT } from "../../lib/fmt";
 import { brandNode, listNode, ref } from "../../lib/schema";
 
 export function getStaticPaths() {
@@ -21,20 +23,26 @@ const { b } = Astro.props as { b: any };
 const c = b.copy;
 const tmap = Object.fromEntries((types as any[]).map((t) => [t.slug, t]));
 const chips = b.types.filter(([t]: any) => tmap[t]).slice(0, 7).map(([t]: any) => ({ slug: t, name: tmap[t].name }));
-const rows = [...b.models].sort((x: any, y: any) => (y.own ? y.score : -1) - (x.own ? x.score : -1) || y.tests - x.tests || x.short.localeCompare(y.short));
-const rankRows = b.models.map((x: any) => ({ name: x.short, url: x.url, score: x.score, conf: x.conf, own: x.own, classic: x.classic, tests: x.tests }));
-const unranked = b.models.filter((x: any) => !x.own).length;
-const secs = ["Is " + b.make + " reliable?", "Every " + b.make + " model", b.make + " recalls by year"];
-const hasOwners = b.quotes.length > 0 || b.complaintGroups.length > 0;
-const toc = [["reliable", `Is ${b.make} reliable?`], ["models", "Every model"], ["recalls", "Recalls by year"], ...(hasOwners ? [["owners", "What owners report"]] : []), ["faq", "Questions"]];
+// what the search box matches: the model's name and engine size
+const key = (x: any) => `${b.make} ${x.name} ${x.short} ${x.cc ?? ""}`.toLowerCase().replace(/[^a-z0-9]/g, "");
+const rankRows = b.models.map((x: any) => ({ name: x.short, url: x.url, score: x.score, conf: x.conf, own: x.own, classic: x.classic, tests: x.tests, s: key(x), types: x.types ?? [] }));
+const charted = rankedCount(rankRows) >= 2;
+const isRanked = (x: any) => charted && x.score != null && x.own !== false;
+const ranked = b.models.filter(isRanked).sort((x: any, y: any) => y.score - x.score || (y.tests ?? 0) - (x.tests ?? 0));
+const unranked = b.models.filter((x: any) => !isRanked(x)).sort((x: any, y: any) => x.short.localeCompare(y.short, "en", { numeric: true }));
+const searchable = b.models.length >= 6;
+const hasOwners = b.quotes.length > 0 || !!c.owners;
+const cats = b.cats.filter((x: any) => x.m > 0).slice(0, 6);
+const toc = [["reliable", "Are they reliable?"], ["models", "Most reliable models"], ["problems", "Common problems"], ["recalls", "Recalls by year"], ...(hasOwners ? [["owners", "What owners report"]] : []), ["faq", "Questions"]];
 const path = b.url;
 const schema = {
   type: "CollectionPage", crumbs: [[b.make, path]] as [string, string][], faqs: c.faqs, about: ref(path, "#brand"), mainEntity: ref(path, "#list"),
-  nodes: [brandNode(b.slug, b.make), listNode(path, `${b.make} models`, rows)],
+  nodes: [brandNode(b.slug, b.make), listNode(path, c.h2.best, [...ranked, ...unranked])],
 };
+let fig = 0;
 let no = 0;
 ---
-<Base title={c.title} description={c.description} path={path} noindex={b.noindex} schema={schema} ogType="website" skipTo="#article">
+<Base title={c.title} description={c.description} path={path} noindex={b.noindex} schema={schema} ogType="website" bodyClass="page type-page" skipTo="#article">
 <main id="article">
   <PageHead crumbs={[{ label: "Home", href: "/" }, { label: b.make }]} h1={c.h1} byline={`Updated ${UPDATED_TEXT}`}>
     <aside class="plate" aria-label={`${b.make} at a glance`}>
@@ -55,49 +63,96 @@ let no = 0;
     </nav>
     <article class="body">
       <section id="reliable" class="part-sec">
-        <h2><span class="sec-no">{++no}</span>Is {b.make} reliable?</h2>
+        <h2><span class="sec-no">{++no}</span>{c.h2.reliable}</h2>
         <p class="capsule" set:html={md(c.capsule)} />
-        <ScoreRank rows={rankRows} no={1} id="ranking" title={`${b.make} models ranked by reliability score`} label={`${b.make} models ranked by reliability score, best first`} unit={`${b.make} models`} left={unranked} ends={[10, 5]} restNote="see the table"
-          source={`From ${n(b.tests ?? 0)} ${b.make} roadworthiness tests (2005 to 2025) and ${n(b.recallCount)} recalled ${b.make} defects. See the methodology page for the weights.`} />
-        {c.paras.map((p: string) => <p set:html={md(p)} />)}
+        {c.high.length > 1 && (
+          <HighTable rows={c.high} caption={`${b.make} ${c.kind} at high mileage, without wear items. Similar bikes are the same size, age and mileage.`} />
+        )}
+        {c.notes.length > 0 && (
+          <ul class="hm-list">{c.notes.map((p: string) => <li set:html={md(p)} />)}</ul>
+        )}
       </section>
 
-
       <section id="models" class="part-sec">
-        <h2><span class="sec-no">{++no}</span>Every {b.make} model</h2>
-        <p>All {n(b.count)} {b.make} model pages, best score first, with their inspection record and recalls. Sort any column, or filter by name or engine size.</p>
-        {chips.length > 0 && <p class="type-links">{b.make} by bike type: {chips.map((t: any, i: number) => <Fragment>{i > 0 && ", "}<a href={`/types/${t.slug}/`}>{t.name.toLowerCase().startsWith("caf") ? t.name : t.name.toLowerCase()}</a></Fragment>)}.</p>}
-        <ModelIndex rows={rows} chips={chips} label={`Every ${b.make} model page`} />
+        <h2><span class="sec-no">{++no}</span>{c.h2.best}</h2>
+        <div class="rank-search" {...(searchable ? { "data-ranksearch": "" } : {})}>
+          {searchable && (
+            <div class="index-tools">
+              <label class="filter" for="model-search"><span class="vh">Search {b.make} models</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+                <input id="model-search" type="search" placeholder={`Search ${b.make} models or engine size`} autocomplete="off">
+              </label>
+              {chips.length > 1 && (
+                <div class="chips" role="group" aria-label="Bike type">
+                  <button type="button" data-type="" aria-pressed="true">All types</button>
+                  {chips.map((x: any) => <button type="button" data-type={x.slug} aria-pressed="false">{x.name}</button>)}
+                </div>
+              )}
+              <p class="index-count" aria-live="polite">{n(b.models.length)} models</p>
+            </div>
+          )}
+          <p class="capsule" set:html={md(c.bestCapsule)} />
+          {c.bestTypes && <p set:html={md(c.bestTypes)} />}
+          <ScoreRank rows={rankRows} no={++fig} id="ranking" title={`${b.make} models ranked by reliability score`} label={`${b.make} models ranked by reliability score, best first`} unit={`${b.make} models`} limit={15}
+            source={`From ${n(b.allTests)} ${b.make} roadworthiness inspections (2005 to 2025) and ${n(b.recallCount)} recalled ${b.make} defects. The methodology page explains how each part counts.`} />
+          {unranked.length > 0 && (charted ? (
+            <details class="sr-more unranked">
+              <summary>{`${unranked.length} more with too few inspections to rank`}</summary>
+              <ul class="sisters">{unranked.map((x: any) => <li data-s={key(x)} data-types={(x.types ?? []).join(" ")}><a href={x.url}>{x.short}</a></li>)}</ul>
+            </details>
+          ) : (
+            <ul class="sisters unranked">{unranked.map((x: any) => <li data-s={key(x)} data-types={(x.types ?? []).join(" ")}><a href={x.url}>{x.short}</a></li>)}</ul>
+          ))}
+          {searchable && <p class="no-match" data-nomatch hidden>No {b.make} model here matches that. Try a shorter name, or <a href="/#find">search every brand</a>.</p>}
+          <div class="rank-cta">
+            {searchable
+              ? <Fragment><a class="more-btn" href="#model-search" data-searchall>Search All {n(b.models.length)} {b.make} Models</a><p>Looking for another brand? <a href="/#find">Search every bike</a>.</p></Fragment>
+              : <a class="more-btn" href="/#find">Search All Models</a>}
+          </div>
+        </div>
+        {chips.length > 0 && <p class="type-links">See how {b.make} compares with other brands: {chips.map((t: any, i: number) => <Fragment>{i > 0 && ", "}<a href={`/types/${t.slug}/`}>{t.name.toLowerCase().startsWith("caf") ? t.name : t.name.toLowerCase()}</a></Fragment>)}, or the <a href="/most-reliable-motorcycle-brands/">brand ranking</a>.</p>}
+      </section>
+
+      <section id="problems" class="part-sec">
+        <h2><span class="sec-no">{++no}</span>{c.h2.problems}</h2>
+        <p class="capsule" set:html={md(c.problemsCapsule)} />
+        {cats.length > 1 && (
+          <Figure id="parts" no={++fig} title={`Where ${b.make} ${c.kind} fail inspections`} sub="Failed inspections per 100, by area, including wear items"
+            source={`${n(b.tests)} roadworthiness inspections of ${n(b.rated)} ${b.make} models (2005 to 2025), against bikes of the same size, age and mileage.`}
+            legend={[{ cls: "model", label: b.make }, { cls: "group", label: "Similar bikes" }]}>
+            <PartsChart rows={cats} label={`${b.make}: failed inspections per 100, by area`} />
+          </Figure>
+        )}
+        {c.topics.length > 0 ? (
+          <Fragment>
+            <h3 class="sub-h">What Owners Complain About</h3>
+            <ul class="hm-list">{c.topics.map((x: any) => <li><a href={x.url}>{x.name}</a>: {x.pct}% of {b.make} complaints ({n(x.n)}). The average for all brands is {x.avg}%.</li>)}</ul>
+            <p>These only count complaints that say the part itself failed. They show what owners report most, not how often the part fails.</p>
+          </Fragment>
+        ) : (
+          <p>Symptoms and checks: <a href="/problems/brakes/">brakes</a>, <a href="/problems/fuel-system/">fuel</a>, <a href="/problems/battery/">battery</a>, <a href="/problems/clutch/">clutch</a>.</p>
+        )}
       </section>
 
       <section id="recalls" class="part-sec">
-        <h2><span class="sec-no">{++no}</span>{b.make} recalls by year</h2>
+        <h2><span class="sec-no">{++no}</span>{c.h2.recalls}</h2>
         {b.recallCount > 0 ? (
           <Fragment>
-            <p class="capsule"><strong>I count {n(b.recallCount)} separate recalled defects across {b.make} models</strong>, filed with national safety regulators worldwide. Every recall is fixed free at {b.make} dealers, on new and used bikes alike.</p>
-            <Figure id="years" no={2} title={`${b.make} recalls per year, 2000 to 2026`} sub="Separate recalled defects, by the year the first notice was filed"
-              source="Recall notices from national safety regulators worldwide. Notices about the same defect, filed in several countries, count once.">
+            <p class="capsule"><strong>I count {n(b.recallCount)} separate recalled defect{b.recallCount === 1 ? "" : "s"} across {b.make} models</strong>. Recall repairs are free at {b.make} dealers, even on used bikes.</p>
+            <Figure id="years" no={++fig} title={`${b.make} recalls per year, 2000 to 2026`} sub="By the year of the first notice"
+              source="Official recall notices worldwide. Each defect counts once.">
               <YearBars years={b.recallYears} label={`${b.make} recalled defects per year`} />
             </Figure>
-            <h3 class="sub-h">Latest {b.make} recalls</h3>
-            <div class="table-wrap">
-              <table class="register wide">
-                <thead><tr><th scope="col">Filed</th><th scope="col">Bikes</th><th scope="col">Part</th><th scope="col">Notice</th></tr></thead>
-                <tbody>
-                  {b.recalls.slice(0, 8).map((r: any) => (
-                    <tr><td class="num">{dateText(r.date)}</td><td>{r.models.slice(0, 4).map((x: any, i: number) => <Fragment>{i > 0 && ", "}<a href={x.url}>{x.short}</a></Fragment>)}</td><td>{r.part.charAt(0).toUpperCase() + r.part.slice(1)}</td><td>{r.notices.slice(0, 2).map((x: any) => x.url ? <a class="ref" href={x.url} rel="noopener">{x.label}</a> : <span class="ref">{x.label}</span>)}</td></tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <h3 class="sub-h">Latest {b.make} Recalls</h3>
+            <RecallTable rows={b.recalls.slice(0, 8)} name="short" max={4} />
           </Fragment>
         ) : <p>There are no recalls on record for any {b.make} model with any of the national safety regulators I track, as of November 2026.</p>}
       </section>
 
       {hasOwners && (
         <section id="owners" class="part-sec">
-          <h2><span class="sec-no">{++no}</span>What {b.make} owners report</h2>
-          {b.complaintGroups.length > 0 && <p>Owners have filed <strong>{n(b.complaints)} complaints</strong> about {b.make} motorcycles with safety regulators. They're reports, not checked findings. The most common topics: {b.complaintGroups.slice(0, 4).map((g: any) => `the ${g[0]} (${n(g[1])})`).join(", ")}.</p>}
+          <h2><span class="sec-no">{++no}</span>{c.h2.owners}</h2>
+          {c.owners && <p set:html={md(c.owners)} />}
           {b.quotes.length > 0 && (
             <div class="quotes two">
               {b.quotes.slice(0, 4).map((q: any) => (
@@ -109,10 +164,10 @@ let no = 0;
         </section>
       )}
 
-      <Faq faqs={c.faqs} no={++no} />
-      <p class="sources-line">Every comparison is with bikes of the same engine size, age and mileage. <a href="/about/methodology/#score">How the score works</a>, or compare models from every brand on the <a href="/types/">bike type pages</a>.</p>
+      <Faq faqs={c.faqs} no={++no} title={c.h2.faq} />
+      <p class="sources-line"><a href="/about/methodology/#score">How the score works</a> · <a href="/most-reliable-motorcycles/">Most reliable motorcycles</a> · <a href="/compare/">Compare brands</a></p>
     </article>
   </div>
 </main>
-<Fragment slot="scripts"><script src="/js/pages.js" is:inline defer></script>{rankedCount(rankRows) >= 2 && <script src="/js/score.js" is:inline defer></script>}</Fragment>
+<Fragment slot="scripts"><script src="/js/pages.js?v=2" is:inline defer></script>{charted && <script src="/js/score.js" is:inline defer></script>}</Fragment>
 </Base>

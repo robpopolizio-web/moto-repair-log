@@ -1,0 +1,120 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHead from "../../components/PageHead.astro";
+import Faq from "../../components/Faq.astro";
+import Figure from "../../components/Figure.astro";
+import RecallTable from "../../components/RecallTable.astro";
+import YearBars from "../../components/YearBars.astro";
+import problems from "../../data/problems.json";
+import { md } from "../../lib/md";
+import { n, r1, PUBLISHED_2, UPDATED_TEXT } from "../../lib/fmt";
+import { articleNode, ref, DATASET } from "../../lib/schema";
+
+export function getStaticPaths() {
+  return (problems as any).pages.map((p: any) => ({ params: { part: p.slug }, props: { p } }));
+}
+const { p } = Astro.props as { p: any };
+const path = p.url;
+const top = Math.max(...p.signs.map((s: any) => s.pct));
+const toc = [["signs", "Signs and causes"], ["owners", "What owners report"], ...(p.tests ? [["tests", "Worst in inspections"]] : []), ["bikes", "Most complaints"], ["recalls", "Recalls"], ["used", "Check a used bike"], ["faq", "Questions"]];
+const schema = {
+  crumbs: [["Common problems", "/problems/"], [p.name, path]] as [string, string][], faqs: p.faqs, mainEntity: ref(path, "#article"), published: PUBLISHED_2,
+  nodes: [articleNode(path, "Article", p.h1, p.description, { isBasedOn: DATASET }, PUBLISHED_2)],
+};
+let no = 0, fig = 0;
+---
+<Base title={p.title} description={p.description} path={path} schema={schema} bodyClass="page type-page" skipTo="#article">
+<main id="article">
+  <PageHead crumbs={[{ label: "Home", href: "/" }, { label: "Common problems", href: "/problems/" }, { label: p.name }]} h1={p.h1} byline={`By Marc · Updated ${UPDATED_TEXT}`}>
+    <aside class="plate" aria-label={`${p.name} at a glance`}>
+      <p class="plate-model"><span>{p.name}</span></p>
+      <dl>
+        <div><dt>Owner complaints</dt><dd class="num">{n(p.complaints)}</dd></div>
+        <div><dt>Share of all complaints</dt><dd>{r1(p.share)}%</dd></div>
+        <div><dt>Recalled defects</dt><dd class="num">{n(p.recallCount)}</dd></div>
+        {p.tests && <div><dt>Brakes fail inspections</dt><dd>{r1(p.tests.rate)} in every 100</dd></div>}
+      </dl>
+    </aside>
+  </PageHead>
+  <div class="doc doc-hub">
+    <nav class="toc-rail" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ol>{toc.map(([id, l], i) => <li><a href={`#${id}`}><b>{i + 1}</b>{l}</a></li>)}</ol>
+    </nav>
+    <article class="body">
+      <section id="signs" class="part-sec">
+        <h2><span class="sec-no">{++no}</span>{p.signsTitle}</h2>
+        <p class="capsule" set:html={md(p.signsCapsule)} />
+        <div class="table-wrap wide">
+          <table class="index-table symptoms">
+            <caption>Use this as a starting point, because different faults can cause the same symptom. Your bike's manual comes first. Rows without a source are general advice.</caption>
+            <thead><tr><th scope="col">What you notice</th><th scope="col">Likely cause</th><th scope="col">Check first</th><th scope="col">Source</th></tr></thead>
+            <tbody>{p.rows.map((x: any) => <tr><td>{x.see}</td><td>{x.cause}</td><td>{x.check}</td><td>{x.source ? <a href={x.source.url} rel="noopener">{x.source.name}</a> : "General advice"}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <p class="warn" set:html={md(p.warn)} />
+      </section>
+
+      <section id="owners" class="part-sec">
+        <h2><span class="sec-no">{++no}</span>{p.h2.owners}</h2>
+        <p class="capsule" set:html={md(p.ownersCapsule)} />
+        <h3 class="sub-h">What Owners Say Went Wrong</h3>
+        <ul class="sign-list">{p.signs.map((s: any) => <li><span>{s.label}</span><span class="bar" aria-hidden="true"><i style={`--v:${(100 * s.pct) / top}%`}></i></span><b>{s.pct}%</b></li>)}</ul>
+        <ul class="hm-list">{p.ownersNotes.map((x: string) => <li set:html={md(x)} />)}</ul>
+        {p.inspect && <p>{p.inspect}</p>}
+      </section>
+
+      {p.tests && (
+        <section id="tests" class="part-sec">
+          <h2><span class="sec-no">{++no}</span>{p.h2.tests}</h2>
+          <p class="capsule" set:html={md(p.tests.capsule)} />
+          {[["Furthest behind similar bikes", p.tests.worst], ["Furthest ahead of similar bikes", p.tests.best]].map(([t, rows]: any) => (
+            <div class="table-wrap wide">
+              <table class="index-table">
+                <caption>{t}: brake failures per 100 inspections, for motorcycles over 125 cc with at least 2,000 inspections.</caption>
+                <thead><tr><th scope="col">{t}</th><th scope="col" class="r">Failed per 100</th><th scope="col" class="r">Similar bikes</th><th scope="col" class="r">Inspections</th></tr></thead>
+                <tbody>{rows.map((x: any) => <tr><td><a href={x.url}>{x.name}</a></td><td class="r"><b>{r1(x.m)}</b></td><td class="r">{r1(x.g)}</td><td class="r">{n(x.tests)}</td></tr>)}</tbody>
+              </table>
+            </div>
+          ))}
+        </section>
+      )}
+
+      <section id="bikes" class="part-sec">
+        <h2><span class="sec-no">{++no}</span>{p.h2.bikes}</h2>
+        <p class="capsule" set:html={md(p.bikesCapsule)} />
+        <div class="table-wrap wide">
+          <table class="index-table">
+            <caption>Bikes are ranked by the share of their own complaints, and small numbers count for less, so the order doesn't exactly follow the percentages. Each has at least 10 complaints, at least 4 of them about this part. "Main issue" is blank when no issue appears in at least half of a bike's complaints about this part.</caption>
+            <thead><tr><th scope="col">Bike</th><th scope="col" class="r">Complaints about it</th><th scope="col">Mostly model years</th><th scope="col">Main issue</th><th scope="col" class="r">Related recalls</th></tr></thead>
+            <tbody>{p.bikes.map((x: any) => <tr><td><a href={x.url}>{x.name}</a></td><td class="r"><b>{x.pct}%</b> ({x.n} of {x.of})</td><td>{x.years || "No clear pattern"}</td><td>{x.sign}</td><td class="r">{x.recalls || ""}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <p>A bike with more complaints about this part isn't always less reliable. Its other parts may simply give owners less to complain about. Check its page for its inspections and recalls too.</p>
+      </section>
+
+      <section id="recalls" class="part-sec">
+        <h2><span class="sec-no">{++no}</span>{p.h2.recalls}</h2>
+        <p class="capsule" set:html={md(p.recallsCapsule)} />
+        <Figure id="years" no={++fig} title={`${p.adj} recalls per year, 2000 to 2026`} sub="Separate recalled defects, by the year the first notice was filed"
+          source="Recall notices from national safety regulators worldwide. The same defect recalled in several countries counts once.">
+          <YearBars years={p.recallYears} label={`${p.adj} recalled defects per year`} />
+        </Figure>
+        <h3 class="sub-h">Latest Recalls</h3>
+        <RecallTable rows={p.recalls} />
+      </section>
+
+      <section id="used" class="part-sec">
+        <h2><span class="sec-no">{++no}</span>{p.h2.used}</h2>
+        <ul class="hm-list">{p.used.map((x: string) => <li set:html={md(x)} />)}</ul>
+        <p>For the rest of the bike, use the <a href="/blog/used-motorcycle-checklist/">used motorcycle checklist</a>.</p>
+      </section>
+
+      <Faq faqs={p.faqs} no={++no} title={p.h2.faq} />
+      <p>Other guides: {p.more.map((x: any, i: number) => <Fragment>{i > 0 && ", "}<a href={x.url}>{x.name}</a></Fragment>)}, or <a href="/problems/">all common problems</a>.</p>
+      <p class="sources-line">Repair guides: {p.sources.map((s: any, i: number) => <Fragment>{i > 0 && "; "}<a href={s.url} rel="noopener">{s.name}</a></Fragment>)}. The complaint and recall figures are my own counts. See <a href="/about/methodology/#complaint-topics">how complaints are sorted</a>.</p>
+    </article>
+  </div>
+</main>
+<script slot="scripts" src="/js/pages.js?v=2" is:inline defer></script>
+</Base>
