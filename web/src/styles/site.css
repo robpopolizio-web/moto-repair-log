@@ -189,3 +189,9 @@ a{text-decoration-line:underline}
 .page-head h1.long{font-size:clamp(1.9rem,2.9vw,3.1rem);line-height:1.02}
 .page-head h1.long .lo{font-size:.62em;line-height:1.1;margin-top:.25em;letter-spacing:0}
 @media (max-width:700px){.page-head h1.long{font-size:clamp(1.45rem,6.4vw,1.9rem)}}
+
+/* bike type pages: headings in Title Case, not capitals */
+.type-page .page-head h1,.type-page .part-sec>h2{text-transform:none}
+.type-page .unranked{margin:0 0 28px}
+.type-page .hm-list{margin:0 0 22px;padding-left:1.2em;list-style:disc}
+.type-page .hm-list li{margin:0 0 8px}

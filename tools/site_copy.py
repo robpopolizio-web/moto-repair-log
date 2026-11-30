@@ -1256,83 +1256,192 @@ def singular(nl):
     return nl[:-1] if nl.endswith("s") else nl
 
 
+# What each type is called in headings and sentences: (plural, singular). "{YEAR}" in the copy is
+# filled in by the page template and kept current by functions/types/[[path]].js.
+TYPE_LABEL = {
+    "dual-sport": ("dual sport motorcycles", "dual sport motorcycle"), "adventure": ("adventure motorcycles", "adventure motorcycle"),
+    "cruiser": ("cruiser motorcycles", "cruiser motorcycle"), "touring": ("touring motorcycles", "touring motorcycle"),
+    "sport-touring": ("sport touring motorcycles", "sport touring motorcycle"), "supersport": ("supersport motorcycles", "supersport motorcycle"),
+    "superbike": ("superbikes", "superbike"), "naked": ("naked motorcycles", "naked motorcycle"), "muscle": ("muscle motorcycles", "muscle motorcycle"),
+    "scrambler": ("scrambler motorcycles", "scrambler motorcycle"), "cafe-racer": ("café racer motorcycles", "café racer motorcycle"),
+    "modern-classic": ("modern classic motorcycles", "modern classic motorcycle"), "classic": ("classic motorcycles", "classic motorcycle"),
+    "flat-tracker": ("flat tracker motorcycles", "flat tracker motorcycle"), "bagger": ("bagger motorcycles", "bagger motorcycle"),
+    "dirt-bike": ("dirt bikes", "dirt bike"), "trials": ("trials motorcycles", "trials motorcycle"), "supermoto": ("supermoto motorcycles", "supermoto motorcycle"),
+    "minibike": ("minibikes", "minibike"), "scooter": ("scooters", "scooter"), "moped": ("mopeds", "moped"),
+    "underbone": ("underbone motorcycles", "underbone motorcycle"), "tricycle": ("three-wheel motorcycles", "three-wheel motorcycle"),
+    "electric": ("electric motorcycles", "electric motorcycle"), "sidecar": ("sidecar motorcycles", "sidecar motorcycle"),
+}
+HI_MIN = 300        # inspections past 20,000 miles a bike needs before it's named for high mileage
+HI_PRIOR = 20       # pulls small samples back toward "same as similar bikes"
+HI_RATIO = 0.9      # at least 10% fewer failures than similar bikes after that
+
+
+def title_case(s):
+    """Every Word Starts With A Capital, Including Short Ones And Hyphenated Parts."""
+    return re.sub(r"(^|[\s(-])([^\W\d_])", lambda m: m.group(1) + m.group(2).upper(), s)
+
+
+def high_mileage(x, by_url):
+    """(shrunk ratio of failures to expected past 20,000 miles, record) or None."""
+    lk = ((by_url.get(x["url"]) or {}).get("mot") or {}).get("like") or {}
+    n = lk.get("hiTests") or 0
+    if n < HI_MIN or lk.get("hiFail") is None or not lk.get("hiExp"):
+        return None
+    got, exp = lk["hiFail"] * n / 100, lk["hiExp"] * n / 100
+    return (got + HI_PRIOR) / (exp + HI_PRIOR), lk
+
+
 def type_copy(t, by_url, types):
-    name = t["name"]
-    nl = tname_lower(name)
+    pl, sg = TYPE_LABEL[t["slug"]]
     by_slug = {x["slug"]: x for x in types}
-    rated = [x for x in t["models"] if x["delta"] is not None]
+    link = lambda x: f"[{x['name']}]({x['url']})"
+    Pl = pl[0].upper() + pl[1:]
     paras, faqs = [], []
     sc = t.get("score")
-    if t["fail"] is not None and sc:
-        cap = (f"As a group, {nl} score {sc['v']} out of 100 for reliability, {BAND_PHRASE[sc['band']]}. "
-               f"They fail {per100(t['fail'])} inspections, against {r1(t['expected'])} for bikes of the same engine sizes, ages and mileage. "
-               f"That's across {fmt(t['tests'])} inspections of {t['rated']} model{'s' if t['rated'] != 1 else ''}.")
+
+    # ---------- the most reliable: own score, 500+ inspections, above average
+    sure = sorted([x for x in t["models"] if x.get("score") is not None and x.get("own") and x.get("conf") in ("high", "medium")],
+                  key=lambda x: (-x["score"], -x["tests"], x["url"]))
+    modern = sure if t["slug"] == "classic" else [x for x in sure if not x.get("classic")]
+    # newer bikes first; classics only count when fewer than three newer ones score above average
+    pool = modern if sum(x["score"] > 50 for x in modern) >= 3 else sure
+    best = [x for x in pool if x["score"] > 50][:3]
+    skipped = bool(best) and any(x.get("classic") and x["score"] >= best[-1]["score"] for x in sure if x not in pool)
+    if best:
+        cap = f"**The most reliable {sg} in {{YEAR}} is the {link(best[0])}**, with a reliability score of {best[0]['score']} out of 100"
+        if len(best) == 3:
+            cap += f", followed by the {link(best[1])} ({best[1]['score']}) and the {link(best[2])} ({best[2]['score']})."
+        elif len(best) == 2:
+            cap += f", followed by the {link(best[1])} ({best[1]['score']}). They're the only two with 500 or more inspections that score above the average of 50."
+        elif len(sure) == 1:
+            cap += f". It's the only {sg} with 500 or more inspections, so there's nothing else to rank it against yet."
+        else:
+            cap += ". It's the only one with 500 or more inspections that scores above the average of 50."
+        if skipped:
+            cap += " That leaves out classics built mostly before 1990, which are in the ranking below."
+    elif sure:
+        top = sure[0]
+        cap = (f"**No {sg} with 500 or more inspections scores above average for reliability in {{YEAR}}.** "
+               f"Among those, the {link(top)} comes closest, with {top['score']} out of 100, where 50 is average.")
     else:
-        cap = f"There are too few inspections of {nl} for a group failure rate. I hold {t['count']} model page{'s' if t['count'] != 1 else ''} of this type, each with its own recalls."
-    sure = [x for x in t["models"] if x.get("score") is not None and x.get("conf") in ("high", "medium")] or [x for x in t["models"] if x.get("score") is not None and x.get("own")]
-    if sure:
-        best = sorted(sure, key=lambda x: -x["score"])[:3]
-        paras.append(f"**The most reliable {nl} on the records:** " + join_and([f"[{x['name']}]({x['url']}) (score {x['score']})" for x in best]) + ".")
-        wst = [x for x in sorted(sure, key=lambda x: x["score"])[:3] if x["score"] <= 40]
-        if wst:
-            paras.append("**The least reliable:** " + join_and([f"[{x['name']}]({x['url']}) (score {x['score']})" for x in wst]) + ".")
-    if t["cats"]:
-        c = t["cats"][0]
-        gap = sorted(t["cats"], key=lambda c: -(c["m"] - c["g"]))[0]
-        s = f"{name} fail most on {low(c['label'])}, {per100(c['m'])} inspections."
-        if gap["m"] - gap["g"] > 0.3:
-            s += f" Compared with other bikes their size, they fall furthest behind on {low(gap['label'])} ({r1(gap['m'])} against {r1(gap['g'])})."
-        paras.append(s)
+        cap = (f"**There isn't enough data to name the most reliable {sg} in {{YEAR}}.** "
+               f"No model has the 500 inspections I need to compare them fairly. Their recalls are still worth checking before you buy.")
+
+    if best and any(x.get("own") and x.get("conf") == "low" and x.get("score") is not None and x["score"] > best[-1]["score"]
+                    and (pool is sure or not x.get("classic")) for x in t["models"]):
+        cap += " Bikes with fewer than 500 inspections aren't counted here, even if they score higher in the ranking below."
+
+    # ---------- brands: inspection-weighted average of their models of this type
+    by_brand = defaultdict(list)
+    for x in pool:
+        by_brand[x["make"]].append(x)
+    brands = []
+    for mk, xs in by_brand.items():
+        tests = sum(x["tests"] for x in xs)
+        if len(xs) >= 3 and tests >= 5000:
+            brands.append((round(sum(x["score"] * x["tests"] for x in xs) / tests), tests, mk, len(xs)))
+    brands.sort(key=lambda b: (-b[0], -b[1], b[2]))
+    good = [b for b in brands if b[0] > 50][:3]
+    if len(good) >= 2 and best:
+        cap += f" By brand, {join_and([b[2] for b in good])} score highest on average."
+
+    if t["fail"] is not None and sc:
+        paras.append(f"As a group, {pl} score {sc['v']} out of 100, {BAND_PHRASE[sc['band']]}. "
+                     f"They fail {per100(t['fail'])} inspections, against {r1(t['expected'])} for bikes of the same engine sizes, ages and mileage. "
+                     f"That's across {fmt(t['tests'])} inspections of {t['rated']} model{'s' if t['rated'] != 1 else ''}.")
+    named = {x["url"] for x in best}
+    wst = [x for x in sorted(pool, key=lambda x: (x["score"], x["url"])) if x["score"] <= 40 and x["url"] not in named][:3] if len(pool) >= 5 else []
+    if wst:
+        paras.append("**The lowest scores:** " + join_and([f"{link(x)} ({x['score']})" for x in wst]) + ".")
     if t["slug"] == "touring" and "bagger" in by_slug:
-        paras.append(f"Baggers, the touring bikes with fixed hard bags and a fork-mounted fairing, are ranked separately on the [baggers page](/types/bagger/).")
+        paras.append("Baggers, the touring bikes with fixed hard bags and a fork-mounted fairing, are ranked separately on the [baggers page](/types/bagger/).")
     rel = [by_slug[r] for r in t["related"] if r in by_slug]
     if rel:
-        paras.append("Close relatives: " + join_and([f"[{tname_lower(x['name'])}]({x['url']})" for x in rel]) + ".")
-    if sure and rated:
-        x = max(sure, key=lambda x: x["score"])
-        faqs.append({"q": f"What is the most reliable {singular(nl)}?", "a":
-                     f"On the records, the {x['name']} is the most reliable of the {nl} with plenty of data, with a reliability score of {x['score']} out of 100. "
-                     + (f"It fails {r1(x['fail'])} in every 100 inspections, {r1(abs(x['delta']))} points {'better' if x['delta'] < 0 else 'worse'} than bikes of its size, age and mileage, from {fmt(x['tests'])} inspections. " if x.get("delta") is not None else "")
-                     + f"The score compares each bike with others its size, so big and small bikes are judged fairly. See the [{x['name']} page]({x['url']}) for its weak spots."})
+        paras.append("Close relatives: " + join_and([f"[{TYPE_LABEL[x['slug']][0]}]({x['url']})" for x in rel]) + ".")
+
+    # ---------- what breaks
+    parts_cap, parts_para = "", ""
+    if t["cats"]:
+        c = t["cats"][0]
+        rest = [x for x in t["cats"][1:3] if x["m"] > 0]
+        parts_cap = (f"**{c['label']} {'are' if c['label'].endswith('s') else 'is'} the most common problem on {pl}**, "
+                     f"failing {per100(c['m'])} inspections, against {r1(c['g'])} for bikes of the same sizes.")
+        if rest:
+            parts_cap += f" Next come {join_and([low(x['label']) + ' (' + r1(x['m']) + ')' for x in rest])}."
+        gap = sorted(t["cats"], key=lambda c: -(c["m"] - c["g"]))[0]
+        if gap["m"] - gap["g"] > 0.3:
+            parts_para = f"Compared with other bikes their size, {pl} fall furthest behind on {low(gap['label'])} ({r1(gap['m'])} against {r1(gap['g'])})."
+
+    # ---------- high mileage
+    hm = []
+    for x in pool:
+        if x["score"] > 50:
+            h_ = high_mileage(x, by_url)
+            if h_ and h_[0] <= HI_RATIO:
+                hm.append((h_[0], x, h_[1]))
+    hm.sort(key=lambda v: (v[0], v[1]["url"]))
+    hm = hm[:4]
+    miles_list = []
+    if hm:
+        names = join_and(["the " + link(x) for _, x, _ in hm])
+        names = names[0].upper() + names[1:]
+        miles_cap = (f"**{names} {'are the best ' + pl if len(hm) > 1 else 'is the best ' + sg} for high mileage, durability and reliability.** "
+                     f"{'They each score' if len(hm) > 1 else 'It scores'} above average overall and {'have' if len(hm) > 1 else 'has'} fewer failures than similar bikes past 20,000 miles.")
+        miles_list = [f"**{link(x)}:** {r1(lk['hiFail'])} in every 100 inspections past 20,000 miles failed, against {r1(lk['hiExp'])} for similar bikes "
+                      f"({fmt(lk['hiTests'])} inspections)." for _, x, lk in hm]
+    else:
+        miles_cap = (f"**No {sg} has a strong enough record past 20,000 miles to recommend for high mileage.** "
+                     f"To be named here, a bike needs an above-average score, {HI_MIN} or more inspections past 20,000 miles and clearly fewer failures than similar bikes.")
+
+    # ---------- questions
+    if good:
+        b = good[0]
+        faqs.append({"q": f"Which brand makes the most reliable {pl}?", "a":
+                     f"{b[2]} has the highest average score for {pl}, at {b[0]} out of 100 across {b[3]} models. "
+                     + (f"Next {'come' if len(good) > 2 else 'comes'} {join_and([f'{g[2]} ({g[0]})' for g in good[1:]])}. " if len(good) > 1 else "No other brand with enough data scores above average. ")
+                     + "Models with more inspections count for more. A brand needs at least three scored models of this type and 5,000 inspections to be compared."})
     if t["miles"]:
         hi = next((x for x in t["miles"] if x["band"] == "Over 40,000" and x["m"] is not None), None)
         if hi:
             d = hi["m"] - hi["g"]
-            faqs.append({"q": f"Do {nl} last past 40,000 miles?", "a":
-                         f"{name} past 40,000 miles fail {per100(hi['m'])} inspections, against {r1(hi['g'])} for other bikes their size at that mileage. "
+            faqs.append({"q": f"Do {pl} last past 40,000 miles?", "a":
+                         f"{Pl} past 40,000 miles fail {per100(hi['m'])} inspections, against {r1(hi['g'])} for other bikes their size at that mileage. "
                          + ("They hold up better than most as the miles build." if d < -1 else "They wear a little faster than most." if d > 1 else "They age about like any other bike.")
                          + f" That's from {fmt(hi['tests'])} inspections past 40,000 miles. Individual models vary, so check the model's own page."})
-    if t["cats"] and len(t["cats"]) > 2:
-        c = t["cats"][0]
-        faqs.append({"q": f"What breaks most often on {nl}?", "a":
-                     f"{c['label']} is the top reason {nl} fail an inspection, at {per100(c['m'])} inspections. "
-                     f"Next come {low(t['cats'][1]['label'])} ({r1(t['cats'][1]['m'])}) and {low(t['cats'][2]['label'])} ({r1(t['cats'][2]['m'])}). "
-                     "Most of these are cheap fixes. The model pages show which parts each bike is worse at than its rivals."})
     if t["recallCount"]:
-        faqs.append({"q": f"How many {nl} have been recalled?", "a":
-                     f"I count {t['recallCount']} separate recalled defects across the {t['count']} {nl} on this site. "
+        faqs.append({"q": f"How many {pl} have been recalled?", "a":
+                     f"I count {t['recallCount']} separate recalled defect{'s' if t['recallCount'] != 1 else ''} across the {t['count']} {pl} on this site. "
                      f"They come from national safety regulators worldwide. A recall repair is free at the brand's dealers, "
                      f"so a recall is mostly a reason to check the VIN, not to avoid a bike."})
-    if t["complaintGroups"] and len(faqs) < 5:
+    if t["complaintGroups"]:
         g, k = t["complaintGroups"][0]
-        faqs.append({"q": f"What do owners of {nl} complain about?", "a":
-                     f"The {g} come{'' if g.endswith('s') else 's'} up most in owner complaints about {nl}, in {k} reports to safety regulators. These are reports owners filed, not checked findings. "
+        faqs.append({"q": f"What do owners of {pl} complain about?", "a":
+                     f"The {g} come{'' if g.endswith('s') else 's'} up most in owner complaints about {pl}, in {k} report{'s' if k != 1 else ''} to safety regulators. These are reports owners filed, not checked findings. "
                      f"Each model page shows its own complaints next to its inspection record. That makes it easier to tell a pattern from one bad bike."})
+    if sure:
+        faqs.append({"q": f"How are {pl} ranked?", "a":
+                     f"Each {sg} gets a score out of 100, where 50 is average. It's based on inspection failures and recalls, compared with similar bikes, so big and small bikes are judged fairly. "
+                     f"Owner complaints don't change the score. The [methodology page]({METHOD}#score) shows how it's worked out."})
     if len(faqs) < 4:
-        faqs.append({"q": f"Why are there so few {nl} with failure rates?", "a":
-                     f"Most {nl} are rare in the inspection records, so few have the 100 inspections I need before showing a rate. "
+        faqs.append({"q": f"Why are there so few {pl} with failure rates?", "a":
+                     f"Most {pl} are rare in the inspection records, so few have the 100 inspections I need before showing a rate. "
                      f"Below that, one neglected bike can swing the numbers. Their recalls are still listed on each model page. "
                      f"The [methodology page]({METHOD}#sample-size) explains the cut-off."})
     if len(faqs) < 4 and t["brands"]:
-        faqs.append({"q": f"Which brands make the most {nl}?", "a":
-                     f"On this site, {join_and([f'{b} ({n})' for b, n in t['brands'][:4]])} have the most {nl}. "
-                     f"Each brand page compares its models with bikes their size. That shows whether a brand's {nl} stand out or follow the crowd. "
-                     f"The list below ranks every model of this type."})
-    title = t["arch"].get("Meta Title") or f"Most Reliable {name}"
-    if len(title) > 60:
-        title = f"Most Reliable {name}"
-    desc = f"Which {nl} break least, and what fails on each? See {t['count']} models ranked by reliability score, from inspection records and recalls."
-    if len(desc) > 158:
-        desc = f"Which {nl} break least? See every model ranked by its records."
-    return {"h1": t["arch"].get("H1") or f"{name}: reliability by model", "title": title, "description": desc,
-            "capsule": cap, "paras": paras, "faqs": faqs[:6]}
+        faqs.append({"q": f"Which brands make the most {pl}?", "a":
+                     f"On this site, {join_and([f'{b} ({n})' for b, n in t['brands'][:4]])} {'have' if len(t['brands']) > 1 else 'has'} the most {pl}. "
+                     f"Each brand page compares its models with bikes their size. That shows whether a brand's {pl} stand out or follow the crowd. "
+                     f"Every model of this type is linked from this page."})
+    if len(faqs) < 4:
+        faqs.append({"q": f"What should I check before buying {an(sg)}?", "a":
+                     f"Start with the VIN and make sure every recall repair has been done. Then open the model's page for its recall history and any inspection or owner records. "
+                     f"The [used bike checklist](/blog/used-motorcycle-checklist/) covers the rest, part by part."})
+
+    h1 = title_case(f"most reliable {pl} in {{YEAR}}")
+    desc = f"See the most reliable {pl} in {{YEAR}}, what breaks most, and the best for high mileage, based on inspections and recalls."
+    return {"h1": h1, "title": h1, "description": desc, "plural": pl, "singular": sg, "capsule": cap, "paras": paras,
+            "h2": {"reliable": title_case(f"what is the most reliable {sg} in {{YEAR}}?"),
+                   "parts": title_case(f"the most common problems on {pl}"),
+                   "miles": title_case(f"best {pl} for high mileage, durability and reliability"),
+                   "recalls": title_case(f"{sg} recalls"), "faq": "Frequently Asked Questions"},
+            "partsCapsule": parts_cap, "partsPara": parts_para, "milesCapsule": miles_cap, "milesList": miles_list, "faqs": faqs[:6]}
