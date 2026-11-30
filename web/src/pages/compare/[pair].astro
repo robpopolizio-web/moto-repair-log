@@ -65,7 +65,7 @@ let no = 0;
         <h2><span class="sec-no">{++no}</span>{a} vs {b} By Bike Type And Size</h2>
         <div class="table-wrap wide">
           <table class="index-table vs-table">
-            <caption>Average scores, with the number of models behind each.</caption>
+            <caption>Average scores.</caption>
             <thead><tr><th scope="col">Type or size</th><th scope="col" class="r">{a}</th><th scope="col" class="r">{b}</th></tr></thead>
             <tbody>
               {p.types.map((t: any) => <tr><td><a href={`/types/${t.slug}/`}>{t.label}</a></td><td class={win(t.a, t.b)}>{t.a}<small>{t.na} models</small></td><td class={win(t.b, t.a)}>{t.b}<small>{t.nb} models</small></td></tr>)}
@@ -134,7 +134,7 @@ let no = 0;
       <Faq faqs={p.faqs} no={++no} title="Frequently Asked Questions" />
       <h2 class="sub-h">More Comparisons</h2>
       <ul class="sisters">{p.more.map((x: any) => <li><a href={x.url}>{x.name}</a></li>)}<li><a href="/compare/">All comparisons</a></li></ul>
-      <p class="sources-line">See how every brand ranks on the <a href="/most-reliable-motorcycle-brands/">brand ranking</a>, or read <a href="/about/methodology/#comparisons">how brands are compared</a>. For symptoms and what to check, see <a href="/problems/">common problems</a>.</p>
+      <p class="sources-line">See how every brand ranks on the <a href="/most-reliable-motorcycle-brands/">brand ranking</a>, or read <a href="/about/methodology/#comparisons">how brands are compared</a>.</p>
     </article>
   </div>
 </main>

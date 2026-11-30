@@ -1837,7 +1837,7 @@ Sondors,MetaCycle,/sondors/metacycle/,Naked,Electric,rule
 Husaberg,FE450,/husaberg/fe450/,Dirt bike,,rule
 Morini,35,/morini/35/,Classic,,rule
 White Knuckle,125,/white-knuckle/125/,Naked,,guessed from brand (check)
-Montesa,Cota 247,/montesa/cota-247/,Trials,,rule
+Montesa,Cota 4RT / 315R,/montesa/cota-4rt-315r/,Trials,,rule
 Vmoto,CPA None,/vmoto/cpa-none/,Scooter,Electric,rule
 Hartford,HD-125L,/hartford/hd-125l/,Naked,,guessed from brand (check)
 Direct Bikes,DB50QT,/direct-bikes/db50qt/,Moped (50 cc),Scooter,rule
@@ -1862,3 +1862,224 @@ Taotao,ATM50-A,/taotao/atm50-a/,,,not a motorcycle (ATV or three-wheeled car)
 Ic,Zhejiang Xingyue Vehicle Co,/ic/zhejiang-xingyue-vehicle-co/,,,not a motorcycle (ATV or three-wheeled car)
 LiveWire,S2 Del Mar,/livewire/s2-del-mar/,Naked,Electric,rule
 Brammo,Empulse,/brammo/empulse/,Naked,Electric,rule
+Honda,CBR900RR Fireblade,/honda/cbr900rr-fireblade/,Superbike,,rule
+Honda,CBR1100XX Super Blackbird,/honda/cbr1100xx-super-blackbird/,Sport touring,,rule
+Honda,C90 Cub,/honda/c90-cub/,Underbone,,rule
+Honda,PCX125,/honda/pcx125/,Scooter,,rule
+Honda,VTR1000F Firestorm (Super Hawk),/honda/vtr1000f-firestorm-super-hawk/,Superbike,,rule
+Honda,ST1300 Pan European,/honda/st1300-pan-european/,Sport touring,,rule
+Honda,ST1100 Pan European,/honda/st1100-pan-european/,Sport touring,,rule
+Honda,SH125,/honda/sh125/,Scooter,,rule
+Honda,SH300,/honda/sh300/,Scooter,,rule
+Honda,SH50,/honda/sh50/,Moped (50 cc),Scooter,rule
+Honda,Rebel (unspecified),/honda/rebel-unspecified/,Cruiser,,rule
+Honda,VTR1000F Firestorm,/honda/vtr1000f-firestorm/,Superbike,,rule
+Honda,MT50,/honda/mt50/,Moped (50 cc),Dual sport,rule
+Honda,Lead 110,/honda/lead-110/,Scooter,,rule
+Honda,Reflex NSS250,/honda/reflex-nss250/,Scooter,,rule
+Yamaha,FZS600 Fazer,/yamaha/fzs600-fazer/,Naked,,rule
+Yamaha,FZS1000 Fazer,/yamaha/fzs1000-fazer/,Naked,,rule
+Yamaha,YZF-R125,/yamaha/yzf-r125/,Supersport,,rule
+Yamaha,YZF1000R Thunderace,/yamaha/yzf1000r-thunderace/,Superbike,,rule
+Yamaha,Majesty 250,/yamaha/majesty-250/,Scooter,,rule
+Yamaha,MT-125,/yamaha/mt-125/,Naked,,rule
+Yamaha,FZ1 Fazer,/yamaha/fz1-fazer/,Naked,,rule
+Yamaha,MT-03,/yamaha/mt-03/,Naked,,rule
+Yamaha,FZ1,/yamaha/fz1/,Naked,,rule
+Yamaha,FZ8,/yamaha/fz8/,Naked,,rule
+Yamaha,XMAX 125,/yamaha/xmax-125/,Scooter,,rule
+Yamaha,Road Star Warrior,/yamaha/road-star-warrior/,Cruiser,,rule
+Yamaha,XJ600 Diversion,/yamaha/xj600-diversion/,Naked,,rule
+Yamaha,FJ-09,/yamaha/fj-09/,Sport touring,,rule
+Yamaha,XJ900 Diversion,/yamaha/xj900-diversion/,Sport touring,,rule
+Yamaha,Drag Star 650,/yamaha/drag-star-650/,Cruiser,,rule
+Yamaha,XMAX 400,/yamaha/xmax-400/,Scooter,,rule
+Kawasaki,ER-5,/kawasaki/er-5/,Naked,,rule
+Kawasaki,ZRX1100,/kawasaki/zrx1100/,Naked,,rule
+Kawasaki,ZRX1200R,/kawasaki/zrx1200r/,Naked,,rule
+Kawasaki,Versys 1000,/kawasaki/versys-1000/,Adventure,,rule
+Kawasaki,Vulcan S,/kawasaki/vulcan-s/,Cruiser,,rule
+Kawasaki,Ninja ZX-10,/kawasaki/ninja-zx-10/,Superbike,,rule
+Kawasaki,J300,/kawasaki/j300/,Scooter,,rule
+Kawasaki,Ninja 400,/kawasaki/ninja-400/,Supersport,,rule
+Kawasaki,Vulcan 1500 (Vulcan 88),/kawasaki/vulcan-1500-vulcan-88/,Cruiser,,rule
+Kawasaki,Z300,/kawasaki/z300/,Naked,,rule
+Harley-Davidson,Sportster (XL),/harley-davidson/sportster-xl/,Cruiser,,rule
+Harley-Davidson,FXR Super Glide,/harley-davidson/fxr-super-glide/,Cruiser,,rule
+Harley-Davidson,Rocker C,/harley-davidson/rocker-c/,Cruiser,,rule
+Harley-Davidson,Dyna (unspecified),/harley-davidson/dyna-unspecified/,Cruiser,,rule
+Harley-Davidson,1340 Evolution (unspecified),/harley-davidson/1340-evolution-unspecified/,Cruiser,,rule
+Harley-Davidson,MT350 (military),/harley-davidson/mt350-military/,Dual sport,,rule
+Harley-Davidson,Springer Softail,/harley-davidson/springer-softail/,Cruiser,,rule
+Harley-Davidson,Low Rider (FXRS),/harley-davidson/low-rider-fxrs/,Cruiser,,rule
+Harley-Davidson,V-Rod (VRSCB),/harley-davidson/v-rod-vrscb/,Muscle,,rule
+Harley-Davidson,Cross Bones,/harley-davidson/cross-bones/,Cruiser,,rule
+Harley-Davidson,Electra Glide (FLH),/harley-davidson/electra-glide-flh/,Touring,,rule
+Harley-Davidson,Electra Glide (FL),/harley-davidson/electra-glide-fl/,Touring,,rule
+Harley-Davidson,Softail Springer Classic,/harley-davidson/softail-springer-classic/,Cruiser,,rule
+Harley-Davidson,Dyna Super Glide T-Sport,/harley-davidson/dyna-super-glide-t-sport/,Cruiser,,rule
+Harley-Davidson,Touring (unspecified),/harley-davidson/touring-unspecified/,Touring,,rule
+Harley-Davidson,Sportster 1000 (XLH),/harley-davidson/sportster-1000-xlh/,Cruiser,,rule
+Harley-Davidson,Dyna Low Rider S,/harley-davidson/dyna-low-rider-s/,Cruiser,,rule
+Harley-Davidson,Tour Glide Classic,/harley-davidson/tour-glide-classic/,Cruiser,,rule
+Harley-Davidson,CVO Fat Boy,/harley-davidson/cvo-fat-boy/,Cruiser,,rule
+Harley-Davidson,Road King Special,/harley-davidson/road-king-special/,Touring,,rule
+Harley-Davidson,Dyna Street Bob (FXDB),/harley-davidson/dyna-street-bob-fxdb/,Cruiser,,rule
+Harley-Davidson,Sportster (XLH),/harley-davidson/sportster-xlh/,Cruiser,,rule
+Harley-Davidson,Super Glide (FXE),/harley-davidson/super-glide-fxe/,Cruiser,,rule
+Harley-Davidson,Sportster Roadster 1000 (XLS),/harley-davidson/sportster-roadster-1000-xls/,Cruiser,,rule
+Harley-Davidson,Sportster 1000,/harley-davidson/sportster-1000/,Cruiser,,rule
+Harley-Davidson,MT500 (military),/harley-davidson/mt500-military/,Dual sport,,rule
+Harley-Davidson,FXR Sport Glide,/harley-davidson/fxr-sport-glide/,Cruiser,,rule
+Harley-Davidson,Eagle (unspecified),/harley-davidson/eagle-unspecified/,Cruiser,,rule
+Harley-Davidson,Sportster XLCH 1000,/harley-davidson/sportster-xlch-1000/,Cruiser,,rule
+Suzuki,GSX-S1000,/suzuki/gsx-s1000/,Naked,,rule
+Suzuki,DR-Z400SM,/suzuki/dr-z400sm/,Supermoto,,rule
+Suzuki,GSX-R400,/suzuki/gsx-r400/,Supersport,,rule
+Suzuki,GSX-S125,/suzuki/gsx-s125/,Naked,,rule
+Suzuki,GSX-R125,/suzuki/gsx-r125/,Supersport,,rule
+Suzuki,Boulevard C109R,/suzuki/boulevard-c109r/,Cruiser,,rule
+Suzuki,DR-Z400E,/suzuki/dr-z400e/,Dual sport,,rule
+BMW,R 1100,/bmw/r-1100/,Naked,,rule
+BMW,R 80,/bmw/r-80/,Naked,,rule
+BMW,R 100,/bmw/r-100/,Naked,,rule
+BMW,K 100,/bmw/k-100/,Sport touring,,rule
+BMW,K 75,/bmw/k-75/,Sport touring,,rule
+BMW,R 850,/bmw/r-850/,Naked,,rule
+BMW,R 65,/bmw/r-65/,Naked,,rule
+BMW,R 75,/bmw/r-75/,Naked,,rule
+BMW,R 60,/bmw/r-60/,Naked,,rule
+BMW,F 800 R,/bmw/f-800-r/,Naked,,rule
+BMW,R 100 RS,/bmw/r-100-rs/,Sport touring,,rule
+BMW,R 45,/bmw/r-45/,Naked,,rule
+BMW,C 600 Sport,/bmw/c-600-sport/,Scooter,,rule
+BMW,R 90 S,/bmw/r-90-s/,Naked,,rule
+BMW,R 100 R,/bmw/r-100-r/,Naked,,rule
+BMW,C 400,/bmw/c-400/,Scooter,,rule
+BMW,K 1300 R,/bmw/k-1300-r/,Naked,,rule
+BMW,F 800 GS Adventure,/bmw/f-800-gs-adventure/,Adventure,,rule
+BMW,G 650 Xcountry,/bmw/g-650-xcountry/,Dual sport,,rule
+BMW,G 650 Xmoto,/bmw/g-650-xmoto/,Dual sport,,rule
+Triumph,Trophy TR6,/triumph/trophy-tr6/,Classic,,rule
+Triumph,Bonneville T140,/triumph/bonneville-t140/,Classic,,rule
+Triumph,Twenty-One (3TA),/triumph/twenty-one-3ta/,Classic,,rule
+Triumph,Bonneville T140V,/triumph/bonneville-t140v/,Classic,,rule
+Triumph,Speed Twin (5TA),/triumph/speed-twin-5ta/,Classic,,rule
+Triumph,Bonneville T120R,/triumph/bonneville-t120r/,Modern classic,,rule
+Triumph,Tiger 100SS (T100SS),/triumph/tiger-100ss-t100ss/,Classic,,rule
+Triumph,Thunderbird (6T),/triumph/thunderbird-6t/,Classic,,rule
+Triumph,Bonneville T140E,/triumph/bonneville-t140e/,Classic,,rule
+Ducati,Monster (unspecified),/ducati/monster-unspecified/,Naked,,rule
+Ducati,Superbike (unspecified),/ducati/superbike-unspecified/,Superbike,,rule
+Ducati,Monster 900,/ducati/monster-900/,Naked,,rule
+Ducati,Monster 600,/ducati/monster-600/,Naked,,rule
+Ducati,Monster S4R,/ducati/monster-s4r/,Naked,,rule
+Ducati,Monster 696,/ducati/monster-696/,Naked,,rule
+Ducati,1199 Panigale,/ducati/1199-panigale/,Superbike,,rule
+Ducati,Monster 821,/ducati/monster-821/,Naked,,rule
+Ducati,Monster 620,/ducati/monster-620/,Naked,,rule
+Ducati,899 Panigale,/ducati/899-panigale/,Supersport,,rule
+Ducati,Monster 750,/ducati/monster-750/,Naked,,rule
+Ducati,959 Panigale,/ducati/959-panigale/,Supersport,,rule
+Ducati,1299 Panigale Superleggera,/ducati/1299-panigale-superleggera/,Superbike,,rule
+Ducati,Monster 1100 Evo,/ducati/monster-1100-evo/,Naked,,rule
+Ducati,749 S,/ducati/749-s/,Supersport,,rule
+Ducati,Monster 695,/ducati/monster-695/,Naked,,rule
+Ducati,Monster S2R,/ducati/monster-s2r/,Naked,,rule
+Ducati,Monster 800,/ducati/monster-800/,Naked,,rule
+Ducati,Monster S4 1000,/ducati/monster-s4-1000/,Naked,,rule
+Ducati,Monster 1100 S,/ducati/monster-1100-s/,Naked,,rule
+KTM,640 LC4,/ktm/640-lc4/,Dual sport,,rule
+KTM,300 EXC,/ktm/300-exc/,Dirt bike,,rule
+KTM,350 EXC-F,/ktm/350-exc-f/,Dirt bike,,rule
+KTM,Adventure (unspecified),/ktm/adventure-unspecified/,Adventure,,rule
+KTM,200 EXC,/ktm/200-exc/,Dirt bike,,rule
+KTM,1290 Super Duke R,/ktm/1290-super-duke-r/,Naked,,rule
+KTM,Duke (LC4),/ktm/duke-lc4/,Naked,,rule
+KTM,400 EXC,/ktm/400-exc/,Dirt bike,,rule
+KTM,1290 Super Duke GT,/ktm/1290-super-duke-gt/,Sport touring,,rule
+KTM,990 Super Duke,/ktm/990-super-duke/,Naked,,rule
+KTM,RC 125,/ktm/rc-125/,Supersport,,rule
+KTM,Duke (unspecified),/ktm/duke-unspecified/,Naked,,rule
+KTM,625 SMC,/ktm/625-smc/,Supermoto,,rule
+KTM,250 EXC,/ktm/250-exc/,Dirt bike,,rule
+KTM,Super Adventure (unspecified),/ktm/super-adventure-unspecified/,Adventure,,rule
+KTM,LC8 Adventure (unspecified),/ktm/lc8-adventure-unspecified/,Adventure,,rule
+KTM,450 SMR,/ktm/450-smr/,Supermoto,,rule
+KTM,520 EXC,/ktm/520-exc/,Dirt bike,,rule
+KTM,250 EXC TPI,/ktm/250-exc-tpi/,Dirt bike,,rule
+KTM,890 Duke R,/ktm/890-duke-r/,Naked,,rule
+KTM,990 Supermoto,/ktm/990-supermoto/,Supermoto,,rule
+KTM,525 SMR,/ktm/525-smr/,Supermoto,,rule
+KTM,450 SX-F,/ktm/450-sx-f/,Dirt bike,,rule
+KTM,250 SX,/ktm/250-sx/,Dirt bike,,rule
+KTM,350 SX-F,/ktm/350-sx-f/,Dirt bike,,rule
+Aprilia,SR50,/aprilia/sr50/,Moped (50 cc),Scooter,rule
+Aprilia,SL1000 Falco,/aprilia/sl1000-falco/,Sport touring,,rule
+Aprilia,Tuono (unspecified),/aprilia/tuono-unspecified/,Naked,,rule
+Aprilia,ETV1000 Caponord,/aprilia/etv1000-caponord/,Adventure,,rule
+Aprilia,RST1000 Futura,/aprilia/rst1000-futura/,Sport touring,,rule
+Aprilia,RSV Mille,/aprilia/rsv-mille/,Superbike,,rule
+Aprilia,RS4 125,/aprilia/rs4-125/,Supersport,,rule
+Aprilia,Shiver (unspecified),/aprilia/shiver-unspecified/,Naked,,rule
+Piaggio,Vespa PX125,/piaggio/vespa-px125/,Scooter,,rule
+Piaggio,Vespa PX200E,/piaggio/vespa-px200e/,Scooter,,rule
+Piaggio,Vespa ET2,/piaggio/vespa-et2/,Moped (50 cc),Scooter,rule
+Piaggio,Vespa T5,/piaggio/vespa-t5/,Scooter,,rule
+Piaggio,Fly 125,/piaggio/fly-125/,Scooter,,rule
+Piaggio,Fly 50,/piaggio/fly-50/,Moped (50 cc),Scooter,rule
+Piaggio,Zip 125,/piaggio/zip-125/,Scooter,,rule
+Piaggio,Beverly 125,/piaggio/beverly-125/,Scooter,,rule
+Piaggio,Vespa PK125,/piaggio/vespa-pk125/,Scooter,,rule
+Piaggio,X Evo 125,/piaggio/x-evo-125/,Scooter,,rule
+Piaggio,Beverly 500,/piaggio/beverly-500/,Scooter,,rule
+Piaggio,Zip 100,/piaggio/zip-100/,Scooter,,rule
+Piaggio,Vespa GTS 300,/piaggio/vespa-gts-300/,Scooter,,rule
+Piaggio,Fly 100,/piaggio/fly-100/,Scooter,,rule
+Piaggio,X Evo 400,/piaggio/x-evo-400/,Scooter,,rule
+Piaggio,Vespa ET4,/piaggio/vespa-et4/,Scooter,,rule
+Piaggio,Vespa GT125,/piaggio/vespa-gt125/,Scooter,,rule
+Piaggio,Vespa LX125,/piaggio/vespa-lx125/,Scooter,,rule
+Indian,Challenger Dark Horse,/indian/challenger-dark-horse/,Bagger,Touring,rule
+Indian,FTR 1200,/indian/ftr-1200/,Flat tracker,,rule
+Indian,Pursuit Dark Horse,/indian/pursuit-dark-horse/,Bagger,Touring,rule
+Indian,Challenger Limited,/indian/challenger-limited/,Bagger,Touring,rule
+Indian,Pursuit Limited,/indian/pursuit-limited/,Bagger,Touring,rule
+Indian,Dark Horse (unspecified),/indian/dark-horse-unspecified/,Bagger,Touring,rule
+Moto Guzzi,Le Mans 850,/moto-guzzi/le-mans-850/,Café racer,,rule
+Moto Guzzi,Le Mans 1000,/moto-guzzi/le-mans-1000/,Café racer,,rule
+Lexmoto,XTR 125,/lexmoto/xtr-125/,Naked,,rule
+Lexmoto,WY 125,/lexmoto/wy-125/,Scooter,,rule
+Lexmoto,ZN 125,/lexmoto/zn-125/,Scooter,,rule
+SYM,Jet 50,/sym/jet-50/,Moped (50 cc),Scooter,rule
+SYM,Jet 4 125,/sym/jet-4-125/,Scooter,,rule
+SYM,Jet 14,/sym/jet-14/,Scooter,,rule
+SYM,Mio 50,/sym/mio-50/,Moped (50 cc),Scooter,rule
+SYM,Jet 4 50,/sym/jet-4-50/,Moped (50 cc),Scooter,rule
+SYM,Husky 125,/sym/husky-125/,Naked,,rule
+SYM,Mio 100,/sym/mio-100/,Scooter,,rule
+BSA,Gold Star 500,/bsa/gold-star-500/,Classic,,rule
+BSA,Rocket 3,/bsa/rocket-3/,Classic,,rule
+BSA,Gold Star 650,/bsa/gold-star-650/,Classic,,rule
+Kymco,Zing 125,/kymco/zing-125/,Naked,,rule
+Kymco,Hipster 125,/kymco/hipster-125/,Naked,,rule
+Vespa,GTS Sei Giorni,/vespa/gts-sei-giorni/,Scooter,,rule
+Vespa,125 (unspecified),/vespa/125-unspecified/,Scooter,,rule
+Vespa,150 Super,/vespa/150-super/,Scooter,,rule
+Zero,DSR/P,/zero/dsr-p/,Dual sport,Electric,rule
+Zero,DS/P,/zero/ds-p/,Dual sport,Electric,rule
+Norton,Commando 961,/norton/commando-961/,Modern classic,,rule
+Hyosung,Cruise 125,/hyosung/cruise-125/,Cruiser,,rule
+Royal Enfield,Bullet 500,/royal-enfield/bullet-500/,Modern classic,,rule
+Royal Enfield,Continental GT 535,/royal-enfield/continental-gt-535/,Café racer,Modern classic,rule
+CCM,644 Dual,/ccm/644-dual/,Dual sport,,rule
+Sinnis,JS125,/sinnis/js125/,Naked,,rule
+Rieju,RS2 125,/rieju/rs2-125/,Supersport,,rule
+Scomadi,Turismo Technica 125,/scomadi/turismo-technica-125/,Scooter,,rule
+Scomadi,Turismo Technica 200,/scomadi/turismo-technica-200/,Scooter,,rule
+Qingqi,QM125,/qingqi/qm125/,Naked,,rule
+Polaris,Victory (unspecified),/polaris/victory-unspecified/,Cruiser,,rule
+Morini,3½ (350),/morini/3-350/,Classic,,rule
+Vmoto,CPA,/vmoto/cpa/,Scooter,Electric,rule
+Niu,NQi,/niu/nqi/,Scooter,Electric,rule
+Chunfeng,Scooter,/chunfeng/scooter/,Scooter,,rule

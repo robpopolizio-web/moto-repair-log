@@ -27,8 +27,8 @@ MIN_STEP = 300          # inspections a high-mileage step needs before it's show
 SIZES = [("125 cc and under", 0, 125), ("126 to 500 cc", 126, 500), ("501 to 900 cc", 501, 900), ("Over 900 cc", 901, 99999)]
 
 
-# The page's name doesn't match its records: these inspections are of later Cota 250s and 260s (first registered 1999 to 2017)
-MISLABELLED = {"/montesa/cota-247/"}
+# One page for two different bikes, which the inspection records mostly list just as "Cota": kept out of the rankings
+MISLABELLED = {"/montesa/cota-4rt-315r/"}
 
 
 def is_motorcycle(m):
