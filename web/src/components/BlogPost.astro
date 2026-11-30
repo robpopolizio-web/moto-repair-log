@@ -4,7 +4,7 @@ import PageHead from "./PageHead.astro";
 import Faq from "./Faq.astro";
 import { plain } from "../lib/md";
 import { SITE, UPDATED, UPDATED_TEXT } from "../lib/fmt";
-import { articleNode, listNode, ref, DATASET } from "../lib/schema";
+import { articleNode, bikeNode, listNode, ref, DATASET } from "../lib/schema";
 import { POSTS } from "../lib/posts";
 interface Props { slug: string; faqs: { q: string; a: string }[]; toc: [string, string][]; bikes?: { url: string; name: string }[] }
 const { slug, faqs, toc, bikes = [] } = Astro.props;
@@ -16,7 +16,7 @@ const others = [1, 2, 3].map((i) => POSTS[(at + i) % POSTS.length]);
 const schema = {
   crumbs: [["Blog", "/blog/"], [post.h1, path]] as [string, string][], faqs, mainEntity: ref(path, "#article"),
   nodes: [
-    articleNode(path, "BlogPosting", post.h1, post.description, { isBasedOn: DATASET, ...(bikes.length ? { mentions: bikes.map((b) => ({ "@type": "Motorcycle", ...ref(b.url, "#bike"), name: b.name, url: SITE + b.url })) } : {}) }, post.date),
+    articleNode(path, "BlogPosting", post.h1, post.description, { isBasedOn: DATASET, ...(bikes.length ? { mentions: bikes.map((b) => bikeNode(b.url, b.name)) } : {}) }, post.date),
     ...(bikes.length ? [listNode(path, post.h1, bikes)] : []),
   ],
 };

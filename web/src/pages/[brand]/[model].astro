@@ -11,7 +11,7 @@ import models from "../../data/models.json";
 import types from "../../data/types.json";
 import { md, plain } from "../../lib/md";
 import { n, r1, nb, dateText, SITE, UPDATED, UPDATED_TEXT } from "../../lib/fmt";
-import { articleNode, brandNode, ref, DATASET } from "../../lib/schema";
+import { articleNode, bikeNode, brandNode, ref, DATASET } from "../../lib/schema";
 import { override } from "../../lib/overrides";
 import { alsoCompare } from "../../lib/related";
 
@@ -35,12 +35,8 @@ const bike = ref(path, "#bike");
 const schema = {
   crumbs: [[m.make, `/${m.brandSlug}/`], [m.short, path]] as [string, string][], faqs, about: bike, mainEntity: ref(path, "#article"),
   nodes: [
-    articleNode(path, "Article", c.h1, c.description, { about: bike, isBasedOn: DATASET }),
-    // Motorcycle only, never co-typed as Product: we don't sell bikes or have offers. No model years: the records don't cover full production runs.
-    { "@type": "Motorcycle", ...bike, name: m.name, url: SITE + path, brand: ref(`/${m.brandSlug}/`, "#brand"),
-      ...(m.types.length ? { bodyType: m.types.map((x: string) => tname[x]).filter(Boolean) } : {}),
-      ...(m.cc ? { vehicleEngine: { "@type": "EngineSpecification", engineDisplacement: { "@type": "QuantitativeValue", value: m.cc, unitCode: "CMQ" } } } : {}),
-      ...(m.siblings.length ? { isSimilarTo: m.siblings.map((s: any) => ({ "@type": "Motorcycle", ...ref(s.url, "#bike"), name: s.name, url: SITE + s.url })) } : {}) },
+    articleNode(path, "Article", c.h1, c.description, { about: bike, mentions: ref(`/${m.brandSlug}/`, "#brand"), isBasedOn: DATASET }),
+    bikeNode(m.url, m.name),
     brandNode(m.brandSlug, m.make),
   ],
 };

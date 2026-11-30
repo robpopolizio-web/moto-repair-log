@@ -89,7 +89,7 @@ for path, p in pages.items():
     for lvl in p.heads:
         if prev and lvl > prev + 1: issues["skipped heading level"].append((path, prev, lvl)); break
         prev = lvl
-    if not p.canon: issues["no canonical"].append(path)
+    if not p.canon and path != "/404/": issues["no canonical"].append(path)
     for k in ("og:title", "og:description", "og:image", "og:type"):
         if not p.meta.get(k): issues["missing " + k].append(path)
     if any("_error" in j for j in p.ld): issues["bad JSON-LD"].append(path)

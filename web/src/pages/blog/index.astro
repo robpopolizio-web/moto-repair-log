@@ -5,7 +5,7 @@ import Faq from "../../components/Faq.astro";
 import { POSTS } from "../../lib/posts";
 import { plain } from "../../lib/md";
 import { SITE, UPDATED, UPDATED_TEXT } from "../../lib/fmt";
-import { ref, ORG } from "../../lib/schema";
+import { ref, stamp, ORG } from "../../lib/schema";
 const posts = [...POSTS].sort((a, b) => b.date.localeCompare(a.date));
 const faqs = [
   { q: "How often is the blog updated?", a: "The recall roundup is updated every month, as new recalls are filed. The statistics and mileage posts are refreshed when new inspection data comes out, which is once a year. Each post shows the date it was last updated. Model pages update on the same schedule." },
@@ -16,7 +16,7 @@ const faqs = [
 const schema = {
   type: "CollectionPage", crumbs: [["Blog", "/blog/"]] as [string, string][], faqs, mainEntity: ref("/blog/", "#blog"),
   nodes: [{ "@type": "Blog", ...ref("/blog/", "#blog"), name: "Motorcycle reliability: findings and guides", url: SITE + "/blog/", publisher: ORG,
-    blogPost: posts.map((p) => ({ "@type": "BlogPosting", ...ref(`/blog/${p.slug}/`, "#article"), headline: p.h1, url: `${SITE}/blog/${p.slug}/`, datePublished: p.date })) }],
+    blogPost: posts.map((p) => ({ "@type": "BlogPosting", ...ref(`/blog/${p.slug}/`, "#article"), headline: p.h1, url: `${SITE}/blog/${p.slug}/`, datePublished: stamp(p.date) })) }],
 };
 ---
 <Base title="Motorcycle Reliability Findings and Guides" description="Findings from the database, seasonal guides and the monthly recall roundup, each tied back to model pages. Read the latest." path="/blog/" schema={schema} ogType="website" skipTo="#article">

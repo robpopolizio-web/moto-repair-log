@@ -7,7 +7,7 @@ import site from "../../data/site.json";
 import models from "../../data/models.json";
 import { plain } from "../../lib/md";
 import { n, r1, SITE, PUBLISHED, UPDATED, UPDATED_TEXT, FIXED_DESC } from "../../lib/fmt";
-import { articleNode, ref, DATASET, ORG } from "../../lib/schema";
+import { articleNode, ref, stamp, DATASET, ORG } from "../../lib/schema";
 const S = (blog as any).stats;
 const mid = S.classes.find((c: any) => c.band === "501-900 cc");
 const scored = (models as any[]).filter((m) => m.score);
@@ -25,7 +25,7 @@ const schema = {
   nodes: [
     articleNode(path, "TechArticle", "How I measure motorcycle reliability", "The definition of reliability, every data source and what it measures, sample-size rules, and how each figure is calculated.", { about: DATASET }),
     { "@type": "Dataset", ...DATASET, name: "Motorcycle reliability records", description: FIXED_DESC, url: SITE + path, creator: ORG, publisher: ORG,
-      datePublished: PUBLISHED, dateModified: UPDATED, temporalCoverage: "2005/2026", isAccessibleForFree: true,
+      datePublished: stamp(PUBLISHED), dateModified: stamp(UPDATED), temporalCoverage: "2005/2026", isAccessibleForFree: true,
       variableMeasured: ["Roadworthiness inspection failures", "Safety recalls", "Owner complaints", "Owner-reported repairs"],
       measurementTechnique: "Inspection failures compared with motorcycles of the same engine size, age and mileage, tested in the same years" },
   ],

@@ -22,6 +22,13 @@ const shared = [
     knowsAbout: ["Motorcycle reliability", "Motorcycle recalls", "Roadworthiness inspections"] },
 ];
 
+// Google wants a time and time zone with every date
+export const stamp = (day: string) => `${day}T00:00:00+00:00`;
+
+// A plain Thing on purpose. Google reads Motorcycle, Vehicle and Product as products and
+// reports an error unless they have offers, reviews or ratings, which this site doesn't have.
+export const bikeNode = (path: string, name: string) => ({ "@type": "Thing", ...ref(path, "#bike"), name, url: abs(path) });
+
 export const brandNode = (slug: string, name: string) => {
   const sameAs = (brandLinks as Record<string, string[]>)[slug];
   return { "@type": "Brand", ...ref(`/${slug}/`, "#brand"), name, url: abs(`/${slug}/`), ...(sameAs ? { sameAs } : {}) };
@@ -35,7 +42,7 @@ export const listNode = (path: string, name: string, items: { url: string; name:
 });
 
 export const articleNode = (path: string, type: string, headline: string, description: string, extra: object = {}, published = PUBLISHED) => ({
-  "@type": type, ...ref(path, "#article"), headline, description, datePublished: published, dateModified: UPDATED,
+  "@type": type, ...ref(path, "#article"), headline, description, datePublished: stamp(published), dateModified: stamp(UPDATED),
   isPartOf: ref(path), mainEntityOfPage: ref(path), author: MARC, publisher: ORG, image: ogImage, inLanguage: "en", ...extra,
 });
 
@@ -54,7 +61,7 @@ export function buildGraph(path: string, title: string, description: string, p: 
     "@context": "https://schema.org",
     "@graph": [
       { "@type": p.type ?? "WebPage", ...ref(path), url: abs(path), name: title, description, inLanguage: "en",
-        isPartOf: WEBSITE, publisher: ORG, datePublished: PUBLISHED, dateModified: UPDATED,
+        isPartOf: WEBSITE, publisher: ORG, datePublished: stamp(PUBLISHED), dateModified: stamp(UPDATED),
         ...(crumbs.length ? { breadcrumb: ref(path, "#breadcrumb") } : {}),
         ...(p.about ? { about: p.about } : {}), ...(p.mainEntity ? { mainEntity: p.mainEntity } : {}) },
       ...(p.nodes ?? []),
