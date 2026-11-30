@@ -33,17 +33,18 @@ const brandRank = `<figure class="figure wide brand-rank"><figcaption><span clas
   + rankHtml(rankable.map((b) => ({ name: b.make, url: b.url, score: b.score.v, conf: b.score.conf, own: true, classic: b.score.classic, tests: b.score.tests })), { label: "Most reliable motorcycle brands, best first", limit: 15, unit: "brands" })
   + `<p class="sr-note"><span class="sr-tag">Classic</span> Mostly bikes built before 1990, compared with bikes of their own age. Survivors from that era are mostly enthusiasts' bikes. <a href="/about/methodology/#score">How the score works</a>.</p></figure>`;
 // extra copies of the bike lookup (the script runs every form.lookup on the page)
-const lookup = (id: string) => `<form class="lookup lookup-inline" role="search" onsubmit="return false">`
+const lookup = (id: string, cta = "", hint = "Brand and model, e.g. BMW R 1200 GS") => `<form class="lookup lookup-inline${cta ? " has-cta" : ""}" role="search" onsubmit="return false">`
   + `<label for="q-${id}">Look up your bike <span class="free">Free. No sign-up.</span></label>`
-  + `<div class="lookup-field"><svg class="lookup-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>`
-  + `<input id="q-${id}" type="search" autocomplete="off" spellcheck="false" placeholder="Brand and model, e.g. BMW R 1200 GS" aria-expanded="false" aria-autocomplete="list"></div>`
+  + (cta ? `<div class="lookup-row">` : "") + `<div class="lookup-field"><svg class="lookup-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>`
+  + `<input id="q-${id}" type="search" autocomplete="off" spellcheck="false" placeholder="${hint}" aria-expanded="false" aria-autocomplete="list"></div>`
+  + (cta ? `<button class="lookup-go" type="submit">${cta}</button></div>` : "")
   + `<div class="results" hidden><ol role="listbox" aria-label="Matching bikes"></ol><p class="results-note"></p></div></form>`;
 
-const html = body.replace("<!--LOOKUP:why-->", lookup("why")).replace("<!--LOOKUP:close-->", lookup("close")).replace("<!--BRANDRANK-->", brandRank).replace("<!--FAQ-->", faqHtml).replace("<!--MAKES-->", makesHtml).replace("<!--TYPES-->", typesHtml).replace("<!--RECALLS-->", recallsHtml);
+const html = body.replace("<!--LOOKUP:why-->", lookup("why")).replace("<!--LOOKUP:find-->", lookup("find", "See what breaks", "Brand and model")).replace("<!--LOOKUP:close-->", lookup("close")).replace("<!--BRANDRANK-->", brandRank).replace("<!--FAQ-->", faqHtml).replace("<!--MAKES-->", makesHtml).replace("<!--TYPES-->", typesHtml).replace("<!--RECALLS-->", recallsHtml);
 const schema = { faqs, about: DATASET, mainEntity: ORG };
 ---
 <Base title="Motorcycle Reliability Database: What Breaks and When" description={`What often breaks on ${n((site as any).pageCount)} motorcycles, and at what mileage, from 21M+ official records. Look up your bike before you buy or fix it.`} path="/" schema={schema} ogType="website" bodyClass="" skipTo="#find">
 <main set:html={html} />
 <p slot="footer-top" class="fixed-desc">{FIXED_DESC}</p>
-<Fragment slot="scripts"><Fragment set:html={tail} /><script src="/js/bikes.js" is:inline></script><script src="/js/home.js" is:inline defer></script><script src="/js/score.js" is:inline defer></script></Fragment>
+<Fragment slot="scripts"><Fragment set:html={tail} /><script src="/js/bikes.js" is:inline></script><script src="/js/home.js?v=2" is:inline defer></script><script src="/js/score.js" is:inline defer></script></Fragment>
 </Base>

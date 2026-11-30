@@ -163,6 +163,15 @@ a{text-decoration-line:underline}
 .lookup-inline label{color:var(--ink)}
 .lookup-inline label .free{color:var(--ink-2)}
 .lookup-inline .lookup-field{border:1.5px solid var(--ink);box-shadow:none}
+/* search box with a button (section 3): side by side, stacked when the column is narrow */
+.find-text{container-type:inline-size}
+.find-text .lookup-inline{max-width:none}
+.lookup-row{display:flex;gap:10px}
+.lookup-row .lookup-field{flex:1;min-width:0}
+.lookup-go{font:700 14px/1 var(--wide);letter-spacing:.08em;text-transform:uppercase;font-variation-settings:"wdth" 112;border:0;cursor:pointer;background:var(--blue);color:#fff;padding:20px 22px;white-space:nowrap;transition:background .2s var(--ease)}
+.lookup-go:hover{background:var(--blue-ink)}
+.lookup-go:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+@container (max-width:479px){.lookup-row{flex-direction:column}}
 /* bottom call to action with a search box */
 .close-find p{margin:0 0 18px}
 .close .lookup-inline{margin-top:0}

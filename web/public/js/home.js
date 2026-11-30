@@ -134,8 +134,12 @@ q.addEventListener("keydown",function(e){
   if(e.key==="ArrowDown"){e.preventDefault();move(1)}
   else if(e.key==="ArrowUp"){e.preventDefault();move(-1)}
   else if(e.key==="Escape"){q.value="";render()}
-  else if(e.key==="Enter"){var h=list.querySelectorAll(".hit");if(h.length){e.preventDefault();location.href=h[sel>=0?sel:0].href}}
+  else if(e.key==="Enter"){if(open())e.preventDefault()}
 });
+/* opens the selected bike, or the top match */
+function open(){var h=list.querySelectorAll(".hit");if(!h.length)return false;location.href=h[sel>=0?sel:0].href;return true}
+var go=form.querySelector(".lookup-go");
+if(go)go.addEventListener("click",function(e){e.preventDefault();if(sel<0)render();if(!open())q.focus()});
 document.addEventListener("click",function(e){if(!form.contains(e.target)){wrap.hidden=true;q.setAttribute("aria-expanded","false")}});
 q.addEventListener("focus",function(){if(q.value.trim())render()});
 form.querySelectorAll(".try button").forEach(function(b){b.addEventListener("click",function(){q.value=b.dataset.q;render();q.focus()})});
