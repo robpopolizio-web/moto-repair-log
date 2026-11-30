@@ -455,7 +455,7 @@ url,make,model,bike_ids
 /kawasaki/vulcan-900/,Kawasaki,Vulcan 900,2581
 /kawasaki/vn800-c1/,Kawasaki,VN800-C1,2567
 /kawasaki/concours-14/,Kawasaki,Concours 14,2345 2368 2443 2615 2616 2617 2618
-/kawasaki/ninja/,Kawasaki,Ninja,2523
+/kawasaki/ninja/,Kawasaki,Ninja (unspecified),2523
 /kawasaki/gpz500s/,Kawasaki,GPZ500S,2435
 /kawasaki/ninja-1000/,Kawasaki,Ninja 1000,2524
 /kawasaki/zrx1100/,Kawasaki,ZRX1100,2642
@@ -688,7 +688,7 @@ url,make,model,bike_ids
 /harley-davidson/cvo-breakout/,Harley-Davidson,CVO Breakout,1057 1193
 /harley-davidson/mt500-military/,Harley-Davidson,MT500 (military),1261
 /harley-davidson/fxr-sport-glide/,Harley-Davidson,FXR Sport Glide,1189
-/harley-davidson/eagle-unspecified/,Harley-Davidson,Eagle (unspecified),1296
+/harley-davidson/eagle-unspecified/,Harley-Davidson,Screamin' Eagle (unspecified),1296
 /harley-davidson/sidecar/,Harley-Davidson,Sidecar,1298
 /harley-davidson/sportster-xlch-1000/,Harley-Davidson,Sportster XLCH 1000,1401
 /suzuki/bandit-600/,Suzuki,Bandit 600,3858 3859
@@ -943,7 +943,7 @@ url,make,model,bike_ids
 /triumph/sprint-st/,Triumph,Sprint ST,4244
 /triumph/trophy/,Triumph,Trophy,4334 4335 4336 4337
 /triumph/scrambler/,Triumph,Scrambler,4222
-/triumph/tiger-110-t110/,Triumph,Tiger 110 (T110),4257 4258 4259
+/triumph/tiger-110-t110/,Triumph,Tiger 110 (T110),4257
 /triumph/daytona-1200/,Triumph,Daytona 1200,4191
 /triumph/thruxton-1200r/,Triumph,Thruxton 1200R,4301
 /triumph/bonneville-t140/,Triumph,Bonneville T140,4266
@@ -959,6 +959,7 @@ url,make,model,bike_ids
 /triumph/rocket-3-r/,Triumph,Rocket 3 R,4211
 /triumph/bonneville-t120r/,Triumph,Bonneville T120R,4264
 /triumph/sprint-rs/,Triumph,Sprint RS,4243
+/triumph/trident-t150/,Triumph,Trident T150,4258
 /triumph/trident-t160/,Triumph,Trident T160,4260
 /triumph/tiger-cub-t20/,Triumph,Tiger Cub (T20),4261
 /triumph/tiger-100ss-t100ss/,Triumph,Tiger 100SS (T100SS),4255
@@ -987,7 +988,7 @@ url,make,model,bike_ids
 /triumph/tiger-sport-660/,Triumph,Tiger Sport 660,4286
 /ducati/multistrada/,Ducati,Multistrada,866 867 868 869 870 871
 /ducati/sportclassic/,Ducati,SportClassic,811
-/ducati/monster-unspecified/,Ducati,Monster (unspecified),857 858 859 860 861
+/ducati/monster-unspecified/,Ducati,Monster (unspecified),857 858 859 860 861 853
 /ducati/748/,Ducati,748,772
 /ducati/diavel/,Ducati,Diavel,818
 /ducati/scrambler/,Ducati,Scrambler,900 901
@@ -1014,7 +1015,6 @@ url,make,model,bike_ids
 /ducati/998/,Ducati,998,806
 /ducati/899-panigale/,Ducati,899 Panigale,783
 /ducati/st4s/,Ducati,ST4S,895
-/ducati/standard-unspecified/,Ducati,Standard (unspecified),853
 /ducati/monster-750/,Ducati,Monster 750,843 863
 /ducati/streetfighter/,Ducati,Streetfighter,905 906
 /ducati/st4/,Ducati,ST4,894
@@ -1096,7 +1096,7 @@ url,make,model,bike_ids
 /ktm/exc-unspecified/,KTM,EXC (unspecified),2306
 /ktm/450-smr/,KTM,450 SMR,2246
 /ktm/freeride-250/,KTM,Freeride 250,2309
-/ktm/unknown-model-catalogue-code-10/,KTM,Unknown model (catalogue code 10),2212
+/ktm/1050-adventure/,KTM,1050 Adventure,2212
 /ktm/520-exc/,KTM,520 EXC,2249
 /ktm/250-exc-tpi/,KTM,250 EXC TPI,2230
 /ktm/890-duke-r/,KTM,890 Duke R,2275
@@ -1573,10 +1573,9 @@ url,make,model,bike_ids
 /royal-enfield/continental-gt-535/,Royal Enfield,Continental GT 535,3597
 /royal-enfield/meteor-350/,Royal Enfield,Meteor 350,3608
 /royal-enfield/crusader-250/,Royal Enfield,Crusader 250,3599
-/mv-agusta/f4/,MV Agusta,F4,3026 3027 3028
+/mv-agusta/f4/,MV Agusta,F4,3026 3027 3028 3030
 /mv-agusta/brutale/,MV Agusta,Brutale,3017 3018 3019 3020
 /mv-agusta/brutale-800/,MV Agusta,Brutale 800,3014
-/mv-agusta/f6/,MV Agusta,F6,3030
 /mv-agusta/brutale-800-dragster/,MV Agusta,Brutale 800 Dragster,3015
 /mv-agusta/f3-800/,MV Agusta,F3 800,3024
 /ccm/r30/,CCM,R30,604

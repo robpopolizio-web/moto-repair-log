@@ -8,6 +8,7 @@ from collections import Counter, defaultdict
 from statistics import median
 
 import complaint_topics as ct
+import page_fixes
 import reliability_score as rs
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -29,13 +30,8 @@ MIN_STEP = 300          # inspections a high-mileage step needs before it's show
 SIZES = [("125 cc and under", 0, 125), ("126 to 500 cc", 126, 500), ("501 to 900 cc", 501, 900), ("Over 900 cc", 901, 99999)]
 
 
-# One page for two different bikes, which the inspection records mostly list just as "Cota": kept out of the rankings
-# The Tiger 110 page also holds the Daytona T595, Trident T150 and Trophy.
-MISLABELLED = {"/montesa/cota-4rt-315r/", "/triumph/tiger-110-t110/"}
-
-
 def is_motorcycle(m):
-    if set(m["types"]) & NOT_MOTORCYCLE or GENERIC.search(m["name"]) or m["url"] in MISLABELLED:
+    if set(m["types"]) & NOT_MOTORCYCLE or GENERIC.search(m["name"]) or m["url"] in page_fixes.MIXED:
         return False
     return bool(m["types"]) or not UNTYPED_SCOOTER.search(m["name"])
 

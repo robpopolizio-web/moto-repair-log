@@ -637,7 +637,7 @@ Kawasaki,Versys 650,/kawasaki/versys-650/,Adventure,,rule
 Kawasaki,Vulcan 900,/kawasaki/vulcan-900/,Cruiser,,rule
 Kawasaki,VN800-C1,/kawasaki/vn800-c1/,Cruiser,,rule
 Kawasaki,ER6,/kawasaki/er6/,Naked,,rule
-Kawasaki,Ninja,/kawasaki/ninja/,,,unassigned
+Kawasaki,Ninja (unspecified),/kawasaki/ninja/,Supersport,,checked by hand
 Kawasaki,ER-6n,/kawasaki/er-6n/,Naked,,rule
 Kawasaki,GPZ500S,/kawasaki/gpz500s/,Supersport,,rule
 Kawasaki,Ninja 1000,/kawasaki/ninja-1000/,Sport touring,,rule
@@ -1701,7 +1701,6 @@ MZ,TS125,/mz/ts125/,Classic,,rule
 MV Agusta,F4,/mv-agusta/f4/,Supersport,,rule
 MV Agusta,Brutale,/mv-agusta/brutale/,Naked,,rule
 MV Agusta,Brutale 800,/mv-agusta/brutale-800/,Naked,,rule
-MV Agusta,F6,/mv-agusta/f6/,,,unassigned
 MV Agusta,Brutale 800 Dragster,/mv-agusta/brutale-800-dragster/,Naked,,rule
 MV Agusta,F3 800,/mv-agusta/f3-800/,Supersport,,rule
 CCM,R30,/ccm/r30/,Dual sport,,rule
@@ -1908,7 +1907,7 @@ Harley-Davidson,Sportster (XL),/harley-davidson/sportster-xl/,Cruiser,,rule
 Harley-Davidson,FXR Super Glide,/harley-davidson/fxr-super-glide/,Cruiser,,rule
 Harley-Davidson,Rocker C,/harley-davidson/rocker-c/,Cruiser,,rule
 Harley-Davidson,Dyna (unspecified),/harley-davidson/dyna-unspecified/,Cruiser,,rule
-Harley-Davidson,1340 Evolution (unspecified),/harley-davidson/1340-evolution-unspecified/,,,mixed or unclear (left blank)
+Harley-Davidson,1340 Evolution (unspecified),/harley-davidson/1340-evolution-unspecified/,Cruiser,,checked by hand
 Harley-Davidson,MT350 (military),/harley-davidson/mt350-military/,Dual sport,,rule
 Harley-Davidson,Springer Softail,/harley-davidson/springer-softail/,Cruiser,,rule
 Harley-Davidson,Low Rider (FXRS),/harley-davidson/low-rider-fxrs/,Cruiser,,rule
@@ -1931,7 +1930,7 @@ Harley-Davidson,Sportster Roadster 1000 (XLS),/harley-davidson/sportster-roadste
 Harley-Davidson,Sportster 1000,/harley-davidson/sportster-1000/,Cruiser,,rule
 Harley-Davidson,MT500 (military),/harley-davidson/mt500-military/,Dual sport,,rule
 Harley-Davidson,FXR Sport Glide,/harley-davidson/fxr-sport-glide/,Cruiser,,rule
-Harley-Davidson,Eagle (unspecified),/harley-davidson/eagle-unspecified/,,,mixed or unclear (left blank)
+Harley-Davidson,Screamin' Eagle (unspecified),/harley-davidson/eagle-unspecified/,Touring,Cruiser,checked by hand
 Harley-Davidson,Sportster XLCH 1000,/harley-davidson/sportster-xlch-1000/,Cruiser,,rule
 Suzuki,GSX-S1000,/suzuki/gsx-s1000/,Naked,,rule
 Suzuki,DR-Z400SM,/suzuki/dr-z400sm/,Supermoto,,rule
@@ -1940,12 +1939,12 @@ Suzuki,GSX-S125,/suzuki/gsx-s125/,Naked,,rule
 Suzuki,GSX-R125,/suzuki/gsx-r125/,Supersport,,rule
 Suzuki,Boulevard C109R,/suzuki/boulevard-c109r/,Cruiser,,rule
 Suzuki,DR-Z400E,/suzuki/dr-z400e/,Dual sport,,rule
-BMW,R 1100,/bmw/r-1100/,,,mixed or unclear (left blank)
-BMW,R 80,/bmw/r-80/,,,mixed or unclear (left blank)
-BMW,R 100,/bmw/r-100/,,,mixed or unclear (left blank)
-BMW,K 100,/bmw/k-100/,,,mixed or unclear (left blank)
-BMW,K 75,/bmw/k-75/,,,mixed or unclear (left blank)
-BMW,R 850,/bmw/r-850/,,,mixed or unclear (left blank)
+BMW,R 1100,/bmw/r-1100/,Touring,Adventure,checked by hand
+BMW,R 80,/bmw/r-80/,Classic,Naked,checked by hand
+BMW,R 100,/bmw/r-100/,Classic,Sport touring,checked by hand
+BMW,K 100,/bmw/k-100/,Sport touring,Touring,checked by hand
+BMW,K 75,/bmw/k-75/,Naked,Touring,checked by hand
+BMW,R 850,/bmw/r-850/,Naked,Touring,checked by hand
 BMW,R 65,/bmw/r-65/,Classic,,checked by hand
 BMW,R 75,/bmw/r-75/,Classic,,checked by hand
 BMW,R 60,/bmw/r-60/,Classic,,checked by hand
@@ -2045,12 +2044,12 @@ Indian,FTR 1200,/indian/ftr-1200/,Flat tracker,,rule
 Indian,Pursuit Dark Horse,/indian/pursuit-dark-horse/,Bagger,Touring,rule
 Indian,Challenger Limited,/indian/challenger-limited/,Bagger,Touring,rule
 Indian,Pursuit Limited,/indian/pursuit-limited/,Bagger,Touring,rule
-Indian,Dark Horse (unspecified),/indian/dark-horse-unspecified/,,,mixed or unclear (left blank)
+Indian,Dark Horse (unspecified),/indian/dark-horse-unspecified/,Cruiser,Bagger,checked by hand
 Moto Guzzi,Le Mans 850,/moto-guzzi/le-mans-850/,Café racer,Classic,checked by hand
 Moto Guzzi,Le Mans 1000,/moto-guzzi/le-mans-1000/,Café racer,,rule
-Lexmoto,XTR 125,/lexmoto/xtr-125/,,,mixed or unclear (left blank)
+Lexmoto,XTR 125,/lexmoto/xtr-125/,Supersport,,checked by hand
 Lexmoto,WY 125,/lexmoto/wy-125/,Scooter,,rule
-Lexmoto,ZN 125,/lexmoto/zn-125/,,,mixed or unclear (left blank)
+Lexmoto,ZN 125,/lexmoto/zn-125/,Scooter,,checked by hand
 SYM,Jet 50,/sym/jet-50/,Moped (50 cc),Scooter,rule
 SYM,Jet 4 125,/sym/jet-4-125/,Scooter,,rule
 SYM,Jet 14,/sym/jet-14/,Scooter,,rule
@@ -2073,11 +2072,11 @@ Hyosung,Cruise 125,/hyosung/cruise-125/,Cruiser,,rule
 Royal Enfield,Bullet 500,/royal-enfield/bullet-500/,Modern classic,,rule
 Royal Enfield,Continental GT 535,/royal-enfield/continental-gt-535/,Café racer,Modern classic,rule
 CCM,644 Dual,/ccm/644-dual/,Dual sport,,rule
-Sinnis,JS125,/sinnis/js125/,,,mixed or unclear (left blank)
+Sinnis,JS125,/sinnis/js125/,Cruiser,,checked by hand
 Rieju,RS2 125,/rieju/rs2-125/,Supersport,,rule
 Scomadi,Turismo Technica 125,/scomadi/turismo-technica-125/,Scooter,,rule
 Scomadi,Turismo Technica 200,/scomadi/turismo-technica-200/,Scooter,,rule
-Qingqi,QM125,/qingqi/qm125/,,,mixed or unclear (left blank)
+Qingqi,QM125,/qingqi/qm125/,Naked,Dual sport,checked by hand
 Polaris,Victory (unspecified),/polaris/victory-unspecified/,Cruiser,,rule
 Morini,3½ (350),/morini/3-350/,Classic,,rule
 Vmoto,CPA,/vmoto/cpa/,Scooter,Electric,rule
@@ -2100,3 +2099,21 @@ KTM,EXC (unspecified),/ktm/exc-unspecified/,Dirt bike,,checked by hand
 KTM,EXC-F (unspecified),/ktm/exc-f-unspecified/,Dirt bike,,checked by hand
 KTM,SX (unspecified),/ktm/sx-unspecified/,Dirt bike,,checked by hand
 KTM,LC8 Supermoto (unspecified),/ktm/lc8-supermoto-unspecified/,Supermoto,,checked by hand
+BMW,R-series (unspecified),/bmw/r-series-unspecified/,Adventure,Touring,checked by hand
+BMW,K-series (unspecified),/bmw/k-series-unspecified/,Touring,Sport touring,checked by hand
+BMW,F 800 (unspecified),/bmw/f-800-unspecified/,Adventure,Sport touring,checked by hand
+BMW,F 650 (unspecified),/bmw/f-650-unspecified/,Adventure,,checked by hand
+BMW,G 650 (unspecified),/bmw/g-650-unspecified/,Adventure,,checked by hand
+Ducati,750 (unspecified),/ducati/750-unspecified/,Supersport,,checked by hand
+Ducati,600 (unspecified),/ducati/600-unspecified/,Supersport,Naked,checked by hand
+Honda,125 (unspecified),/honda/125-unspecified/,Scooter,,checked by hand
+Honda,250 (unspecified),/honda/250-unspecified/,Naked,,checked by hand
+Honda,400 (unspecified),/honda/400-unspecified/,Naked,Classic,checked by hand
+Honda,600 (unspecified),/honda/600-unspecified/,Supersport,Naked,checked by hand
+Honda,750 (unspecified),/honda/750-unspecified/,Naked,Classic,checked by hand
+KTM,125 (unspecified),/ktm/125-unspecified/,Naked,Dirt bike,checked by hand
+KTM,LC8 (unspecified),/ktm/lc8-unspecified/,Adventure,,checked by hand
+KTM,1050 Adventure,/ktm/1050-adventure/,Adventure,,checked by hand
+Moto Guzzi,750 (unspecified),/moto-guzzi/750-unspecified/,Naked,Cruiser,checked by hand
+Triumph,Tiger 110 (T110),/triumph/tiger-110-t110/,Classic,,checked by hand
+Triumph,Trident T150,/triumph/trident-t150/,Classic,,checked by hand

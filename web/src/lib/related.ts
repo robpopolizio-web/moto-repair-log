@@ -18,7 +18,7 @@ const open = all.filter((m) => !m.noindex);
 const inlinks = new Map<string, Set<string>>(open.map((m) => [m.url, new Set<string>()]));
 const add = (to: string, from: string) => inlinks.get(to)?.add(from);
 for (const m of open) if (!override(m.url)) for (const s of m.siblings) add(s.url, m.url);
-for (const x of [...(brands as any[]), ...(types as any[])]) if (!x.noindex) for (const m of x.models) add(m.url, x.url);
+for (const x of [...(brands as any[]), ...(types as any[])]) if (!x.noindex) for (const m of [...x.models, ...(x.mixed ?? [])]) add(m.url, x.url);
 
 const score = (a: any, b: any) => {
   let s = a.brandSlug === b.brandSlug ? 4 : 0;

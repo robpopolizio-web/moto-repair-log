@@ -361,7 +361,8 @@ def build_types(models, arch_rows):
     out = []
     for r in rows:
         slug = r["URL Slug"].strip("/").split("/")[-1]
-        ms = [m for m in models if slug in m["types"]]
+        every = [m for m in models if slug in m["types"]]
+        ms = [m for m in every if not m["mixed"]]       # mixed pages are listed, but never ranked or averaged
         if slug == "touring":  # baggers have their own page; keep the two lists apart
             ms = [m for m in ms if "bagger" not in m["types"]]
         rated = [m for m in ms if m["mot"] and m["mot"]["tests"] >= 1000]
@@ -387,6 +388,8 @@ def build_types(models, arch_rows):
                                "delta": (m["mot"] or {}).get("delta") if m["mot"] and m["mot"]["tests"] >= 1000 else None,
                                "recalls": len(m["recalls"]), "noindex": m["noindex"]} for m in ms],
                              key=lambda x: (x["delta"] is None, x["delta"] if x["delta"] is not None else 0, -x["tests"])),
+            "mixed": [{"url": m["url"], "name": m["name"], "noindex": m["noindex"]} for m in every
+                      if m["mixed"] and not (slug == "touring" and "bagger" in m["types"])],
             "brands": brands.most_common(), "recallCount": len(recs), "recalls": recs[:8],
             "complaintGroups": comp.most_common(4), "related": TYPE_RELATED.get(slug, []),
             "arch": {k: r.get(k, "") for k in ("Target Keyword", "H1", "Meta Title", "Meta Description")},
@@ -503,9 +506,9 @@ def peer_cmp(m, by_url, types):
         return None, None
     tnames = {t["slug"]: t["name"] for t in types}
     group, p = None, None
-    for t in m["types"]:
+    for t in ([] if m["mixed"] else m["types"]):      # a mixed page is compared by size only
         if t in tnames:
-            p = _peer_rank(m, by_url, "t:" + t, [x for x in by_url.values() if t in x.get("types", [])])
+            p = _peer_rank(m, by_url, "t:" + t, [x for x in by_url.values() if t in x.get("types", []) and not x["mixed"]])
             if p is not None:
                 group = TYPE_PLURAL.get(t, tname_lower(tnames[t]).replace("motorcycles", "bikes"))
                 break

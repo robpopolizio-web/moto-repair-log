@@ -58,6 +58,8 @@ let no = 0, fig = 0;
       <section id="owners" class="part-sec">
         <h2><span class="sec-no">{++no}</span>{p.h2.owners}</h2>
         <p class="capsule" set:html={md(p.ownersCapsule)} />
+        <h3 class="sub-h">Before You Use These Numbers</h3>
+        <ul class="hm-list">{p.plain.map((x: string) => <li set:html={md(x)} />)}</ul>
         <h3 class="sub-h">What Owners Say Went Wrong</h3>
         <ul class="sign-list">{p.signs.map((s: any) => <li><span>{s.label}</span><span class="bar" aria-hidden="true"><i style={`--v:${(100 * s.pct) / top}%`}></i></span><b>{s.pct}%</b></li>)}</ul>
         <ul class="hm-list">{p.ownersNotes.map((x: string) => <li set:html={md(x)} />)}</ul>
@@ -85,7 +87,7 @@ let no = 0, fig = 0;
         <p class="capsule" set:html={md(p.bikesCapsule)} />
         <div class="table-wrap wide">
           <table class="index-table">
-            <caption>Bikes are ranked by the share of their own complaints, and small numbers count for less, so the order doesn't exactly follow the percentages. Each has at least 10 complaints, at least 4 of them about this part. "Main issue" is blank when no issue appears in at least half of a bike's complaints about this part.</caption>
+            <caption>The percentage is the share of each bike's complaints that are about this part, not the share of bikes that have the problem. Bikes with few complaints are placed lower, because a couple of reports can change their percentage a lot. "Main issue" is blank when no single issue stands out.</caption>
             <thead><tr><th scope="col">Bike</th><th scope="col" class="r">Complaints about it</th><th scope="col">Mostly model years</th><th scope="col">Main issue</th><th scope="col" class="r">Related recalls</th></tr></thead>
             <tbody>{p.bikes.map((x: any) => <tr><td><a href={x.url}>{x.name}</a></td><td class="r"><b>{x.pct}%</b> ({x.n} of {x.of})</td><td>{x.years || "No clear pattern"}</td><td>{x.sign}</td><td class="r">{x.recalls || ""}</td></tr>)}</tbody>
           </table>

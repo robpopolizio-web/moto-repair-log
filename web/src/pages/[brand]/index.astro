@@ -127,7 +127,7 @@ let no = 0;
           <Fragment>
             <h3 class="sub-h">What Owners Complain About</h3>
             <ul class="hm-list">{c.topics.map((x: any) => <li><a href={x.url}>{x.name}</a>: {x.pct}% of {b.make} complaints ({n(x.n)}). The average for all brands is {x.avg}%.</li>)}</ul>
-            <p>These only count complaints that say the part itself failed. They show what owners report most, not how often the part fails.</p>
+            <p>These only count complaints that say the part itself failed. They don't show how many bikes have the problem, because owners without problems don't complain.</p>
           </Fragment>
         ) : (
           <p>Symptoms and checks: <a href="/problems/brakes/">brakes</a>, <a href="/problems/fuel-system/">fuel</a>, <a href="/problems/battery/">battery</a>, <a href="/problems/clutch/">clutch</a>.</p>

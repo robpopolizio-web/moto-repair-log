@@ -208,6 +208,8 @@ for r in q(nh, "select source,campaign,date,year,description,url,units from worl
     WORLD[(r[0], r[1])].append(r[2:])
 
 
+import page_fixes
+
 KEYS_OF, CIDS_OF = {}, {}        # for page_data: inspection keys and complaint ids behind each page
 
 
@@ -218,12 +220,16 @@ def model_record(row):
     make = row["make"]
     name = row["model"]
     arch = ARCH_BY_URL.get(url, {})
-    cc = max([b[3] for b in bikes if b[3]] or [None]) if bikes else None
+    cc = page_fixes.ENGINE.get(url) or (max([b[3] for b in bikes if b[3]] or [None]) if bikes else None)
 
     # ---- MOT
     keys = {}
     for bid, mk, key, tests, rule in q(cat, f"select bike_id,make,model_key,tests,rule from bike_mot where bike_id in ({','.join(map(str, ids))})"):
-        keys[(mk, key)] = tests
+        if page_fixes.MOVE_KEYS.get((mk, key), url) == url:
+            keys[(mk, key)] = tests
+    for (mk, key), to in page_fixes.MOVE_KEYS.items():
+        if to == url and (mk, key) in MOT_MODELS:
+            keys[(mk, key)] = MOT_MODELS[(mk, key)][0]
     KEYS_OF[url] = list(keys)
     mrows = []
     for (mk, key) in keys:
@@ -380,7 +386,12 @@ def model_record(row):
             raw.append({"src": "NHTSA", "campaign": camp, "year": year, "date": rdate, "text": cons or defect,
                         "part_text": (defect or ""), "comp_text": comp or "", "units": units})
             seen_us.add(camp)
-    for src, country, camp in q(cat, f"select distinct source,country,campaign from bike_recalls where bike_id in ({','.join(map(str, ids))})"):
+    world = q(cat, f"select distinct source,country,campaign from bike_recalls where bike_id in ({','.join(map(str, ids))})")
+    world = [w for w in world if (w[0], w[2], url) not in page_fixes.MOVE_RECALLS]
+    for (src, camp, _), to in page_fixes.MOVE_RECALLS.items():
+        if to == url:
+            world += q(cat, f"select distinct source,country,campaign from bike_recalls where source='{src}' and campaign='{camp}'")
+    for src, country, camp in world:
         for d, yr, desc, url_, units in WORLD[(src, camp)]:
             raw.append({"src": src, "country": country, "campaign": camp, "year": yr, "date": d, "text": desc,
                         "part_text": desc, "url": url_, "units": units})
@@ -443,7 +454,7 @@ def model_record(row):
         "make": make, "short": name, "name": f"{make} {name}", "cc": cc, "band": band,
         "sizeLabel": SIZE.get(band, ("bikes of its size", "bikes of its size"))[0] if band else None,
         "sizeShort": SIZE.get(band, ("", "bikes of its size"))[1] if band else None,
-        "types": types, "firstYear": fy, "lastYear": ly, "ukLicensed": sum(b[8] or 0 for b in bikes),
+        "types": types, "mixed": url in page_fixes.MIXED, "coverNote": page_fixes.cover_note(url), "firstYear": fy, "lastYear": ly, "ukLicensed": sum(b[8] or 0 for b in bikes),
         "allTests": sum(r[1] for r in mrows), "mot": motd, "recalls": recalls, "complaints": comp,
         "owners": own, "quotes": quotes, "investigations": inv,
         "arch": {k: arch.get(k, "") for k in ("Target Keyword", "H1", "Meta Title", "Meta Description")},
@@ -554,7 +565,7 @@ def main():
         ids = ctx.ids(ctx.of_brand[b["make"]])
         b["complaints"], b["complaintGroups"] = len(ids), [list(g) for g in ctx.groups(ids)[:5]]
     for t in types:
-        t["complaintGroups"] = [list(g) for g in ctx.groups(ctx.ids([m for m in models if page_data.in_type(m, t["slug"])]))[:4]]
+        t["complaintGroups"] = [list(g) for g in ctx.groups(ctx.ids([m for m in models if page_data.in_type(m, t["slug"]) and not m["mixed"]]))[:4]]
     site = site_copy.build_site(models, brands, types, nh, cat)
     compare = compare_pages.build(ctx)
     problems = problem_pages.build(ctx)

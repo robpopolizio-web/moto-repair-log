@@ -115,7 +115,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,.co:focus-visible{outli
 .sheet.alt{background:var(--paper-2)}
 .sec-head{border-top:4px solid var(--ink);padding-top:18px;margin-bottom:clamp(32px,4vw,56px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 48px;align-items:end}
 .sec-head h2{margin:0;display:flex;align-items:center;gap:18px;font-weight:850;font-variation-settings:"wdth" 118;text-transform:uppercase;font-size:clamp(1.9rem,3.6vw,3.4rem);line-height:.98;letter-spacing:-.015em;text-wrap:balance}
-.sec-no{flex:none;display:inline-grid;place-items:center;width:1.3em;height:1.3em;background:var(--blue);color:#fff;font-size:.9em}
+.sec-no{flex:none;display:inline-grid;place-items:center;min-width:1.3em;padding:0 .16em;height:1.3em;background:var(--blue);color:#fff;font-size:.9em}
 .sec-intro{margin:0;max-width:52ch;color:var(--ink-2);font-size:17px}
 
 /* specimen */

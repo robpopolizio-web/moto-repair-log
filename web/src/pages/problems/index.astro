@@ -57,6 +57,7 @@ const toc = [["top", "Most common"], ["parts", "By part"], ["miles", "By mileage
       <section id="parts" class="part-sec">
         <h2><span class="sec-no">2</span>{c.h2.parts}</h2>
         <p>Each guide covers the symptoms, likely causes and what to check first. It also shows what owners report, which bikes stand out, and recalls.</p>
+        <p><strong>Nobody has checked the complaints, and they don't show how often a part fails.</strong> Owners without problems don't complain, so 44% of complaints doesn't mean 44% of bikes.</p>
         <ul class="type-grid">
           {c.cards.map((x: any) => <li><a href={x.url}><strong>{x.adj} Problems</strong><span>{n(x.n)} owner complaints, {n(x.recalls)} recalled defects</span></a></li>)}
         </ul>

@@ -69,6 +69,7 @@ const schema = {
       <ol>{c.toc.map((t: any, i: number) => <li><a href={`#${t.id}`}><b>{i + 1}</b>{t.label}</a></li>)}</ol>
     </nav>
     <article class="body">
+      {m.coverNote && <p class="warn" set:html={md(m.coverNote)} />}
       <div class="tldr"><h2>TL;DR</h2><p set:html={md(c.tldr)} /></div>
       {c.sections.map((s: any, i: number) => (
         <Fragment>

@@ -73,6 +73,13 @@ let no = 0, fig = 0;
             <ul class="sisters">{unranked.map((x: any) => <li><a href={x.url}>{x.name}</a></li>)}</ul>
           </details>
         )}
+        {t.mixed.length > 0 && (
+          <Fragment>
+            <h3 class="sub-h">Pages That Cover Several Bikes</h3>
+            <p>Records on these pages are for more than one bike, sometimes of different types. They aren't ranked, because one score can't represent all of them.</p>
+            <ul class="sisters">{t.mixed.map((x: any) => <li><a href={x.url}>{x.name}</a></li>)}</ul>
+          </Fragment>
+        )}
         {c.paras.map((p: string) => <p set:html={md(p)} />)}
       </section>
 

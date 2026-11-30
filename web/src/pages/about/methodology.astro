@@ -31,7 +31,7 @@ const schema = {
       measurementTechnique: "Inspection failures compared with motorcycles of the same engine size, age and mileage, tested in the same years" },
   ],
 };
-const toc = [["definition", "What counts"], ["sources", "Sources"], ["inspections", "Inspections"], ["same-mileage", "Like-for-like comparison"], ["score", "Reliability score"], ["sample-size", "Sample sizes"], ["recalls", "Recalls"], ["complaints", "Complaints"], ["owners", "Owner log"], ["models", "Matching models"], ["types", "Bike types"], ["yearly", "Rankings and years"], ["comparisons", "Brand comparisons"], ["lifespan", "Lifespans"], ["costs", "Repair costs"], ["source-list", "Sources"], ["faq", "Questions"]];
+const toc = [["definition", "What counts"], ["sources", "Sources"], ["inspections", "Inspections"], ["same-mileage", "Like-for-like comparison"], ["score", "Reliability score"], ["sample-size", "Sample sizes"], ["recalls", "Recalls"], ["complaints", "Complaints"], ["owners", "Owner log"], ["models", "Matching models"], ["types", "Bike types"], ["yearly", "Rankings and years"], ["comparisons", "Brand comparisons"], ["lifespan", "Lifespans"], ["costs", "Repair costs"], ["source-list", "Full source list"], ["faq", "Questions"]];
 const untyped = (models as any[]).filter((m) => !m.types.length).length;
 ---
 <Base title="How We Measure Motorcycle Reliability" description="The definition of reliability, every data source and what it measures, sample-size rules, and how each figure is calculated. See every sum." path={path} schema={schema} skipTo="#article">
@@ -129,6 +129,7 @@ const untyped = (models as any[]).filter((m) => !m.types.length).length;
         <p><strong>Each complaint counts once</strong> on a model, brand or bike type page, even if it matches several versions of a bike. The number of owner reports or records on a brand page is its complaints plus the repairs its owners have logged.</p>
         <h3 class="sub-h" id="complaint-topics">How complaints are sorted by part</h3>
         <p>Most pages use the categories owners choose when they report a problem. The <a href="/problems/">part problem pages</a> are stricter. A program reads each complaint and counts it only if the text says the part itself failed, so "I pulled in the clutch" doesn't count as a clutch problem. It also leaves out different parts with similar names, such as the starter clutch and the brake light. Electric bikes are left out of the battery guide, because their main battery does a different job.</p>
+        <p><strong>The figures don't show how often a part breaks.</strong> If 44% of a bike's complaints are about the clutch, that doesn't mean 44% of those bikes have clutch problems. Owners without problems don't complain.</p>
         <p><strong>It isn't perfect.</strong> I read random samples of 40 complaints for each part by hand, and at least 37 in every 40 were sorted correctly. The labels for what went wrong had a lighter check, so treat those percentages as approximate.</p>
         <p><strong>Bikes are ranked by the share of their own complaints that are about the part</strong>, not by how many they have. A bike needs at least 10 complaints, with at least 4 about the part, and a share at least twice the average. Small numbers are pulled toward the average: I add 20 complaints at the average rate before ranking. The percentages shown are the bike's real figures. None of this is a failure rate, because nobody reports the bikes that had no problem.</p>
       </section>
@@ -145,7 +146,7 @@ const untyped = (models as any[]).filter((m) => !m.types.length).length;
 
       <section id="types" class="part-sec">
         <h2><span class="sec-no">11</span>How bike types are assigned</h2>
-        <p>Each model gets one or two of {(site as any).typeCount} <a href="/types/">bike types</a>, from how it's sold and what it's built for. A model that fits two groups appears on both pages. The exception is baggers, which have their own page and aren't on the touring page. {n(untyped)} models don't have a type yet, so they aren't on the type pages. The main and yearly rankings still include the motorcycles among them.</p>
+        <p>Each model gets one or two of {(site as any).typeCount} <a href="/types/">bike types</a>, from how it's sold and what it's built for. A model that fits two groups appears on both pages. The exception is baggers, which have their own page and aren't on the touring page. {untyped > 0 && <Fragment>{n(untyped)} models don't have a type yet, so they aren't on the type pages. </Fragment>}Some pages cover several different bikes, because the records don't say exactly which model was inspected. They're listed under the types that fit their main versions, but they aren't ranked or counted in that type's averages. Each has a note explaining what it covers.</p>
       </section>
 
       <section id="yearly" class="part-sec">
@@ -184,7 +185,7 @@ const untyped = (models as any[]).filter((m) => !m.types.length).length;
       </section>
 
       <section id="source-list" class="part-sec">
-        <h2><span class="sec-no">16</span>Sources</h2>
+        <h2><span class="sec-no">16</span>Full source list</h2>
         <p>These are the sources used for the site's data, advice, prices and background checks, grouped by what they were used for. Each recall also links to its official notice, when one is available online.</p>
         {SOURCES.map((g) => (
           <Fragment>

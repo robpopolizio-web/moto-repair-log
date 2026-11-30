@@ -227,24 +227,20 @@ def page(k, ctx, recalls):
     signs = [{"label": s, "n": c, "pct": round(100 * c / n)} for s, c in sorted(ctx.sign[k].items(), key=lambda x: (-x[1], x[0])) if c >= 10]
     share = round(100 * n / ctx.complaints_total, 1)
     ocap = (f"**Of the {fmt(ctx.complaints_total)} owner complaints in my records, {fmt(n)} ({r1(share)}%) are about {T['about']}.** "
-            f"Sorted by what they describe, the most common issue is \"{lab(signs[0]['label'])}\" (about {signs[0]['pct']}%), "
+            f"The most common issue owners describe is \"{lab(signs[0]['label'])}\" (about {signs[0]['pct']}%), "
             f"followed by {join_and([chr(34) + lab(s['label']) + chr(34) + ' (about ' + str(s['pct']) + '%)' for s in signs[1:3]])}. "
-            "These are unchecked reports, and one complaint can describe more than one issue.")
-    onotes = [f"**Mileage:** of the {fmt(len(miles))} complaints that give a mileage, half were between {fmt(q1)} and {fmt(q3)} miles. "
-              "That isn't how long the part lasts, because owners are more likely to report early faults than normal wear."]
+            "One complaint can describe more than one issue.")
+    onotes = [f"**Mileage isn't lifespan:** of the {fmt(len(miles))} complaints with a mileage, half were between {fmt(q1)} and {fmt(q3)} miles. "
+              "That doesn't show how long the part lasts. Owners are more likely to complain about a part that fails early than one that wears out normally."]
     if crash + fire:
         say = lambda c, w: f"{fmt(c)} {'says' if c == 1 else 'say'} there was a {w}"
         bits = ([say(crash, "crash")] if crash else []) + ([say(fire, "fire")] if fire else [])
         onotes.append(f"**Crashes and fires:** {join_and(bits)}. A complaint can be about several things, so {T['the']} may not have been the cause.")
-    onotes.append("**How they're counted:** a program sorts the complaints by their wording, so the figures are approximate. "
-                  "It only counts a complaint if the text says the part itself failed. The model and brand pages use the broader categories owners choose when they report a problem, "
-                  f"so those figures can be different. See [how it works and how accurate it is]({METHOD}#complaint-topics).")
-
     bikes, bn = bikes_for(k, ctx)
     b0 = bikes[0]
     bcap = (f"**The {link(b0)} stands out most: {b0['n']} of its {b0['of']} owner complaints ({b0['pct']}%) are about {T['about']}**"
             + (f", mostly on {b0['years']} models" if b0["years"] else "") + f". The average for all bikes is {r1(share)}%. "
-            "This shows what each bike's owners complain about most. It doesn't show how often the part fails.")
+            "That's a share of its complaints, not of its bikes.")
 
     rec = [r for r in recalls if r["part"] in T["parts"]]
     years = sorted(Counter((r["date"] or "")[:4] for r in rec if r["date"]).items())
@@ -284,6 +280,14 @@ def page(k, ctx, recalls):
         if len(reps) >= 20 and len(sm) >= 8:
             out["ownersNotes"].insert(1, f"**Logged repairs:** owners have logged {len(reps)} battery and charging repairs, including {pn['stator']} stators. "
                                          f"The stators with a recorded mileage were replaced between {fmt(sm[0])} and {fmt(sm[-1])} miles, so there's no set lifespan.")
+    out["plain"] = [
+        "**Nobody has checked these complaints.** Owners sent them to a safety regulator. An owner can blame the wrong part, and some problems may have another cause.",
+        f"**A computer program sorted them.** It counts a complaint here only if the owner says {T['the']} failed. I read 40 of them myself, and at least 37 were about the right part. "
+        "It's less accurate at working out what went wrong, so treat those percentages as rough. "
+        f"The numbers can differ from the model and brand pages, which use the wider categories owners chose ([more on how it works]({METHOD}#complaint-topics)).",
+        f"**They don't tell you how often {T['the']} {'fail' if T['the'].endswith('brakes') else 'fails'}.** For example, {b0['n']} of the {b0['of']} complaints about the {link(b0)} ({b0['pct']}%) are about {T['about']}. "
+        f"That doesn't mean {b0['pct']}% of these bikes have the problem, because owners without problems don't complain.",
+    ]
     out["costCapsule"], out["costNotes"] = costs.part_section(k)
     out["h2"]["cost"] = {"brakes": "How Much Do Motorcycle Brake Repairs Cost?", "fuel": "How Much Does A Motorcycle Fuel Pump Cost To Replace?",
                          "battery": "How Much Does A Motorcycle Stator Cost To Replace?", "clutch": "How Much Does A Motorcycle Clutch Cost To Replace?"}[k]
