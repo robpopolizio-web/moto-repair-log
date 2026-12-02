@@ -123,7 +123,7 @@ def org(u):
     h = re.sub(r"^https?://(www\.)?", "", u).split("/")[0]
     return next((o for o in ("nhtsa", "mlit.go.jp", "tc.gc.ca", "ec.europa.eu", "reddit.com") if o in h), h)
 _src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "web", "src", "lib", "sources.ts")).read()
-listed = {org(u) for u in re.findall(r'"(https?://[^"]+)"', _src)} | {"tc.gc.ca", "nationalarchives.gov.uk"}
+listed = {org(u) for u in re.findall(r'"(https?://[^"]+)"', _src)} | {"tc.gc.ca", "nationalarchives.gov.uk", "creativecommons.org"}
 for dp, _, fs in os.walk(ROOT):
     path = dp[len(ROOT.rstrip("/")):] + "/"
     if "index.html" in fs and path not in ("/privacy/", "/log/"):

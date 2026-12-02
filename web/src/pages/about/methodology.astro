@@ -26,7 +26,7 @@ const schema = {
   nodes: [
     articleNode(path, "TechArticle", "How I measure motorcycle reliability", "The definition of reliability, every data source and what it measures, sample-size rules, and how each figure is calculated.", { about: DATASET }),
     { "@type": "Dataset", ...DATASET, name: "Motorcycle reliability records", description: FIXED_DESC, url: SITE + path, creator: ORG, publisher: ORG,
-      datePublished: stamp(PUBLISHED), dateModified: stamp(UPDATED), temporalCoverage: "2005/2026", isAccessibleForFree: true,
+      datePublished: stamp(PUBLISHED), dateModified: stamp(UPDATED), temporalCoverage: "2005/2026", isAccessibleForFree: true, license: "https://creativecommons.org/licenses/by/4.0/",
       variableMeasured: ["Roadworthiness inspection failures", "Safety recalls", "Owner complaints", "Owner-reported repairs"],
       measurementTechnique: "Inspection failures compared with motorcycles of the same engine size, age and mileage, tested in the same years" },
   ],
@@ -195,6 +195,7 @@ const untyped = (models as any[]).filter((m) => !m.types.length).length;
           </Fragment>
         ))}
         <p>The inspection and vehicle register data contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="noopener">Open Government Licence v3.0</a>. Transport Canada's recall database is also published under an open government licence. These organisations don't endorse this site.</p>
+        <p>You're welcome to reuse the scores, rankings and figures on this site under the <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">Creative Commons Attribution 4.0 licence</a>. Please credit motorcycleproblems.org and link to the page you used.</p>
       </section>
 
       <Faq faqs={faqs} no={17} />
